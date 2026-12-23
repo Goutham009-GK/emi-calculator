@@ -1,56 +1,166 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#172b4d"><meta name="description" content="EMI calculator for Indian loans"><link rel="manifest" href="./manifest.webmanifest"><title>EMI Calculator</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172b4d;background:#f4f6f8}*{box-sizing:border-box}body{margin:0;padding:20px 14px 36px}.wrap{max-width:520px;margin:auto}header{display:flex;align-items:center;gap:12px;margin:8px 2px 18px}.logo{width:46px;height:46px;border-radius:14px;background:#a51c30;color:white;display:grid;place-items:center;font-weight:800;font-size:25px}h1{font-size:22px;margin:0}header p,.hint{color:#718096;font-size:12px;margin:3px 0}.card{background:white;border:1px solid #e3e7ed;border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 5px 18px #172b4d0a}.field{margin:14px 0}label{display:block;font-size:13px;font-weight:650;margin:0 0 7px}input{width:100%;border:1px solid #d7dde6;border-radius:11px;padding:12px;font:inherit;font-size:16px;background:white;color:#172b4d}.two,.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.range{display:flex;justify-content:space-between;align-items:center}.range strong{font-size:18px}input[type=range]{padding:0;accent-color:#a51c30}.segment{display:grid;grid-template-columns:1fr 1fr;background:#eef1f5;padding:4px;border-radius:12px;gap:4px}.segment button{border:0;border-radius:9px;padding:10px 5px;background:transparent;color:#536174;font-weight:650}.segment button.active{background:white;color:#a51c30;box-shadow:0 1px 4px #172b4d18}.result{background:#172b4d;color:white;border-radius:17px;padding:18px;margin-top:18px}.eyebrow,.stat span{font-size:12px;color:#cbd5e1}.emi{font-size:32px;font-weight:800;margin:4px 0 14px}.stat span{display:block;font-size:11px}.stat b{font-size:15px}button.calculate{width:100%;border:0;border-radius:12px;background:#a51c30;color:white;font-weight:750;font-size:16px;padding:15px;margin:18px 0 0;box-shadow:0 4px 10px #a51c3030}button.calculate:active{transform:scale(.99)}.bar{height:11px;overflow:hidden;border-radius:10px;background:#e5a13c;margin:14px 0 8px}.principal{height:100%;background:#36a477}.legend{display:flex;justify-content:space-between;font-size:11px;color:#d5dce6}button.primary{width:100%;border:0;border-radius:12px;background:#a51c30;color:white;font-weight:700;font-size:15px;padding:13px;margin-top:12px}footer{text-align:center;color:#778397;font-size:11px;line-height:1.5;padding:8px}
+*{box-sizing:border-box}
+body{--paper:white;--ink:#162b40;--muted:#536979;--soft:#eff4f6;--edge:#dce5ea;--accent:#006e61;background:#f1f5f7;color:var(--ink);font:15px/1.4 system-ui,sans-serif;margin:0;padding:16px 12px 36px;font-variant-numeric:tabular-nums}
+body.dark{color-scheme:dark;--paper:#162739;--ink:#f1f7fc;--muted:#b1c4d5;--soft:#0e1d2c;--edge:#314453;--accent:#63e1c9;background:#0d1422}
+main{max-width:500px;margin:auto}
+header,.row,nav,#extraResult div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:0 2px 14px}
+h1,h2,p{margin:0}h1{font-size:20px;letter-spacing:-.6px;margin-right:auto}h2{font-size:17px}
+.logo,#themeToggle{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;font-size:22px}
+.logo{background:#08786b;color:white;font-weight:700}
+button,input{font:inherit;color:inherit;border:none;border-radius:10px;background:var(--soft);min-height:40px}
+button{cursor:pointer;font-weight:600;transition:background .15s,transform .15s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #399de5;outline-offset:2px}
+section{padding:18px;border-radius:22px;border:1px solid var(--edge);background:var(--paper);margin-bottom:12px}
+.hero{color:white;background:radial-gradient(ellipse at 100% 0,#195565,transparent 65%),#112d45;border-color:#244157}
+.hero small{color:#c9dce7;font-size:13px}
+#emi{display:block;font-size:clamp(26px,8vw,36px);letter-spacing:-1px;overflow-wrap:anywhere;margin:2px 0}
+#ring{flex:none;width:94px;height:94px;border-radius:50%;background:conic-gradient(#5ee2bf var(--share),#ffba74 0);display:grid;place-items:center;padding:9px}
+#ring span{background:#15374c;border-radius:50%;width:100%;height:100%;display:grid;align-content:center;font-size:11px;color:#d9edf4}
+#ring b{color:white;font-size:18px}
+.summary{border-top:1px solid #ffffff32;margin-top:14px;padding-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px}
+.summary b{display:block;overflow-wrap:anywhere}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#5ee2bf}
+.orange{background:#ffba74}
+nav{background:var(--soft);border-radius:13px;padding:4px;margin-bottom:6px}
+nav button,.quick button{flex:1;font-size:14px;padding:4px}
+button[aria-pressed=true],#checkSavings{background:#087568;color:white}
+p,footer{font-size:13px;color:var(--muted)}
+.row label,.label{font-weight:600;font-size:14px}
+input:not([type=range]){width:90px;min-width:0;text-align:right;padding:8px;font-size:16px;font-weight:600;border:1px solid var(--edge)}
+#amount{width:55%}
+.field{margin-top:16px}
+input[type=range]{min-width:0;display:block;width:100%;margin:0;accent-color:var(--accent);cursor:pointer;min-height:34px}
+.term{display:flex;align-items:center;gap:5px;font-size:13px}
+.term input[type=number]{width:56px;appearance:textfield}.term input::-webkit-inner-spin-button{appearance:none}
+#extra{width:100%;text-align:left;flex:1}
+#checkSavings{padding:10px 14px}
+#extraCard p{margin:4px 0 12px}
+#extraResult:not(:empty),#error:not(:empty){padding:12px;border-radius:12px;background:var(--soft);margin-top:12px;font-size:14px}
+#extraResult strong{color:var(--accent);font-size:18px}
+#extraResult div{margin-top:6px;flex-wrap:wrap}
+#reset{background:none;color:var(--accent);display:block;margin:auto}
+footer{text-align:center;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:370px){section{padding:12px}.summary,.summary small{font-size:12px}.row{gap:4px}#ring{width:80px;height:80px}.quick button,nav button{font-size:13px}}
+@media(min-width:860px){main{max-width:920px;display:grid;grid-template-columns:1.1fr 1fr;gap:16px}header,footer{grid-column:1/-1}.inputs{grid-area:2/1/5/2}.hero{grid-area:2/2}section{margin:0}body{padding-top:5vh}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body><main>
+<header><span class="logo">₹</span><h1>EMI Calculator</h1><button id="themeToggle">☾</button></header>
+<section class="hero">
+<div class="row"><div style="min-width:0"><small>Monthly EMI</small><strong id="emi" aria-live="polite"></strong><small id="term"></small></div>
+<button id="ring" aria-label="Switch between principal and interest percentage"><span><b id="percent"></b><span id="part" style="display:block;height:auto"></span></span></button></div>
+<div class="summary"><div><small><i class="dot"></i>Principal</small><b id="principal"></b></div><div><small><i class="dot orange"></i>Interest</small><b id="interest"></b></div><div><small>Total payable</small><b id="total"></b></div></div>
+</section>
+<section class="inputs">
+<nav aria-label="Interest calculation"><button id="reducing">Reducing balance</button><button id="flat">Flat rate</button></nav>
+<p id="hint"></p>
+<div class="row field"><label for="amount">Loan amount (₹)</label><input id="amount" inputmode="decimal"></div>
+<input type="range" id="loan" min="10000" max="10000000" step="10000" aria-label="Loan amount slider in rupees">
+<div class="row quick"><button data-lakh="1">₹1L</button><button data-lakh="5">₹5L</button><button data-lakh="10">₹10L</button><button data-lakh="50">₹50L</button></div>
+<div class="row field"><label for="rateNum">Annual interest (%)</label><input id="rateNum" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+<input type="range" id="rate" min="0" max="36" step=".05" aria-label="Annual interest slider">
+<div class="row field"><span class="label">Tenure</span><div class="term"><input id="years" type="number" min="0" max="50" inputmode="numeric" aria-label="Years">yr<input id="months" type="number" min="0" max="11" inputmode="numeric" aria-label="Extra months">mo</div></div>
+<input id="length" type="range" min="1" max="611" aria-label="Tenure in months">
+<p id="error" role="alert"></p>
+</section>
+<section id="extraCard"><h2>Pay off sooner</h2><p id="extraHint"></p>
+<div class="row" id="extraControls"><input id="extra" aria-label="Extra monthly principal payment in rupees" placeholder="Extra ₹ / month" enterkeyhint="done" inputmode="decimal"><button id="checkSavings">Check savings</button></div><div id="extraResult" role="status"></div></section>
+<button id="reset">Reset calculator</button>
+<footer>Estimates exclude fees, insurance and lender-specific charges.</footer>
+</main><script>
 
-:root{color-scheme:light}header{position:relative}.theme-toggle{margin-left:auto;width:42px;height:42px;border:1px solid #d7dde6;border-radius:13px;background:#fff;color:#172b4d;font-size:20px;cursor:pointer}.theme-toggle:focus-visible{outline:3px solid #a51c30;outline-offset:2px}body.dark{color-scheme:dark;background:#0d1422;color:#e6edf7}body.dark .card{background:#172235;border-color:#29364a;box-shadow:0 5px 18px #0003}body.dark input{background:#101a2a;border-color:#344258;color:#e6edf7}body.dark .segment{background:#101a2a}body.dark .segment button{color:#aab7ca}body.dark .segment button.active{background:#29364a;color:#ff9aa2}body.dark .theme-toggle{background:#202d42;border-color:#3a4960;color:#ffd166}body.dark .hint,body.dark header p,body.dark footer{color:#9aa9bd}body.dark .bar{background:#6b5431}body.dark .result{background:#263b5c}
-
-#reset{background:transparent;color:inherit;box-shadow:none;text-decoration:underline}
-#extraResult:not(:empty){margin-top:14px;padding:14px;border-radius:14px;background:#10866312;line-height:1.5;font-size:14px}
-#extraResult strong{display:block;color:#087255;font-size:19px}
-.dark #extraResult strong{color:#71e4bd}
-#extraResult div{display:flex;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
-#extraResult b{overflow-wrap:anywhere}
-#extraCard .field{margin-bottom:0}
-#checkSavings:disabled{opacity:.55}</style></head><body><main class="wrap"><header><div class="logo">₹</div><div class="brand-copy"><h1>EMI Calculator</h1><p>Plan your loan repayments</p></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button></header>
-<section class="card">
-<div class="field"><label for="amount">Loan amount (₹)</label><input id="amount" type="text" value="1,50,000" inputmode="numeric" autocomplete="off"></div>
-<div class="field"><div class="range"><label for="rate" style="margin:0">Annual interest rate</label><strong id="rateText">12%</strong></div><input id="rate" type="range" min="0" max="36" step=".25" value="12"><input id="rateNum" type="number" min="0" max="100" step=".25" value="12" style="margin-top:8px"></div>
-<div class="field two"><div><label for="years">Years</label><input id="years" type="number" min="0" max="50" value="1"></div><div><label for="months">Extra months</label><input id="months" type="number" min="0" max="11" value="0"></div></div>
-<div class="field"><label>Interest calculation</label><div class="segment"><button id="reducing" class="active" type="button">Reducing balance</button><button id="flat" type="button">Flat rate</button></div><p class="hint" id="modeHint">Interest is calculated on outstanding balance.</p></div>
-<button class="calculate" id="calculate" type="button">Calculate EMI</button><div class="result" aria-live="polite"><div class="eyebrow">Estimated monthly EMI</div><div class="emi" id="emi">₹13,328</div><div class="stats"><div class="stat"><span>Principal</span><b id="principalValue"></b></div><div class="stat"><span>Total interest</span><b id="interestValue"></b></div><div class="stat"><span>Total repayment</span><b id="totalValue"></b></div><div class="stat"><span>Tenure</span><b id="tenureValue"></b></div></div><div class="bar"><div class="principal" id="principalBar"></div></div><div class="legend"><span id="principalPct"></span><span id="interestPct"></span></div></div></section>
-<section class="card" id="extraCard"><div class="field"><label for="extra">Extra monthly principal payment (₹)</label><input id="extra" type="text" placeholder="e.g. 5,000" enterkeyhint="done" inputmode="decimal" autocomplete="off"><p class="hint">Pay this amount on top of your regular EMI each month.</p></div><button class="primary" type="button" id="checkSavings">Check savings</button><div role="status" id="extraResult" aria-live="polite"></div><button class="primary" id="reset" type="button">Reset calculator</button></section><footer>Estimates only. Actual lender figures may differ due to fees, insurance, rounding and repayment dates.</footer></main>
-<script>
-const $=id=>document.getElementById(id);let mode='reducing';const number=id=>Number(String($(id).value).replace(/,/g,''))||0;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');const formatInput=id=>{if(id==='extra'&&!/^\d[\d,]*(\.\d*)?$/.test($(id).value.trim()))return;const raw=String($(id).value).replace(/,/g,'').replace(/[^0-9.]/g,'');if(raw==='')return;const parts=raw.split('.');parts[0]=Number(parts[0]||0).toLocaleString('en-IN');$(id).value=parts.join('.')};
-function calculate(checkExtra=false){const P=Math.max(0,number('amount')),rate=Math.max(0,number('rateNum')),n=Math.max(1,Math.round(Math.max(0,number('years'))*12+Math.max(0,number('months')))),r=rate/1200;const emi=mode==='flat'?P/n+P*r:(r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)),total=emi*n,interest=Math.max(0,total-P);$('emi').textContent=money(emi);$('principalValue').textContent=money(P);$('interestValue').textContent=money(interest);$('totalValue').textContent=money(total);$('tenureValue').textContent=n+' months';const pp=total?P/total*100:100,ip=total?interest/total*100:0;$('principalBar').style.width=pp+'%';$('principalPct').textContent='Principal '+Math.round(pp)+'%';$('interestPct').textContent='Interest '+Math.round(ip)+'%';$('rateText').textContent=rate+'%';$('rate').value=Math.min(36,rate);$('modeHint').textContent=mode==='flat'?'Interest is calculated on original loan amount throughout.':'Interest is calculated on outstanding loan balance.';const result=$('extraResult');
-result.textContent='';
-if (!$('extra').value.trim() && !checkExtra) return;
-if (mode==='flat') { result.textContent='Select Reducing balance to check extra payments.'; return; }
-const extra=number('extra');
-if (!/^\d[\d,]*(\.\d{0,2})?$/.test($('extra').value.trim())||!Number.isFinite(extra)||extra<=0) {result.textContent='Enter a positive rupee amount with up to two decimal places.';return;}
-if (!(P>0 && Number.isFinite(total) && $('rateNum').value!=='' && number('rateNum')>=0 && rate<=100 && ['years','months'].every(id=>$(id).checkValidity()) && number('years')*12+number('months')>=1)) {
- result.textContent='Check the loan amount, rate and tenure above. Use at least one month.';return;
+const $=id=>document.getElementById(id);let mode='reducing';const number=id=>Number(String($(id).value).replace(/,/g,''))||0;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+let showInterest=false,checked=false,share=0;
+const duration=m=>m+(m===1?' month':' months');
+function chart(){
+ $('ring').style.setProperty('--share',share+'%');
+ $('percent').textContent=Number((showInterest?100-share:share).toFixed(1))+'%';
+ $('part').textContent=showInterest?'Interest':'Principal';
 }
-let bal=P,count=0,paid=0;while(bal>0 && count<n){
+function calculate(){
+ const P=number('amount'),rate=number('rateNum'),n=number('years')*12+number('months'),r=rate/1200;
+ const flat=mode==='flat',result=$('extraResult');
+ result.textContent='';
+ $('hint').textContent=flat?'Interest on the original loan amount.':'Interest on the remaining balance.';
+ $('extraHint').textContent=flat?'Switch to reducing balance to check savings.':'Add a monthly payment while keeping your EMI fixed.';
+ $('extraControls').hidden=flat;
+ for(const id of ['flat','reducing']) $(id).setAttribute('aria-pressed',id===mode);
+ $('loan').value=P;
+ $('rate').max=Math.max(36,Math.min(100,Math.ceil(rate)));
+ $('rate').value=rate;
+ $('length').value=n;
+ for(const b of document.querySelectorAll('[data-lakh]')) b.setAttribute('aria-pressed',P===b.dataset.lakh*100000);
+ const valid=id=>$(id).value!=='' && $(id).checkValidity();
+ const error=!/^\d+(?:\.\d{0,2})?$/.test($('amount').value.trim().replaceAll(',',''))||P<=0||P>Number.MAX_SAFE_INTEGER?'Enter a positive loan amount with up to two decimal places.':
+ !valid('rateNum')?'Enter an annual rate from 0 to 100%.':
+ !valid('years')||!valid('months')||n<1?'Use 0–50 years and 0–11 extra months, at least one month in total.':'';
+ $('error').textContent=error;
+ $('ring').hidden=!!error;
+ if(error){
+  for(const id of ['emi','principal','interest','total']) $(id).textContent='—';
+  $('term').textContent='Check loan details';
+  if(checked&&!flat)result.textContent=error;
+  return;
+ }
+ const emi=flat?P/n+P*r:r===0?P/n:P*r/-Math.expm1(-n*Math.log1p(r));
+ const total=emi*n;
+ $('emi').textContent=money(emi);
+ $('term').textContent=duration(n)+' · '+rate+'% p.a.';
+ $('principal').textContent=money(P);
+ $('interest').textContent=money(Math.max(0,total-P));
+ $('total').textContent=money(total);
+ share=Math.min(100,P/total*100);
+ chart();
+ if(flat||!checked)return;
+ const extra=number('extra');
+if (!/^\d+(\.\d{0,2})?$/.test($('extra').value.trim().replaceAll(',',''))||!Number.isFinite(extra)||extra<=0) {result.textContent='Enter a positive rupee amount with up to two decimal places.';return;}
+
+ let bal=P,count=0,paid=0;while(bal>0 && count<n){
  const due=bal*(1+r);
  const payment=count===n?due:Math.min(due,emi+extra);
  paid+=payment;
  bal=due-payment;
  count++;
 }
-const duration=m=>m+(m===1?' month':' months');
+
 result.innerHTML=`<strong>${money(Math.max(0,total-paid))} interest saved</strong>
 <div>Time saved <b>${duration(n-count)}</b></div>
 <div>New payoff term <b>${duration(count)}</b></div>
 <div>Monthly payment <b>${money(Math.min(P*(1+r),emi+extra))}</b></div>
 <div>Total repayment <b>${money(paid)}</b></div>`;
 }
-$('checkSavings').onclick=()=>calculate(true);
-$('extra').addEventListener('keydown',event=>{
- if(event.key==='Enter'){event.preventDefault();$('extra').blur();calculate(true);}
-});
-for(const id of ['extra','amount','years','months','rate','rateNum']){
- $(id).addEventListener('input',()=>{$('extraResult').textContent='';});
-}
-['amount','extra'].forEach(id=>{ $(id).addEventListener('blur',()=>formatInput(id)); });$('rateNum').addEventListener('input',()=>$('rate').value=Math.min(36,number('rateNum')));$('rate').addEventListener('input',()=>$('rateNum').value=$('rate').value);$('calculate').onclick=()=>{formatInput('amount');formatInput('extra');calculate()};$('reducing').onclick=()=>{mode='reducing';$('checkSavings').disabled=false;$('extraResult').textContent='';$('reducing').classList.add('active');$('flat').classList.remove('active')};$('flat').onclick=()=>{mode='flat';$('extraResult').textContent='Select Reducing balance to check extra payments.'; $('checkSavings').disabled=true;$('flat').classList.add('active');$('reducing').classList.remove('active')};$('reset').onclick=()=>{$('amount').value='1,50,000';$('rate').value=12;$('rateNum').value=12;$('years').value=1;$('months').value=0;$('extra').value='';mode='reducing';$('checkSavings').disabled=false;$('extraResult').textContent='';$('reducing').classList.add('active');$('flat').classList.remove('active');calculate()};calculate();const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}const savedTheme=localStorage.getItem('emi-theme')||'light';applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('emi-theme',next);applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+$('ring').onclick=()=>{showInterest=!showInterest;chart()};
+$('checkSavings').onclick=()=>{checked=true;calculate()};
+$('extra').onkeydown=e=>{if(e.key==='Enter'){$('extra').blur();$('checkSavings').click()}};
+for(const id of ['reducing','flat'])$(id).onclick=()=>{mode=id;calculate()};
+for(const b of document.querySelectorAll('[data-lakh]')) b.onclick=()=>{
+ $('amount').value=(b.dataset.lakh*100000).toLocaleString('en-IN');calculate();
+};
+for(const input of document.querySelectorAll('input')) input.oninput=()=>{
+ if(input.id==='loan')$('amount').value=number('loan').toLocaleString('en-IN');
+ if(input.id==='rate')$('rateNum').value=input.value;
+ if(input.id==='length'){
+  $('years').value=Math.floor(input.value/12);
+  $('months').value=input.value%12;
+ }
+ if(input.id==='extra'&&!input.value)checked=false;
+ calculate();
+};
+for(const id of ['amount','extra'])$(id).onblur=()=>{
+ const raw=$(id).value.trim().replaceAll(',','');
+ if(/^\d+(\.\d{0,2})?$/.test(raw)&&number(id)<=Number.MAX_SAFE_INTEGER)
+ $(id).value=number(id).toLocaleString('en-IN',{maximumFractionDigits:2});
+ calculate();
+};
+$('reset').onclick=()=>{
+ $('amount').value='1,50,000';$('rateNum').value=12;$('years').value=1;$('months').value=0;
+ $('extra').value='';checked=false;showInterest=false;mode='reducing';calculate();
+};
+$('reset').click();
+const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}const savedTheme=localStorage.getItem('emi-theme')||'light';applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('emi-theme',next);applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>

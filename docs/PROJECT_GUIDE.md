@@ -2,6 +2,12 @@
 
 [Open the calculator](https://goutham009-gk.github.io/emi-calculator/) · [README](../README.md)
 
+## V4.1 safeguards
+
+- Enter 150000, 1,50,000 or 150,000. Invalid grouping such as 1,5 stays visible for correction. Amounts accept up to two decimal places.
+- On **Schedule**, Save, PDF, Excel and Share use the selected loan. Changing calculator inputs returns Schedule to the current calculation. On other screens Save uses the calculator.
+- Choose **Go private** before entering details to pause loan history and hide named saves. Entering and leaving private mode resets inputs, undo and comparison cards after confirmation. Existing history remains on this device. The private flag lasts for the tab when session storage is available. Downloads and shared copies can persist.
+
 ## 1. Calculator
 
 **The EMI recalculates automatically on input.** Enter a positive INR amount, annual rate (0–100%), years (0–50) and additional months (0–11). The total term must be at least one month. Invalid inputs clear the estimate and display a validation message.
@@ -28,7 +34,7 @@ Use the selector or a card’s **View schedule** shortcut. Each row shows paymen
 
 | Control | Behaviour |
 | --- | --- |
-| Saved & history → Save | Name the current calculator inputs and extras. Selecting a different schedule alone does not change what gets saved. |
+| Saved & history → Save | On Schedule, save the selected plan. Elsewhere save the current calculator inputs and extras. |
 | Restore / Delete | Restore inputs to Calculator or Prepay, or confirm deletion of one entry. |
 | Remember my last 20 calculations | Enabled by default. Repeated inputs move to the top. The latest calculation reopens on launch. Turning this off stops automatic recording and restoration. |
 | Clear history | Removes recent calculations while preserving named loans. Delete named loans separately. |

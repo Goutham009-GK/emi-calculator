@@ -6,18 +6,24 @@ LoanLens is an installable, mobile-first loan planner for India. It runs in your
 
 **EMI updates automatically** as you change the loan amount, annual rate, tenure or interest method. Valid inputs immediately refresh the repayment total and principal–interest chart.
 
-## V4.1 safeguards
+## V5 · Offers and fees
+
+Enter an optional processing fee in rupees. LoanLens assumes it is deducted once at disbursal. Net cash equals principal minus fee. Borrowing cost equals interest plus fee, without an APR adjustment. EMI and schedule payments exclude this upfront deduction. The rate explanation uses the current inputs to compare both methods before prepayments.
+
+Prepay updates automatically. **View schedule** opens the revised payments. Regular EMI and final payment appear to two decimal places. Calculations use unrounded amounts.
+
+## Safeguards
 
 - Enter 150000, 1,50,000 or 150,000. Invalid grouping such as 1,5 stays visible for correction. Amounts accept up to two decimal places.
 - On **Schedule**, Save, PDF, Excel and Share use the selected loan. Changing calculator inputs returns Schedule to the current calculation. On other screens Save uses the calculator.
-- Choose **Go private** before entering details to pause loan history and hide named saves. Entering and leaving private mode resets inputs, undo and comparison cards after confirmation. Existing history remains on this device. The private flag lasts for the tab when session storage is available. Downloads and shared copies can persist.
+- Choose **Go private** before entering details to pause loan history and hide named saves. Entering and leaving private mode resets inputs and undo after confirmation. Existing history remains on this device. The private flag lasts for the tab when session storage is available. Downloads and shared copies can persist.
 
 ## Try a comparison
 
 1. In **Calculator**, choose **Reducing balance** or **Flat rate** and enter the loan details. Use **Lock** to keep them fixed while experimenting.
 2. In **Compare**, tap **+ Add plan** to capture the original loan.
 3. In **Prepay**, enter a monthly extra, a one-time amount after a chosen EMI, or both. Review the revised payoff term and total.
-4. Return to **Compare** and add the revised plan. Compare up to three plans until you reload.
+4. Return to **Compare** and add the revised plan. Name and compare up to three plans.
 5. Choose **View schedule** on a card to inspect monthly payments and expandable yearly totals.
 
 ## Save, export and share
@@ -25,7 +31,7 @@ LoanLens is an installable, mobile-first loan planner for India. It runs in your
 - **Saved & history** lets you name, restore and delete loans. Automatic history keeps up to 20 distinct calculations and reopens the latest one. You can disable it or clear history separately.
 - **Schedule** lets you select the original loan, the prepayment scenario or a comparison plan. Download the full schedule as PDF or Excel (.xlsx), or preview and share a summary using the device share menu or Copy.
 
-Saved data stays in this browser on this device. Clearing site data removes it. Comparison cards are temporary, so save the current calculation by name before changing it if you want to keep it.
+Saved data stays in this browser on this device. Clearing site data removes it. Comparison cards persist independently of history. Remove them individually. Private comparisons disappear on exit.
 
 Flat-rate prepayments assume all contracted interest remains payable. Reducing-balance prepayments keep the EMI fixed and reduce outstanding principal.
 

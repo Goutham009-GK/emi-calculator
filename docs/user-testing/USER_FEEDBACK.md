@@ -1,805 +1,825 @@
-# Individual responses
+# Individual questionnaires
 
-**Simulation · 24 December 2026.** No people were recruited. Profiles, actions, impressions and ratings are synthetic. Numeric estimates come from executing the repository calculation code. See [QA evidence](QA_REPORT.md).
+24 December 2026 · **Synthetic study, zero participants.** Scenarios, comments, intent and scores are authored. Only calculations were replayed for every profile. [QA](QA_REPORT.md) separates live interactions, code tests and untested hypotheses.
 
-Scores out of 10 in order **ease / design / calculation clarity / usefulness / mobile / overall**. Each priority describes the missing capability requested. Comments are fictional.
+Scores out of 10 follow **ease / visual design / calculation clarity / usefulness / mobile / overall**. Mobile is imagined even for desktop-first journeys. Each entry then covers the most useful feature, confusion, missing capability, return decision, recommendation and first priority.
+
+## Students and first-time borrowers
 
 ### U001 · Asha · laptop
 
-**7 / 7 / 5 / 7 / 7 / 7** · “The shop says zero interest. Where does the file charge go?”
+8 / 7 / 7 / 7 / 7 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — Yes (the instalment estimate). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> Zero interest still leaves me short of the laptop price once the fee comes out.
+
+Return **yes** — I can check the ₹1,520 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U002 · Dev · hostel
 
-**8 / 8 / 7 / 9 / 8 / 7** · “I have two hostel quotes and booked neither. Can I name both cards?”
+10 / 8 / 9 / 10 / 8 / 9 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> I can name both hostels now. Changing just the second term takes a detour.
+
+Return **yes** — I can keep the hostel quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U003 · Noor · design course
 
-**6 / 8 / 7 / 6 / 6 / 6** · “My grace semester pushes the first payment back.”
+6 / 8 / 7 / 6 / 6 / 5 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
 
-- Best feature — Schedule. Friction M — Immediate full disbursal assumed.
-- Reuse — No (immediate full disbursal assumed). Recommend — No.
-- First request — Explain unsupported repayment starts before entry.
+> My grace semester pushes the first payment back.
+
+Return **no** — Deferred or staged disbursal model matters for my design course decision. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
 
 ### U004 · Ravi · camera
 
-**8 / 8 / 6 / 7 / 8 / 7** · “Twelve rounded payments give me a different bill.”
+8 / 8 / 6 / 7 / 8 / 8 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — Yes.
-- First request — Expose paise and explain final rounding.
+> Twelve rounded payments give me a different bill.
+
+Return **yes** — the schedule gives me a final debit of ₹938.42. Recommend **yes**. Priority — Show exact values together on demand.
 
 ### U005 · Isha · coaching
 
-**8 / 8 / 9 / 7 / 7 / 9** · “I'd like to hand this phone back without my amount showing.”
+9 / 8 / 9 / 9 / 7 / 8 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> Private mode is useful, but I'd want it before typing my coaching fee.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
 
 ### U006 · Joel · books
 
-**7 / 8 / 7 / 9 / 8 / 9** · “My book advance is below the first slider stop.”
+8 / 8 / 7 / 9 / 8 / 9 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — Yes.
-- First request — Validate grouping and flag values outside slider steps.
+> The warning explains why the books figure sits below the slider.
+
+Return **yes** — I can type ₹8,500 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U007 · Tara · internship deposit
 
-**6 / 8 / 8 / 7 / 5 / 6** · “I'd rather read July than month seven.”
+6 / 8 / 8 / 7 / 5 / 7 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — No (months lack dates). Recommend — No.
-- First request — Add an optional first EMI date.
+> I'd rather read July than month seven.
+
+Return **yes** — I can track the 60 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
 
 ### U008 · Aman · college scooter
 
-**7 / 9 / 5 / 9 / 7 / 8** · “The dealer's lower percentage looked better until I checked both totals.”
+8 / 9 / 6 / 10 / 7 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> The dealer's lower percentage looked better until I checked both totals.
+
+Return **yes** — seeing a ₹14,441 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U009 · Zoya · dental kit
 
-**9 / 7 / 7 / 7 / 9 / 8** · “I get my stipend twice a year. One extra box runs out fast.”
+9 / 7 / 7 / 7 / 9 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> I get my stipend twice a year. One extra box runs out fast.
+
+Return **yes** — I can model the first ₹6,840 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U010 · Jay · exam fees
 
-**5 / 7 / 7 / 9 / 4 / 7** · “My pasted figure had a comma in the wrong place.”
+5 / 7 / 8 / 9 / 4 / 7 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — No.
-- First request — Validate grouping and flag values outside slider steps.
+> I corrected the commas. Pasting the rupee sign would be handy too.
+
+Return **yes** — I can type ₹1,65,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U011 · Bina · tablet
 
-**6 / 9 / 6 / 5 / 5 / 6** · “The online offer adds a checkout fee.”
+7 / 9 / 7 / 7 / 5 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> The checkout fee fits. I'd compare the amount credited before choosing.
+
+Return **yes** — I can check the ₹2,780 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U012 · Luis · language school
 
-**6 / 9 / 8 / 6 / 6 / 7** · “Classes start well before my first pay cheque.”
+6 / 9 / 8 / 6 / 6 / 6 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
 
-- Best feature — Schedule. Friction M — Immediate full disbursal assumed.
-- Reuse — Yes (a standard EMI baseline). Recommend — Yes.
-- First request — Explain unsupported repayment starts before entry.
+> Classes start well before my first pay cheque.
+
+Return **no** — Deferred or staged disbursal model matters for my language school decision. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
 
 ### U013 · Meera · room deposit
 
-**6 / 9 / 7 / 9 / 7 / 8** · “My parents need these offers again tomorrow.”
+6 / 9 / 8 / 9 / 7 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> The room names help my parents. Can we edit one deposit in place?
+
+Return **yes** — I can keep the room deposit quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U014 · Yash · lab computer
 
-**8 / 7 / 6 / 8 / 8 / 7** · “Which figure should I multiply for the whole course?”
+8 / 7 / 6 / 8 / 8 / 8 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — Yes.
-- First request — Expose paise and explain final rounding.
+> Which figure should I multiply for the whole course?
+
+Return **yes** — the schedule gives me a final debit of ₹3896.30. Recommend **yes**. Priority — Show exact values together on demand.
 
 ### U015 · Ali · certification
 
-**6 / 8 / 9 / 8 / 7 / 7** · “I borrowed my brother's phone to work this out.”
+6 / 8 / 10 / 8 / 7 / 8 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> I'd check Go private first on my brother's phone.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
+
+## Salaried employees
 
 ### U016 · Anu · relocation
 
-**6 / 7 / 8 / 9 / 7 / 8** · “The cheaper rate is clear. Which card was payroll's?”
+7 / 7 / 9 / 10 / 7 / 9 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> Payroll is easy to spot by name. I'd like to tweak its term from here.
+
+Return **yes** — I can keep the relocation quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U017 · Ben · kitchen
 
-**9 / 7 / 6 / 7 / 9 / 8** · “Both bonuses could clear this before the holidays.”
+9 / 7 / 6 / 7 / 9 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> Both bonuses could clear this before the holidays.
+
+Return **yes** — I can model the first ₹65,520 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U018 · Kiran · roof repair
 
-**9 / 8 / 7 / 7 / 8 / 9** · “I need the last deduction before retirement.”
+9 / 8 / 7 / 7 / 8 / 8 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> I need the last deduction before retirement.
+
+Return **yes** — I can track the 30 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
 
 ### U019 · Riya · nursery fees
 
-**6 / 7 / 6 / 9 / 5 / 7** · “Can I check this on the family tablet just once?”
+7 / 7 / 8 / 10 / 5 / 7 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> The family tablet remembers enough already. Ask me first.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **no**. Priority — Ask before first automatic save and explain existing history.
 
 ### U020 · Max · furniture
 
-**8 / 9 / 5 / 9 / 9 / 8** · “Getting the same rate on two different bills surprised me.”
+8 / 9 / 6 / 10 / 9 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> Getting the same rate on two different bills surprised me.
+
+Return **yes** — seeing a ₹16,075 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U021 · Uma · appliances
 
-**6 / 7 / 6 / 7 / 5 / 5** · “The store charges separately for delivery finance.”
+8 / 7 / 6 / 7 / 5 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> Is that delivery charge deducted or paid separately? It changes what I receive.
+
+Return **yes** — I can check the ₹10,080 deduction before signing. Recommend **no**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U022 · Neel · solar panels
 
-**7 / 8 / 7 / 7 / 7 / 8** · “My payroll sheet keeps paise. The screen hides them.”
+7 / 8 / 7 / 7 / 7 / 7 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — Yes.
-- First request — Expose paise and explain final rounding.
+> I found paise in Schedule after trying to match payroll.
+
+Return **yes** — the schedule gives me a final debit of ₹9337.67. Recommend **yes**. Priority — Show exact values together on demand.
 
 ### U023 · Eva · rental bond
 
-**5 / 8 / 7 / 9 / 4 / 8** · “I typed the exact deposit but the handle points elsewhere.”
+5 / 8 / 9 / 10 / 4 / 7 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — No.
-- First request — Validate grouping and flag values outside slider steps.
+> The typed bond amount wins, but one slider step changes my exact figure.
+
+Return **yes** — I can type ₹3,41,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U024 · Raj · family trip
 
-**7 / 7 / 8 / 7 / 7 / 8** · “I need to discuss both terms after my shift.”
+8 / 7 / 9 / 9 / 7 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> After my shift I want to change the trip term right on the card.
+
+Return **yes** — I can keep the family trip quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U025 · Sai · hospital bill
 
-**8 / 7 / 7 / 6 / 7 / 7** · “Overtime comes in bursts, never every month.”
+8 / 7 / 7 / 6 / 7 / 7 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> Overtime comes in bursts, never every month.
+
+Return **yes** — I can model the first ₹42,840 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U026 · Diya · home office
 
-**7 / 9 / 8 / 9 / 7 / 8** · “My partner needs to know which quote this PDF belongs to.”
+7 / 9 / 8 / 9 / 7 / 9 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> My partner needs to know which quote this PDF belongs to.
+
+Return **yes** — I can attach the home office schedule to my records. Recommend **yes**. Priority — Include a consented label in filenames and headers.
 
 ### U027 · Ajay · school bus
 
-**7 / 9 / 8 / 9 / 7 / 7** · “The annual split helps. Our school year starts in June.”
+7 / 9 / 8 / 9 / 7 / 7 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> The annual split helps. Our school year starts in June.
+
+Return **yes** — I can track the 24 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
 
 ### U028 · Reva · wedding
 
-**9 / 9 / 6 / 5 / 8 / 6** · “I still have to subtract the agent charge by hand.”
+9 / 9 / 6 / 5 / 8 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> The fee line helps. My agent wants cash separately though.
+
+Return **yes** — I can check the ₹4,980 deduction before signing. Recommend **no**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U029 · Neil · insulation
 
-**8 / 9 / 8 / 7 / 8 / 9** · “I'd try each annual raise separately.”
+8 / 9 / 8 / 7 / 8 / 7 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> I'd try each annual raise separately.
+
+Return **yes** — I can model the first ₹62,880 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U030 · Sana · moving van
 
-**7 / 9 / 8 / 8 / 7 / 8** · “I didn't expect the last amount to reopen at work.”
+8 / 9 / 9 / 9 / 7 / 9 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> The history banner makes sense once I know the last estimate comes back.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
 
 ### U031 · Vinay · cycle
 
-**6 / 8 / 8 / 7 / 6 / 8** · “Sliding past the price sent me back to typing.”
+8 / 8 / 9 / 7 / 6 / 7 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — Yes.
-- First request — Validate grouping and flag values outside slider steps.
+> A smaller step would save me typing the cycle price again.
+
+Return **yes** — I can type ₹29,900 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U032 · Arun · extension
 
-**8 / 9 / 7 / 7 / 8 / 9** · “The bank collects only interest while we build.”
+8 / 9 / 7 / 7 / 8 / 6 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
 
-- Best feature — Schedule. Friction M — Immediate full disbursal assumed.
-- Reuse — Yes (a standard EMI baseline). Recommend — Yes.
-- First request — Explain unsupported repayment starts before entry.
+> The bank collects only interest while we build.
+
+Return **no** — Deferred or staged disbursal model matters for my extension decision. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
 
 ### U033 · Preeti · childcare
 
-**8 / 7 / 9 / 8 / 7 / 9** · “I want the finish month beside the new term.”
+8 / 7 / 9 / 8 / 7 / 8 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> I want the finish month beside the new term.
+
+Return **yes** — I can track the 9 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
 
 ### U034 · Avi · fridge
 
-**7 / 9 / 5 / 9 / 7 / 8** · “Why does paying early leave the shop's interest intact?”
+8 / 9 / 5 / 10 / 7 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> Why does paying early leave the shop's interest intact?
+
+Return **yes** — seeing a ₹4,771 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U035 · Maya · course upgrade
 
-**7 / 7 / 6 / 7 / 6 / 7** · “The spreadsheet opens with numbers but no course label.”
+7 / 7 / 6 / 7 / 6 / 7 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> The spreadsheet opens with numbers but no course label.
+
+Return **yes** — I can attach the course upgrade schedule to my records. Recommend **no**. Priority — Include a consented label in filenames and headers.
+
+## Private-sector professionals
 
 ### U036 · Nikhil · workstation
 
-**7 / 7 / 8 / 7 / 7 / 8** · “My expense folder already has a file called base.”
+7 / 7 / 8 / 7 / 7 / 8 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> My expense folder already has a file called base.
+
+Return **yes** — I can attach the workstation schedule to my records. Recommend **yes**. Priority — Include a consented label in filenames and headers.
 
 ### U037 · Tina · executive MBA
 
-**8 / 8 / 7 / 5 / 9 / 7** · “I need to model the study break.”
+8 / 8 / 7 / 5 / 9 / 7 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
 
-- Best feature — Schedule. Friction M — Immediate full disbursal assumed.
-- Reuse — Yes (a standard EMI baseline). Recommend — Yes.
-- First request — Explain unsupported repayment starts before entry.
+> I need to model the study break.
+
+Return **yes** — I can still price the normal repayment phase. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
 
 ### U038 · Abel · EV charger
 
-**6 / 8 / 7 / 9 / 7 / 9** · “Two company schemes look alike when numbered.”
+7 / 8 / 9 / 10 / 7 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> Naming the charger offers helps. Revising one still sends me back.
+
+Return **yes** — I can keep the EV charger quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U039 · Pia · standing desk
 
-**7 / 8 / 8 / 8 / 6 / 8** · “The handle jumps over my supplier's price.”
+9 / 8 / 8 / 9 / 6 / 9 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — Yes.
-- First request — Validate grouping and flag values outside slider steps.
+> The handle jumps over my supplier's price.
+
+Return **yes** — I can type ₹1,71,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U040 · Vik · overseas transfer
 
-**8 / 8 / 4 / 5 / 7 / 5** · “Even a small setup fee changes the saving here.”
+9 / 8 / 5 / 6 / 7 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> I'd check the net transfer as well as the lower cost.
+
+Return **yes** — I can check the ₹7,340 deduction before signing. Recommend **no**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U041 · Lila · sound studio
 
-**8 / 8 / 9 / 5 / 7 / 8** · “My project payouts arrive at different milestones.”
+8 / 8 / 9 / 5 / 7 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> My project payouts arrive at different milestones.
+
+Return **yes** — I can model the first ₹86,640 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U042 · Om · equipment
 
-**9 / 9 / 6 / 7 / 9 / 8** · “I'd like to reconcile the total with accounting.”
+9 / 9 / 6 / 7 / 9 / 8 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — Yes.
-- First request — Expose paise and explain final rounding.
+> I'd like to reconcile the total with accounting.
+
+Return **yes** — the schedule gives me a final debit of ₹16890.85. Recommend **yes**. Priority — Show exact values together on demand.
 
 ### U043 · Dia · sabbatical
 
-**8 / 8 / 6 / 8 / 7 / 8** · “I'd disable remembering before using a client laptop.”
+8 / 8 / 8 / 8 / 7 / 8 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> Private mode sounds right for a client laptop. I'd prefer an opening choice.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
 
 ### U044 · Sam · lease buyout
 
-**7 / 7 / 6 / 7 / 6 / 6** · “I needed the total to see what flat meant.”
+7 / 7 / 6 / 8 / 6 / 7 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — No (flat payoff assumptions). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> I needed the total to see what flat meant.
+
+Return **yes** — seeing a ₹35,624 gap helps me question the quote. Recommend **no**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U045 · Gita · renovation
 
-**8 / 7 / 7 / 9 / 8 / 8** · “I'd like to line this up with my transfer date.”
+8 / 7 / 7 / 9 / 8 / 8 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> I'd like to line this up with my transfer date.
+
+Return **yes** — I can track the 12 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
+
+## Self-employed and business owners
 
 ### U046 · Hari · bakery oven
 
-**8 / 9 / 5 / 7 / 8 / 7** · “The cheaper oven loan comes with a documentation bill.”
+10 / 9 / 6 / 7 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — Yes (the instalment estimate). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> I need the full oven price credited even after documentation costs.
+
+Return **yes** — I can check the ₹10,960 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U047 · Nita · textile stock
 
-**7 / 8 / 6 / 7 / 7 / 8** · “Sales peak twice. A fixed extra feels optimistic.”
+7 / 8 / 6 / 7 / 7 / 6 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> Sales peak twice. A fixed extra feels optimistic.
+
+Return **no** — Multiple one-time events matters for my textile stock decision. Recommend **no**. Priority — Support a list and cap events at payoff.
 
 ### U048 · Kabir · printing press
 
-**8 / 8 / 7 / 9 / 8 / 8** · “My accountant needs the press model beside the figures.”
+8 / 8 / 7 / 9 / 8 / 8 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> My accountant needs the press model beside the figures.
+
+Return **yes** — I can attach the printing press schedule to my records. Recommend **yes**. Priority — Include a consented label in filenames and headers.
 
 ### U049 · Veda · tailoring unit
 
-**9 / 9 / 5 / 8 / 10 / 8** · “The flat quote costs more than I expected.”
+10 / 9 / 6 / 9 / 10 / 9 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> The flat quote costs more than I expected.
+
+Return **yes** — seeing a ₹82,039 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U050 · John · food cart
 
-**6 / 9 / 8 / 9 / 5 / 8** · “I pasted the supplier amount with extra separators.”
+8 / 9 / 9 / 10 / 5 / 8 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — Yes.
-- First request — Validate grouping and flag values outside slider steps.
+> The cart quote pastes cleanly without the currency symbol.
+
+Return **yes** — I can type ₹13,20,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U051 · Rani · dairy chiller
 
-**8 / 7 / 7 / 6 / 9 / 7** · “Collections only begin after installation.”
+8 / 7 / 7 / 6 / 9 / 6 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
 
-- Best feature — Schedule. Friction M — Immediate full disbursal assumed.
-- Reuse — Yes (a standard EMI baseline). Recommend — Yes.
-- First request — Explain unsupported repayment starts before entry.
+> Collections only begin after installation.
+
+Return **no** — Deferred or staged disbursal model matters for my dairy chiller decision. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
 
 ### U052 · Omar · clinic fitout
 
-**5 / 8 / 6 / 9 / 6 / 8** · “I lost track of which offer included the longer term.”
+5 / 8 / 6 / 9 / 6 / 6 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — No.
-- First request — Save named comparison sets locally.
+> I can label the clinic terms. Editing the longer one should be quicker.
+
+Return **yes** — I can keep the clinic fitout quotes side by side. Recommend **no**. Priority — Add edit and cancel inside each card.
 
 ### U053 · Neha · salon chairs
 
-**6 / 9 / 6 / 8 / 7 / 7** · “Staff share this counter device.”
+7 / 9 / 7 / 10 / 7 / 8 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> I'd want a clear choice before entering prices at the salon counter.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
 
 ### U054 · Irfan · delivery stock
 
-**8 / 8 / 6 / 5 / 7 / 6** · “Could I add each festival's surplus?”
+8 / 8 / 6 / 5 / 7 / 7 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — No (only one lump sum). Recommend — No.
-- First request — Allow a dated list of extra payments.
+> Could I add each festival's surplus?
+
+Return **yes** — I can model the first ₹1,41,360 windfall. Recommend **no**. Priority — Support a list and cap events at payoff.
 
 ### U055 · Lara · pottery kiln
 
-**8 / 7 / 6 / 8 / 8 / 8** · “I bill quarterly and need dates for the kiln payment.”
+8 / 7 / 6 / 8 / 8 / 7 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> I bill quarterly and need dates for the kiln payment.
+
+Return **yes** — I can track the 18 payments even without dates. Recommend **no**. Priority — Allow optional month labels across schedule and export.
+
+## Personal-loan users
 
 ### U056 · Akash · debt consolidation
 
-**9 / 7 / 6 / 7 / 8 / 6** · “The lower rate has an up-front deduction.”
+9 / 7 / 6 / 8 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> I can see the deduction, but I need enough cash to close the other debt.
+
+Return **yes** — I can check the ₹3,000 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U057 · Simi · medical travel
 
-**5 / 9 / 7 / 7 / 6 / 7** · “I can see the interest gap but the lender names are missing.”
+6 / 9 / 8 / 8 / 6 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — No.
-- First request — Save named comparison sets locally.
+> The bank names are there. Can I change just one rate here?
+
+Return **yes** — I can keep the medical travel quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U058 · Jaya · emergency repair
 
-**8 / 9 / 8 / 8 / 8 / 8** · “I want to erase this estimate in one tap.”
+9 / 9 / 9 / 9 / 8 / 8 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> Going private later won't clear a repair estimate already saved.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
 
 ### U059 · Pavan · education dues
 
-**6 / 8 / 6 / 9 / 5 / 7** · “My last debit might differ by a few rupees.”
+6 / 8 / 6 / 9 / 5 / 6 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — Yes.
-- First request — Expose paise and explain final rounding.
+> My last debit might differ by a few rupees.
+
+Return **yes** — the schedule gives me a final debit of ₹11152.33. Recommend **no**. Priority — Show exact values together on demand.
 
 ### U060 · Aria · dental work
 
-**8 / 7 / 5 / 9 / 9 / 8** · “Both quotes say ten percent. I didn't expect different payments.”
+8 / 7 / 6 / 10 / 9 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> I get the two totals now. What if the dentist rebates interest?
+
+Return **yes** — seeing a ₹15,081 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U061 · Sid · family event
 
-**8 / 9 / 8 / 5 / 9 / 6** · “A refund and a bonus arrive three months apart.”
+8 / 9 / 8 / 5 / 9 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — No (only one lump sum). Recommend — No.
-- First request — Allow a dated list of extra payments.
+> A refund and a bonus arrive three months apart.
+
+Return **yes** — I can model the first ₹12,600 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U062 · Kim · rent arrears
 
-**8 / 7 / 7 / 8 / 7 / 7** · “My comma typo still produced a neat answer.”
+9 / 7 / 8 / 8 / 7 / 7 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — Yes.
-- First request — Validate grouping and flag values outside slider steps.
+> The comma warning helps. My rent message includes a rupee sign too.
+
+Return **yes** — I can type ₹74,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U063 · Zain · house painting
 
-**8 / 8 / 6 / 9 / 8 / 8** · “I need this finished before the lease renews.”
+8 / 8 / 6 / 9 / 8 / 7 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> I need this finished before the lease renews.
+
+Return **yes** — I can track the 30 payments even without dates. Recommend **no**. Priority — Allow optional month labels across schedule and export.
 
 ### U064 · Indu · legal costs
 
-**7 / 8 / 6 / 8 / 6 / 7** · “I want a reference on the copy for my records.”
+7 / 8 / 6 / 8 / 6 / 7 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> I want a reference on the copy for my records.
+
+Return **yes** — I can attach the legal costs schedule to my records. Recommend **no**. Priority — Include a consented label in filenames and headers.
 
 ### U065 · Naveen · plumbing
 
-**6 / 8 / 6 / 6 / 6 / 6** · “I'd like the cash I'll actually receive.”
+6 / 8 / 7 / 6 / 6 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> The net figure tells me whether I can actually pay the plumber.
+
+Return **yes** — I can check the ₹4,900 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
+
+## Home and land loan users
 
 ### U066 · Sara · first flat
 
-**7 / 8 / 6 / 8 / 8 / 8** · “I want to keep both bank offers for the site visit.”
+9 / 8 / 7 / 8 / 8 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> I'd keep both bank names and change one rate during the site visit.
+
+Return **yes** — I can keep the first flat quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U067 · Manu · plot
 
-**8 / 9 / 8 / 8 / 8 / 7** · “The land payment must end before my pension starts.”
+8 / 9 / 8 / 8 / 8 / 8 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> The land payment must end before my pension starts.
+
+Return **yes** — I can track the 180 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
 
 ### U068 · Rita · townhouse
 
-**8 / 8 / 8 / 5 / 9 / 7** · “I'd put my tax refund in every year.”
+8 / 8 / 8 / 5 / 9 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> I'd put my tax refund in every year.
+
+Return **yes** — I can model the first ₹3,63,120 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U069 · Adi · construction
 
-**8 / 8 / 7 / 5 / 9 / 7** · “The bank releases money floor by floor.”
+8 / 8 / 7 / 5 / 9 / 6 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
 
-- Best feature — Schedule. Friction M — Immediate full disbursal assumed.
-- Reuse — Yes (a standard EMI baseline). Recommend — Yes.
-- First request — Explain unsupported repayment starts before entry.
+> The bank releases money floor by floor.
+
+Return **no** — Deferred or staged disbursal model matters for my construction decision. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
 
 ### U070 · Anil · farmhouse
 
-**7 / 9 / 5 / 8 / 6 / 7** · “The long term makes even tiny rounding gaps noticeable.”
+7 / 9 / 5 / 8 / 6 / 7 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — No.
-- First request — Expose paise and explain final rounding.
+> The long term makes even tiny rounding gaps noticeable.
+
+Return **yes** — the schedule gives me a final debit of ₹50049.60. Recommend **no**. Priority — Show exact values together on demand.
 
 ### U071 · Lina · apartment
 
-**7 / 8 / 6 / 9 / 6 / 8** · “There are two properties in my email. Which is this?”
+7 / 8 / 6 / 9 / 6 / 8 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> There are two properties in my email. Which is this?
+
+Return **yes** — I can attach the apartment schedule to my records. Recommend **yes**. Priority — Include a consented label in filenames and headers.
 
 ### U072 · Dinesh · refinance
 
-**8 / 9 / 6 / 6 / 8 / 7** · “Switching banks involves a valuation bill too.”
+8 / 9 / 7 / 8 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — Yes (the instalment estimate). Recommend — Yes.
-- First request — Add optional fees and separate net cash received.
+> My valuation bill is separate. Deducting it here changes the payout.
+
+Return **yes** — I can check the ₹1,15,580 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U073 · Nora · land registration
 
-**7 / 8 / 8 / 7 / 6 / 7** · “Can I pay extra after each harvest?”
+7 / 8 / 8 / 7 / 6 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — Yes (testing an early payment). Recommend — Yes.
-- First request — Allow a dated list of extra payments.
+> Can I pay extra after each harvest?
+
+Return **yes** — I can model the first ₹7,67,880 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U074 · Balu · resale flat
 
-**8 / 7 / 5 / 9 / 9 / 9** · “The agent's flat quote looks deceptively small.”
+10 / 7 / 6 / 9 / 9 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — No.
-- First request — Show one worked flat versus reducing example.
+> The agent's flat quote looks deceptively small.
+
+Return **yes** — seeing a ₹11,49,834 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U075 · Jai · duplex
 
-**6 / 7 / 9 / 8 / 7 / 8** · “Can I see the balance on my fiftieth birthday?”
+6 / 7 / 9 / 8 / 7 / 8 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> Can I see the balance on my fiftieth birthday?
+
+Return **yes** — I can track the 180 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
+
+## Vehicle and two-wheeler buyers
 
 ### U076 · Mira · hatchback
 
-**6 / 8 / 6 / 6 / 7 / 6** · “A larger deposit makes the loan smaller. What about the cash I put in?”
+6 / 8 / 6 / 6 / 7 / 6 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
 
-- Best feature — Compare. Friction V — Deposit outside loan totals.
-- Reuse — No (deposit outside loan totals). Recommend — No.
-- First request — Show deposit alongside total outlay.
+> A larger deposit makes the loan smaller. What about the cash I put in?
+
+Return **no** — Deposit line matters for my hatchback decision. Recommend **no**. Priority — Separate initial cash from financed costs.
 
 ### U077 · Rohan · motorcycle
 
-**7 / 8 / 6 / 7 / 6 / 7** · “I had to subtract my trade-in myself.”
+7 / 8 / 6 / 7 / 6 / 7 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
 
-- Best feature — Compare. Friction V — Deposit outside loan totals.
-- Reuse — Yes (trying a different deposit). Recommend — Yes.
-- First request — Show deposit alongside total outlay.
+> I had to subtract my trade-in myself.
+
+Return **yes** — I can isolate ₹15,718 of interest savings. Recommend **no**. Priority — Separate initial cash from financed costs.
 
 ### U078 · Esha · moped
 
-**8 / 7 / 6 / 8 / 8 / 8** · “The showroom flat offer sounded half as costly.”
+9 / 7 / 6 / 9 / 8 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — Yes.
-- First request — Show one worked flat versus reducing example.
+> The worked example helps me question the showroom rate.
+
+Return **yes** — seeing a ₹22,107 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U079 · Alex · van
 
-**8 / 9 / 5 / 7 / 8 / 7** · “I want to hold the vehicle price steady while changing the deposit.”
+8 / 9 / 5 / 7 / 8 / 7 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
 
-- Best feature — Compare. Friction V — Deposit outside loan totals.
-- Reuse — Yes (trying a different deposit). Recommend — No.
-- First request — Show deposit alongside total outlay.
+> I want to hold the vehicle price steady while changing the deposit.
+
+Return **yes** — I can isolate ₹4,386 of interest savings. Recommend **no**. Priority — Separate initial cash from financed costs.
 
 ### U080 · Veer · electric cycle
 
-**8 / 9 / 8 / 7 / 8 / 7** · “My trade-in leaves an odd amount between stops.”
+9 / 9 / 9 / 7 / 8 / 9 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — Yes.
-- First request — Validate grouping and flag values outside slider steps.
+> My trade-in leaves an odd amount between stops.
+
+Return **yes** — I can type ₹67,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U081 · Rosa · used car
 
-**8 / 7 / 5 / 7 / 8 / 6** · “The processing fee might overturn the discount.”
+8 / 7 / 6 / 8 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — No (interest excludes charges). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> The fee changes the discount. Will I still get the amount due to the seller?
+
+Return **yes** — I can check the ₹2,720 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U082 · Varun · pickup
 
-**8 / 9 / 4 / 7 / 9 / 6** · “I care about cash plus instalments together.”
+8 / 9 / 4 / 7 / 9 / 8 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
 
-- Best feature — Compare. Friction V — Deposit outside loan totals.
-- Reuse — No (deposit outside loan totals). Recommend — No.
-- First request — Show deposit alongside total outlay.
+> I care about cash plus instalments together.
+
+Return **yes** — I can isolate ₹4,298 of interest savings. Recommend **yes**. Priority — Separate initial cash from financed costs.
 
 ### U083 · Leah · scooter
 
-**5 / 7 / 6 / 8 / 4 / 7** · “I'd keep a card for each dealer.”
+7 / 7 / 8 / 8 / 4 / 6 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — No.
-- First request — Save named comparison sets locally.
+> I'd name the dealers and adjust the second quote on the spot.
+
+Return **yes** — I can keep the scooter quotes side by side. Recommend **no**. Priority — Add edit and cancel inside each card.
 
 ### U084 · Arif · taxi
 
-**8 / 7 / 7 / 5 / 9 / 6** · “Can I count both seasonal incentives?”
+8 / 7 / 7 / 5 / 9 / 7 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — No (only one lump sum). Recommend — No.
-- First request — Allow a dated list of extra payments.
+> Can I count both seasonal incentives?
+
+Return **yes** — I can model the first ₹90,000 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U085 · Mina · SUV
 
-**7 / 8 / 5 / 7 / 6 / 6** · “I need a place for the exchange allowance.”
+7 / 8 / 5 / 7 / 6 / 7 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
 
-- Best feature — Compare. Friction V — Deposit outside loan totals.
-- Reuse — No (deposit outside loan totals). Recommend — No.
-- First request — Show deposit alongside total outlay.
+> I need a place for the exchange allowance.
+
+Return **yes** — I can isolate ₹15,433 of interest savings. Recommend **no**. Priority — Separate initial cash from financed costs.
+
+## Financially experienced users
 
 ### U086 · Tej · bond backed credit
 
-**7 / 7 / 7 / 8 / 7 / 7** · “Show the residual when I sum rounded rows.”
+7 / 7 / 7 / 8 / 7 / 8 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — Yes.
-- First request — Expose paise and explain final rounding.
+> Show the residual when I sum rounded rows.
+
+Return **yes** — the schedule gives me a final debit of ₹116721.94. Recommend **yes**. Priority — Show exact values together on demand.
 
 ### U087 · Pooja · bridge finance
 
-**7 / 9 / 7 / 6 / 8 / 8** · “Interest alone misses the origination charge.”
+9 / 9 / 9 / 7 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — Yes (the instalment estimate). Recommend — Yes.
-- First request — Add optional fees and separate net cash received.
+> The origination fee is visible. I'd prefer the same net drawdown on each card.
+
+Return **yes** — I can check the ₹8,500 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U088 · Jatin · capital equipment
 
-**7 / 9 / 8 / 9 / 8 / 7** · “I'd archive a deal reference with every workbook.”
+7 / 9 / 8 / 9 / 8 / 8 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
 
-- Best feature — Exports. Friction E — Unlabelled report context.
-- Reuse — Yes (keeping a schedule). Recommend — Yes.
-- First request — Offer an optional report title.
+> I'd archive a deal reference with every workbook.
+
+Return **yes** — I can attach the capital equipment schedule to my records. Recommend **yes**. Priority — Include a consented label in filenames and headers.
 
 ### U089 · Faye · staff advance
 
-**8 / 7 / 7 / 8 / 9 / 7** · “I need the flat allocation assumption on the handout.”
+10 / 7 / 8 / 9 / 9 / 9 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — Yes.
-- First request — Show one worked flat versus reducing example.
+> The no-rebate line helps. How is flat interest split on an early debit?
+
+Return **yes** — seeing a ₹4,44,039 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U090 · Ashok · portfolio loan
 
-**7 / 8 / 8 / 6 / 7 / 6** · “A series of redemptions would be closer to my plan.”
+7 / 8 / 8 / 6 / 7 / 8 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
 
-- Best feature — Prepay. Friction P — Only one lump sum.
-- Reuse — No (only one lump sum). Recommend — No.
-- First request — Allow a dated list of extra payments.
+> A series of redemptions would be closer to my plan.
+
+Return **yes** — I can model the first ₹3,15,600 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+
+## Users with limited technical knowledge
 
 ### U091 · Joy · sewing machine
 
-**5 / 7 / 8 / 8 / 5 / 7** · “I tapped the line and nothing moved.”
+5 / 7 / 9 / 10 / 5 / 7 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
 
-- Best feature — Live EMI. Friction I — Amount interpretation.
-- Reuse — Yes (checking an exact typed amount). Recommend — No.
-- First request — Validate grouping and flag values outside slider steps.
+> The machine price sits between steps. Could I nudge it by a hundred?
+
+Return **yes** — I can type ₹93,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
 
 ### U092 · Madhu · water pump
 
-**6 / 9 / 6 / 9 / 6 / 7** · “A worked example would explain that second button.”
+6 / 9 / 8 / 10 / 6 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — Yes.
-- First request — Show one worked flat versus reducing example.
+> Seeing both interest amounts helped more than reading the two labels.
+
+Return **yes** — seeing a ₹7,124 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
 
 ### U093 · Rafi · phone
 
-**7 / 9 / 8 / 7 / 7 / 8** · “My son uses this browser too.”
+9 / 9 / 9 / 8 / 7 / 8 · **History** · Friction S — Automatic recall on shared screens · Missing — First-use storage choice
 
-- Best feature — History. Friction S — Unexpected recall on shared devices.
-- Reuse — Yes (a quick private estimate on my own device). Recommend — Yes.
-- First request — Offer a private session before entry.
+> I'd like a reminder before my phone estimate gets saved on the family browser.
+
+Return **yes** — I can start privately on a borrowed screen. Recommend **yes**. Priority — Ask before first automatic save and explain existing history.
 
 ### U094 · Umair · spectacles
 
-**8 / 9 / 4 / 7 / 8 / 7** · “I multiplied the number at the top and got stuck.”
+8 / 9 / 4 / 7 / 8 / 8 · **Schedule** · Friction R — Rounded figures appear inconsistent · Missing — Paise view for totals and savings
 
-- Best feature — Schedule. Friction R — Independent rounding.
-- Reuse — Yes (the monthly split). Recommend — No.
-- First request — Expose paise and explain final rounding.
+> I multiplied the number at the top and got stuck.
+
+Return **yes** — the schedule gives me a final debit of ₹843.99. Recommend **yes**. Priority — Show exact values together on demand.
 
 ### U095 · Aditi · freezer
 
-**8 / 8 / 8 / 8 / 9 / 8** · “A date would be easier than counting forward.”
+8 / 8 / 8 / 8 / 9 / 8 · **Schedule** · Friction D — Month numbers need a calendar · Missing — First EMI date
 
-- Best feature — Schedule. Friction D — Months lack dates.
-- Reuse — Yes (the closing balance). Recommend — Yes.
-- First request — Add an optional first EMI date.
+> A date would be easier than counting forward.
+
+Return **yes** — I can track the 9 payments even without dates. Recommend **yes**. Priority — Allow optional month labels across schedule and export.
+
+## Users comparing multiple loan offers
 
 ### U096 · Kunal · balance transfer
 
-**6 / 9 / 7 / 7 / 7 / 6** · “Three lenders and three numbers to remember.”
+6 / 9 / 8 / 8 / 7 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — No (temporary numbered offers). Recommend — No.
-- First request — Save named comparison sets locally.
+> Names solve the shortlist problem. Revising one of three is still awkward.
+
+Return **yes** — I can keep the balance transfer quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U097 · Zara · study refinance
 
-**8 / 9 / 4 / 7 / 9 / 8** · “One lender takes a fee from the payout.”
+8 / 9 / 4 / 7 / 9 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
 
-- Best feature — Compare. Friction F — Interest excludes charges.
-- Reuse — Yes (the instalment estimate). Recommend — No.
-- First request — Add optional fees and separate net cash received.
+> Lowest cost looks good until I check how much reaches the study account.
+
+Return **yes** — I can check the ₹8,560 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
 
 ### U098 · Jayant · fleet van
 
-**6 / 7 / 5 / 5 / 7 / 6** · “The deposits differ across all three dealers.”
+6 / 7 / 5 / 5 / 7 / 5 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
 
-- Best feature — Compare. Friction V — Deposit outside loan totals.
-- Reuse — No (deposit outside loan totals). Recommend — No.
-- First request — Show deposit alongside total outlay.
+> The deposits differ across all three dealers.
+
+Return **no** — Deposit line matters for my fleet van decision. Recommend **no**. Priority — Separate initial cash from financed costs.
 
 ### U099 · Nidhi · shop upgrade
 
-**7 / 8 / 6 / 7 / 7 / 7** · “I'd like to carry this shortlist into tomorrow's meeting.”
+8 / 8 / 7 / 9 / 7 / 8 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
 
-- Best feature — Compare. Friction C — Temporary numbered offers.
-- Reuse — Yes (checking offer totals). Recommend — Yes.
-- First request — Save named comparison sets locally.
+> I'd keep the shop shortlist and update a single term at tomorrow's meeting.
+
+Return **yes** — I can keep the shop upgrade quotes side by side. Recommend **yes**. Priority — Add edit and cancel inside each card.
 
 ### U100 · Tom · electronics
 
-**8 / 7 / 6 / 9 / 7 / 8** · “One annual rate is flat and the other two aren't.”
+8 / 7 / 7 / 10 / 7 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
 
-- Best feature — Compare. Friction T — Flat payoff assumptions.
-- Reuse — Yes (comparing rate methods). Recommend — Yes.
-- First request — Show one worked flat versus reducing example.
+> One annual rate is flat and the other two aren't.
+
+Return **yes** — seeing a ₹30,807 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.

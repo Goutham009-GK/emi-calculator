@@ -1,910 +1,1130 @@
-# LoanLens | 100 journeys
+# LoanLens · 100 borrower journeys
 
-**Simulation · 24 December 2026.** No people were recruited. Profiles, actions, impressions and ratings are synthetic. Numeric estimates come from executing the repository calculation code. See [QA evidence](QA_REPORT.md).
+24 December 2026 · **Synthetic study, zero participants.** Scenarios, comments, intent and scores are authored. Only calculations were replayed for every profile. [QA](QA_REPORT.md) separates live interactions, code tests and untested hypotheses.
 
-For each journey enter A in Calculator, then try B (and C where listed). Figures after the arrow are EMI and total paid, rounded for reading. Desktop profiles include a simulated phone follow-up.
+The existing V4 cohort was reused for continuity. The current scenarios revise selected prices, rates and fees. Each line gives annual rate, original months, then tested EMI and interest rounded to rupees. A, B and C follow input order. All decisions are simulated.
+
+## Students and first-time borrowers
 
 ### U001 · Asha · laptop
 
-Students and first-time borrowers · 25 · Android · Finance intermediate, tech intermediate, EMI tools new.
+Age 25 · Finance intermediate · Tech intermediate · Calculator experience new · Android
 
-- A. ₹76,000 · 0% reducing · 48 mo → ₹1,583 EMI, ₹76,000 total over 48 months.
-- B. ₹76,000 · 0.5% reducing · 48 mo → ₹1,600 EMI, ₹76,778 total over 48 months.
+For laptop, put a 2% fee on A only and compare the net payout with B. Check whether ₹74,480 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹778 more in repayments than A. Test a separate fee of ₹1,520 on A outside LoanLens.
+- A · ₹76,000 at 0% reducing for 48 months, ₹1,520 fee → EMI ₹1,583, interest ₹0
+- B · ₹76,000 at 0.5% reducing for 48 months → EMI ₹1,600, interest ₹778
+
+B has the lowest modelled interest plus fees. A and B differ by ₹742. A releases ₹74,480 after the deduction.
 
 ### U002 · Dev · hostel
 
-Students and first-time borrowers · 23 · Android · Finance basic, tech advanced, EMI tools new.
+Age 23 · Finance basic · Tech advanced · Calculator experience new · Android
 
-- A. ₹95,000 · 13.5% reducing · 9 mo → ₹11,158 EMI, ₹1,00,423 total over 9 months.
-- B. ₹95,000 · 13.5% reducing · 21 mo → ₹5,104 EMI, ₹1,07,194 total over 21 months.
+For hostel, name each card and try to revise one term without replacing the others. Retain the 13.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹6,771 more in repayments than A.
+- A · ₹95,000 at 13.5% reducing for 9 months → EMI ₹11,158, interest ₹5,423
+- B · ₹95,000 at 13.5% reducing for 21 months → EMI ₹5,104, interest ₹12,194
+
+A has the lowest modelled interest plus fees. A and B differ by ₹6,771.
 
 ### U003 · Noor · design course
 
-Students and first-time borrowers · 20 · Desktop then Android · Finance advanced, tech intermediate, EMI tools frequent.
+Age 20 · Finance advanced · Tech intermediate · Calculator experience frequent · Desktop then Android
 
-- A. ₹1,63,000 · 13.5% reducing · 12 mo → ₹14,597 EMI, ₹1,75,164 total over 12 months.
-- B. ₹1,63,000 · 15.0% reducing · 12 mo → ₹14,712 EMI, ₹1,76,545 total over 12 months.
+For design course, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹14,597 debit.
 
-Check the first row against a delayed start. B costs ₹1,381 more in repayments than A.
+- A · ₹1,63,000 at 13.5% reducing for 12 months → EMI ₹14,597, interest ₹12,164
+- B · ₹1,63,000 at 15% reducing for 12 months → EMI ₹14,712, interest ₹13,545
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,381. Neither models the delay.
 
 ### U004 · Ravi · camera
 
-Students and first-time borrowers · 25 · iPhone · Finance advanced, tech intermediate, EMI tools occasional.
+Age 25 · Finance advanced · Tech intermediate · Calculator experience occasional · iPhone
 
-- A. ₹37,000 · 10% reducing · 48 mo → ₹938 EMI, ₹45,044 total over 48 months.
-- B. ₹37,000 · 11.5% reducing · 48 mo → ₹965 EMI, ₹46,334 total over 48 months.
+For camera, reconcile the headline with the last debit. Multiply the displayed ₹938 by 48 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹1,290 more in repayments than A.
+- A · ₹37,000 at 10% reducing for 48 months → EMI ₹938, interest ₹8,044
+- B · ₹37,000 at 11.5% reducing for 48 months → EMI ₹965, interest ₹9,334
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,290.
 
 ### U005 · Isha · coaching
 
-Students and first-time borrowers · 22 · Android · Finance advanced, tech advanced, EMI tools new.
+Age 22 · Finance advanced · Tech advanced · Calculator experience new · Android
 
-- A. ₹94,000 · 9.5% reducing · 24 mo → ₹4,316 EMI, ₹1,03,583 total over 24 months.
-- B. ₹94,000 · 11.0% reducing · 24 mo → ₹4,381 EMI, ₹1,05,147 total over 24 months.
+For coaching, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹94,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹1,564 more in repayments than A.
+- A · ₹94,000 at 9.5% reducing for 24 months → EMI ₹4,316, interest ₹9,583
+- B · ₹94,000 at 11% reducing for 24 months → EMI ₹4,381, interest ₹11,147
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,564.
 
 ### U006 · Joel · books
 
-Students and first-time borrowers · 23 · Desktop then Android · Finance advanced, tech basic, EMI tools frequent.
+Age 23 · Finance advanced · Tech basic · Calculator experience frequent · Desktop then Android
 
-- A. ₹8,500 · 16% reducing · 18 mo → ₹534 EMI, ₹9,617 total over 18 months.
-- B. ₹8,500 · 17.5% reducing · 18 mo → ₹540 EMI, ₹9,726 total over 18 months.
+For books, paste the principal and check the nearest slider value before editing the rate. Keep ₹8,500 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹109 more in repayments than A.
+- A · ₹8,500 at 16% reducing for 18 months → EMI ₹534, interest ₹1,117
+- B · ₹8,500 at 17.5% reducing for 18 months → EMI ₹540, interest ₹1,226
+
+A has the lowest modelled interest plus fees. A and B differ by ₹109.
 
 ### U007 · Tara · internship deposit
 
-Students and first-time borrowers · 23 · Desktop then Android · Finance basic, tech basic, EMI tools occasional.
+Age 23 · Finance basic · Tech basic · Calculator experience occasional · Desktop then Android
 
-- A. ₹1,57,000 · 15% reducing · 60 mo → ₹3,735 EMI, ₹2,24,101 total over 60 months.
-- B. ₹1,57,000 · 15.5% reducing · 60 mo → ₹3,776 EMI, ₹2,26,581 total over 60 months.
+For internship deposit, find the final debit and align the year breakdown with a personal deadline. Map month 60 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹2,480 more in repayments than A.
+- A · ₹1,57,000 at 15% reducing for 60 months → EMI ₹3,735, interest ₹67,101
+- B · ₹1,57,000 at 15.5% reducing for 60 months → EMI ₹3,776, interest ₹69,581
+
+A has the lowest modelled interest plus fees. A and B differ by ₹2,480.
 
 ### U008 · Aman · college scooter
 
-Students and first-time borrowers · 23 · Android · Finance advanced, tech intermediate, EMI tools new.
+Age 23 · Finance advanced · Tech intermediate · Calculator experience new · Android
 
-- A. ₹1,64,000 · 9.5% reducing · 24 mo → ₹7,530 EMI, ₹1,80,719 total over 24 months.
-- B. ₹1,64,000 · 9.5% flat · 24 mo → ₹8,132 EMI, ₹1,95,160 total over 24 months.
+For college scooter, read the example and check flat early settlement assumptions. Explain the ₹14,441 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹14,441 more in repayments than A.
+- A · ₹1,64,000 at 9.5% reducing for 24 months → EMI ₹7,530, interest ₹16,719
+- B · ₹1,64,000 at 9.5% flat for 24 months → EMI ₹8,132, interest ₹31,160
+
+A has the lowest modelled interest plus fees. A and B differ by ₹14,441.
 
 ### U009 · Zoya · dental kit
 
-Students and first-time borrowers · 18 · Android · Finance basic, tech advanced, EMI tools new.
+Age 18 · Finance basic · Tech advanced · Calculator experience new · Android
 
-- A. ₹57,000 · 16% reducing · 30 mo → ₹2,318 EMI, ₹69,532 total over 30 months.
-- B. ₹57,000 · 16% reducing · 30 mo + ₹570/mo + ₹6,840 after EMI 5 → ₹2,318 EMI, ₹64,853 total over 21 months.
+For dental kit, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 5.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹4,679 less in repayments than A and finishes 9 months earlier.
+- A · ₹57,000 at 16% reducing for 30 months → EMI ₹2,318, interest ₹12,532
+- B · ₹57,000 at 16% reducing for 30 months, ₹570 monthly plus ₹6,840 after EMI 5 → EMI ₹2,318, interest ₹7,853
+
+B closes 9 months earlier and saves ₹4,679 before charges.
 
 ### U010 · Jay · exam fees
 
-Students and first-time borrowers · 26 · Desktop then Android · Finance intermediate, tech intermediate, EMI tools occasional.
+Age 26 · Finance intermediate · Tech intermediate · Calculator experience occasional · Desktop then Android
 
-- A. ₹1,65,000 · 16% reducing · 48 mo → ₹4,676 EMI, ₹2,24,455 total over 48 months.
-- B. ₹1,65,000 · 16.5% reducing · 48 mo → ₹4,719 EMI, ₹2,26,488 total over 48 months.
+For exam fees, paste the principal and check the nearest slider value before editing the rate. Keep ₹1,65,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹2,033 more in repayments than A.
+- A · ₹1,65,000 at 16% reducing for 48 months → EMI ₹4,676, interest ₹59,455
+- B · ₹1,65,000 at 16.5% reducing for 48 months → EMI ₹4,719, interest ₹61,488
+
+A has the lowest modelled interest plus fees. A and B differ by ₹2,033.
 
 ### U011 · Bina · tablet
 
-Students and first-time borrowers · 21 · Desktop then Android · Finance basic, tech intermediate, EMI tools new.
+Age 21 · Finance basic · Tech intermediate · Calculator experience new · Desktop then Android
 
-- A. ₹1,39,000 · 15% reducing · 60 mo → ₹3,307 EMI, ₹1,98,408 total over 60 months.
-- B. ₹1,39,000 · 15.5% reducing · 60 mo → ₹3,343 EMI, ₹2,00,604 total over 60 months.
+For tablet, put a 2% fee on A only and compare the net payout with B. Check whether ₹1,36,220 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹2,196 more in repayments than A. Test a separate fee of ₹2,780 on A outside LoanLens.
+- A · ₹1,39,000 at 15% reducing for 60 months, ₹2,780 fee → EMI ₹3,307, interest ₹59,408
+- B · ₹1,39,000 at 15.5% reducing for 60 months → EMI ₹3,343, interest ₹61,604
+
+B has the lowest modelled interest plus fees. A and B differ by ₹584. A releases ₹1,36,220 after the deduction.
 
 ### U012 · Luis · language school
 
-Students and first-time borrowers · 26 · Android · Finance intermediate, tech intermediate, EMI tools new.
+Age 26 · Finance intermediate · Tech intermediate · Calculator experience new · Android
 
-- A. ₹1,62,000 · 12% reducing · 36 mo → ₹5,381 EMI, ₹1,93,706 total over 36 months.
-- B. ₹1,62,000 · 12.5% reducing · 36 mo → ₹5,419 EMI, ₹1,95,102 total over 36 months.
+For language school, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹5,381 debit.
 
-Check the first row against a delayed start. B costs ₹1,396 more in repayments than A.
+- A · ₹1,62,000 at 12% reducing for 36 months → EMI ₹5,381, interest ₹31,706
+- B · ₹1,62,000 at 12.5% reducing for 36 months → EMI ₹5,419, interest ₹33,102
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,396. Neither models the delay.
 
 ### U013 · Meera · room deposit
 
-Students and first-time borrowers · 19 · Android · Finance advanced, tech advanced, EMI tools new.
+Age 19 · Finance advanced · Tech advanced · Calculator experience new · Android
 
-- A. ₹50,000 · 12% reducing · 24 mo → ₹2,354 EMI, ₹56,488 total over 24 months.
-- B. ₹50,000 · 12% reducing · 36 mo → ₹1,661 EMI, ₹59,786 total over 36 months.
+For room deposit, name each card and try to revise one term without replacing the others. Retain the 12% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹3,298 more in repayments than A.
+- A · ₹50,000 at 12% reducing for 24 months → EMI ₹2,354, interest ₹6,488
+- B · ₹50,000 at 12% reducing for 36 months → EMI ₹1,661, interest ₹9,786
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,298.
 
 ### U014 · Yash · lab computer
 
-Students and first-time borrowers · 21 · Android · Finance intermediate, tech intermediate, EMI tools frequent.
+Age 21 · Finance intermediate · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹1,40,000 · 15% reducing · 48 mo → ₹3,896 EMI, ₹1,87,023 total over 48 months.
-- B. ₹1,40,000 · 16% reducing · 48 mo → ₹3,968 EMI, ₹1,90,447 total over 48 months.
+For lab computer, reconcile the headline with the last debit. Multiply the displayed ₹3,896 by 48 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹3,424 more in repayments than A.
+- A · ₹1,40,000 at 15% reducing for 48 months → EMI ₹3,896, interest ₹47,023
+- B · ₹1,40,000 at 16% reducing for 48 months → EMI ₹3,968, interest ₹50,447
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,424.
 
 ### U015 · Ali · certification
 
-Students and first-time borrowers · 19 · iPhone · Finance advanced, tech basic, EMI tools new.
+Age 19 · Finance advanced · Tech basic · Calculator experience new · iPhone
 
-- A. ₹94,000 · 11.25% reducing · 24 mo → ₹4,392 EMI, ₹1,05,409 total over 24 months.
-- B. ₹94,000 · 12.75% reducing · 24 mo → ₹4,458 EMI, ₹1,06,990 total over 24 months.
+For certification, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹94,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹1,580 more in repayments than A.
+- A · ₹94,000 at 11.25% reducing for 24 months → EMI ₹4,392, interest ₹11,409
+- B · ₹94,000 at 12.75% reducing for 24 months → EMI ₹4,458, interest ₹12,990
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,580.
+
+## Salaried employees
 
 ### U016 · Anu · relocation
 
-Salaried employees · 61 · Android · Finance advanced, tech advanced, EMI tools frequent.
+Age 61 · Finance advanced · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹4,93,000 · 13.5% reducing · 12 mo → ₹44,149 EMI, ₹5,29,790 total over 12 months.
-- B. ₹4,93,000 · 13.5% reducing · 24 mo → ₹23,554 EMI, ₹5,65,298 total over 24 months.
+For relocation, name each card and try to revise one term without replacing the others. Retain the 13.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹35,508 more in repayments than A.
+- A · ₹4,93,000 at 13.5% reducing for 12 months → EMI ₹44,149, interest ₹36,790
+- B · ₹4,93,000 at 13.5% reducing for 24 months → EMI ₹23,554, interest ₹72,298
+
+A has the lowest modelled interest plus fees. A and B differ by ₹35,508.
 
 ### U017 · Ben · kitchen
 
-Salaried employees · 27 · Android · Finance intermediate, tech advanced, EMI tools new.
+Age 27 · Finance intermediate · Tech advanced · Calculator experience new · Android
 
-- A. ₹5,46,000 · 15% reducing · 24 mo → ₹26,474 EMI, ₹6,35,369 total over 24 months.
-- B. ₹5,46,000 · 15% reducing · 24 mo + ₹5,460/mo + ₹65,520 after EMI 7 → ₹26,474 EMI, ₹6,07,885 total over 17 months.
+For kitchen, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 7.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹27,484 less in repayments than A and finishes 7 months earlier.
+- A · ₹5,46,000 at 15% reducing for 24 months → EMI ₹26,474, interest ₹89,369
+- B · ₹5,46,000 at 15% reducing for 24 months, ₹5,460 monthly plus ₹65,520 after EMI 7 → EMI ₹26,474, interest ₹61,885
+
+B closes 7 months earlier and saves ₹27,484 before charges.
 
 ### U018 · Kiran · roof repair
 
-Salaried employees · 65 · iPhone · Finance basic, tech advanced, EMI tools new.
+Age 65 · Finance basic · Tech advanced · Calculator experience new · iPhone
 
-- A. ₹3,79,000 · 16% reducing · 30 mo → ₹15,411 EMI, ₹4,62,328 total over 30 months.
-- B. ₹3,79,000 · 17.5% reducing · 30 mo → ₹15,688 EMI, ₹4,70,646 total over 30 months.
+For roof repair, find the final debit and align the year breakdown with a personal deadline. Map month 30 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹8,318 more in repayments than A.
+- A · ₹3,79,000 at 16% reducing for 30 months → EMI ₹15,411, interest ₹83,328
+- B · ₹3,79,000 at 17.5% reducing for 30 months → EMI ₹15,688, interest ₹91,646
+
+A has the lowest modelled interest plus fees. A and B differ by ₹8,318.
 
 ### U019 · Riya · nursery fees
 
-Salaried employees · 28 · Android · Finance basic, tech intermediate, EMI tools occasional.
+Age 28 · Finance basic · Tech intermediate · Calculator experience occasional · Android
 
-- A. ₹1,96,000 · 12% reducing · 30 mo → ₹7,595 EMI, ₹2,27,839 total over 30 months.
-- B. ₹1,96,000 · 13% reducing · 30 mo → ₹7,687 EMI, ₹2,30,623 total over 30 months.
+For nursery fees, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹1,96,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹2,784 more in repayments than A.
+- A · ₹1,96,000 at 12% reducing for 30 months → EMI ₹7,595, interest ₹31,839
+- B · ₹1,96,000 at 13% reducing for 30 months → EMI ₹7,687, interest ₹34,623
+
+A has the lowest modelled interest plus fees. A and B differ by ₹2,784.
 
 ### U020 · Max · furniture
 
-Salaried employees · 67 · Desktop then Android · Finance advanced, tech basic, EMI tools new.
+Age 67 · Finance advanced · Tech basic · Calculator experience new · Desktop then Android
 
-- A. ₹2,45,000 · 9.5% reducing · 18 mo → ₹14,658 EMI, ₹2,63,838 total over 18 months.
-- B. ₹2,45,000 · 9.5% flat · 18 mo → ₹15,551 EMI, ₹2,79,912 total over 18 months.
+For furniture, read the example and check flat early settlement assumptions. Explain the ₹16,075 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹16,075 more in repayments than A.
+- A · ₹2,45,000 at 9.5% reducing for 18 months → EMI ₹14,658, interest ₹18,838
+- B · ₹2,45,000 at 9.5% flat for 18 months → EMI ₹15,551, interest ₹34,912
+
+A has the lowest modelled interest plus fees. A and B differ by ₹16,075.
 
 ### U021 · Uma · appliances
 
-Salaried employees · 31 · Android · Finance intermediate, tech intermediate, EMI tools new.
+Age 31 · Finance intermediate · Tech intermediate · Calculator experience new · Android
 
-- A. ₹5,04,000 · 12% reducing · 48 mo → ₹13,272 EMI, ₹6,37,068 total over 48 months.
-- B. ₹5,04,000 · 13.5% reducing · 48 mo → ₹13,646 EMI, ₹6,55,030 total over 48 months.
+For appliances, put a 2% fee on A only and compare the net payout with B. Check whether ₹4,93,920 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹17,962 more in repayments than A. Test a separate fee of ₹10,080 on A outside LoanLens.
+- A · ₹5,04,000 at 12% reducing for 48 months, ₹10,080 fee → EMI ₹13,272, interest ₹1,33,068
+- B · ₹5,04,000 at 13.5% reducing for 48 months → EMI ₹13,646, interest ₹1,51,030
+
+A has the lowest modelled interest plus fees. A and B differ by ₹7,882. A releases ₹4,93,920 after the deduction.
 
 ### U022 · Neel · solar panels
 
-Salaried employees · 30 · iPhone · Finance advanced, tech advanced, EMI tools frequent.
+Age 30 · Finance advanced · Tech advanced · Calculator experience frequent · iPhone
 
-- A. ₹1,54,000 · 11.25% reducing · 18 mo → ₹9,338 EMI, ₹1,68,078 total over 18 months.
-- B. ₹1,54,000 · 12.25% reducing · 18 mo → ₹9,409 EMI, ₹1,69,364 total over 18 months.
+For solar panels, reconcile the headline with the last debit. Multiply the displayed ₹9,338 by 18 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹1,286 more in repayments than A.
+- A · ₹1,54,000 at 11.25% reducing for 18 months → EMI ₹9,338, interest ₹14,078
+- B · ₹1,54,000 at 12.25% reducing for 18 months → EMI ₹9,409, interest ₹15,364
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,286.
 
 ### U023 · Eva · rental bond
 
-Salaried employees · 66 · Desktop then Android · Finance basic, tech intermediate, EMI tools frequent.
+Age 66 · Finance basic · Tech intermediate · Calculator experience frequent · Desktop then Android
 
-- A. ₹3,41,000 · 9.5% reducing · 30 mo → ₹12,815 EMI, ₹3,84,437 total over 30 months.
-- B. ₹3,41,000 · 11.0% reducing · 30 mo → ₹13,053 EMI, ₹3,91,585 total over 30 months.
+For rental bond, paste the principal and check the nearest slider value before editing the rate. Keep ₹3,41,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹7,148 more in repayments than A.
+- A · ₹3,41,000 at 9.5% reducing for 30 months → EMI ₹12,815, interest ₹43,437
+- B · ₹3,41,000 at 11% reducing for 30 months → EMI ₹13,053, interest ₹50,585
+
+A has the lowest modelled interest plus fees. A and B differ by ₹7,148.
 
 ### U024 · Raj · family trip
 
-Salaried employees · 33 · Desktop then Android · Finance advanced, tech advanced, EMI tools new.
+Age 33 · Finance advanced · Tech advanced · Calculator experience new · Desktop then Android
 
-- A. ₹5,31,000 · 11.25% reducing · 36 mo → ₹17,447 EMI, ₹6,28,099 total over 36 months.
-- B. ₹5,31,000 · 11.25% reducing · 48 mo → ₹13,789 EMI, ₹6,61,849 total over 48 months.
+For family trip, name each card and try to revise one term without replacing the others. Retain the 11.25% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹33,750 more in repayments than A.
+- A · ₹5,31,000 at 11.25% reducing for 36 months → EMI ₹17,447, interest ₹97,099
+- B · ₹5,31,000 at 11.25% reducing for 48 months → EMI ₹13,789, interest ₹1,30,849
+
+A has the lowest modelled interest plus fees. A and B differ by ₹33,750.
 
 ### U025 · Sai · hospital bill
 
-Salaried employees · 26 · Desktop then Android · Finance advanced, tech advanced, EMI tools new.
+Age 26 · Finance advanced · Tech advanced · Calculator experience new · Desktop then Android
 
-- A. ₹3,57,000 · 15% reducing · 36 mo → ₹12,376 EMI, ₹4,45,519 total over 36 months.
-- B. ₹3,57,000 · 15% reducing · 36 mo + ₹3,570/mo + ₹42,840 after EMI 5 → ₹12,376 EMI, ₹4,09,202 total over 23 months.
+For hospital bill, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 5.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹36,317 less in repayments than A and finishes 13 months earlier.
+- A · ₹3,57,000 at 15% reducing for 36 months → EMI ₹12,376, interest ₹88,519
+- B · ₹3,57,000 at 15% reducing for 36 months, ₹3,570 monthly plus ₹42,840 after EMI 5 → EMI ₹12,376, interest ₹52,202
+
+B closes 13 months earlier and saves ₹36,317 before charges.
 
 ### U026 · Diya · home office
 
-Salaried employees · 43 · Desktop then Android · Finance intermediate, tech intermediate, EMI tools occasional.
+Age 43 · Finance intermediate · Tech intermediate · Calculator experience occasional · Desktop then Android
 
-- A. ₹2,39,000 · 16% reducing · 12 mo → ₹21,685 EMI, ₹2,60,216 total over 12 months.
-- B. ₹2,39,000 · 16.5% reducing · 12 mo → ₹21,741 EMI, ₹2,60,895 total over 12 months.
+For home office, export both quotes and identify them without opening both files. Distinguish the 16% document from the 16.5% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹679 more in repayments than A.
+- A · ₹2,39,000 at 16% reducing for 12 months → EMI ₹21,685, interest ₹21,216
+- B · ₹2,39,000 at 16.5% reducing for 12 months → EMI ₹21,741, interest ₹21,895
+
+A has the lowest modelled interest plus fees. A and B differ by ₹679.
 
 ### U027 · Ajay · school bus
 
-Salaried employees · 52 · Desktop then Android · Finance basic, tech intermediate, EMI tools frequent.
+Age 52 · Finance basic · Tech intermediate · Calculator experience frequent · Desktop then Android
 
-- A. ₹4,26,000 · 9.5% reducing · 24 mo → ₹19,560 EMI, ₹4,69,430 total over 24 months.
-- B. ₹4,26,000 · 10.5% reducing · 24 mo → ₹19,756 EMI, ₹4,74,149 total over 24 months.
+For school bus, find the final debit and align the year breakdown with a personal deadline. Map month 24 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹4,719 more in repayments than A.
+- A · ₹4,26,000 at 9.5% reducing for 24 months → EMI ₹19,560, interest ₹43,430
+- B · ₹4,26,000 at 10.5% reducing for 24 months → EMI ₹19,756, interest ₹48,149
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,719.
 
 ### U028 · Reva · wedding
 
-Salaried employees · 36 · Desktop then Android · Finance intermediate, tech advanced, EMI tools frequent.
+Age 36 · Finance intermediate · Tech advanced · Calculator experience frequent · Desktop then Android
 
-- A. ₹2,49,000 · 15% reducing · 60 mo → ₹5,924 EMI, ₹3,55,422 total over 60 months.
-- B. ₹2,49,000 · 16.5% reducing · 60 mo → ₹6,122 EMI, ₹3,67,293 total over 60 months.
+For wedding, put a 2% fee on A only and compare the net payout with B. Check whether ₹2,44,020 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹11,871 more in repayments than A. Test a separate fee of ₹4,980 on A outside LoanLens.
+- A · ₹2,49,000 at 15% reducing for 60 months, ₹4,980 fee → EMI ₹5,924, interest ₹1,06,422
+- B · ₹2,49,000 at 16.5% reducing for 60 months → EMI ₹6,122, interest ₹1,18,293
+
+A has the lowest modelled interest plus fees. A and B differ by ₹6,891. A releases ₹2,44,020 after the deduction.
 
 ### U029 · Neil · insulation
 
-Salaried employees · 35 · iPhone · Finance advanced, tech intermediate, EMI tools frequent.
+Age 35 · Finance advanced · Tech intermediate · Calculator experience frequent · iPhone
 
-- A. ₹5,24,000 · 16% reducing · 30 mo → ₹21,307 EMI, ₹6,39,208 total over 30 months.
-- B. ₹5,24,000 · 16% reducing · 30 mo + ₹5,240/mo + ₹62,880 after EMI 5 → ₹21,307 EMI, ₹5,96,193 total over 21 months.
+For insulation, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 5.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹43,015 less in repayments than A and finishes 9 months earlier.
+- A · ₹5,24,000 at 16% reducing for 30 months → EMI ₹21,307, interest ₹1,15,208
+- B · ₹5,24,000 at 16% reducing for 30 months, ₹5,240 monthly plus ₹62,880 after EMI 5 → EMI ₹21,307, interest ₹72,193
+
+B closes 9 months earlier and saves ₹43,015 before charges.
 
 ### U030 · Sana · moving van
 
-Salaried employees · 33 · Desktop then Android · Finance intermediate, tech basic, EMI tools occasional.
+Age 33 · Finance intermediate · Tech basic · Calculator experience occasional · Desktop then Android
 
-- A. ₹3,29,000 · 12% reducing · 36 mo → ₹10,928 EMI, ₹3,93,390 total over 36 months.
-- B. ₹3,29,000 · 13% reducing · 36 mo → ₹11,085 EMI, ₹3,99,071 total over 36 months.
+For moving van, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹3,29,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹5,681 more in repayments than A.
+- A · ₹3,29,000 at 12% reducing for 36 months → EMI ₹10,928, interest ₹64,390
+- B · ₹3,29,000 at 13% reducing for 36 months → EMI ₹11,085, interest ₹70,071
+
+A has the lowest modelled interest plus fees. A and B differ by ₹5,681.
 
 ### U031 · Vinay · cycle
 
-Salaried employees · 36 · iPhone · Finance advanced, tech basic, EMI tools new.
+Age 36 · Finance advanced · Tech basic · Calculator experience new · iPhone
 
-- A. ₹2,99,000 · 11.25% reducing · 60 mo → ₹6,538 EMI, ₹3,92,300 total over 60 months.
-- B. ₹2,99,000 · 12.25% reducing · 60 mo → ₹6,689 EMI, ₹4,01,336 total over 60 months.
+For cycle, paste the principal and check the nearest slider value before editing the rate. Keep ₹29,900 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹9,036 more in repayments than A.
+- A · ₹29,900 at 11.25% reducing for 60 months → EMI ₹654, interest ₹9,330
+- B · ₹29,900 at 12.25% reducing for 60 months → EMI ₹669, interest ₹10,234
+
+A has the lowest modelled interest plus fees. A and B differ by ₹904.
 
 ### U032 · Arun · extension
 
-Salaried employees · 29 · Android · Finance basic, tech advanced, EMI tools occasional.
+Age 29 · Finance basic · Tech advanced · Calculator experience occasional · Android
 
-- A. ₹4,17,000 · 12% reducing · 36 mo → ₹13,850 EMI, ₹4,98,613 total over 36 months.
-- B. ₹4,17,000 · 12.5% reducing · 36 mo → ₹13,950 EMI, ₹5,02,206 total over 36 months.
+For extension, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹13,850 debit.
 
-Check the first row against a delayed start. B costs ₹3,593 more in repayments than A.
+- A · ₹4,17,000 at 12% reducing for 36 months → EMI ₹13,850, interest ₹81,613
+- B · ₹4,17,000 at 12.5% reducing for 36 months → EMI ₹13,950, interest ₹85,206
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,593. Neither models the delay.
 
 ### U033 · Preeti · childcare
 
-Salaried employees · 24 · Android · Finance advanced, tech advanced, EMI tools frequent.
+Age 24 · Finance advanced · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹2,05,000 · 16% reducing · 9 mo → ₹24,323 EMI, ₹2,18,908 total over 9 months.
-- B. ₹2,05,000 · 17.5% reducing · 9 mo → ₹24,471 EMI, ₹2,20,236 total over 9 months.
+For childcare, find the final debit and align the year breakdown with a personal deadline. Map month 9 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹1,328 more in repayments than A.
+- A · ₹2,05,000 at 16% reducing for 9 months → EMI ₹24,323, interest ₹13,908
+- B · ₹2,05,000 at 17.5% reducing for 9 months → EMI ₹24,471, interest ₹15,236
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,328.
 
 ### U034 · Avi · fridge
 
-Salaried employees · 33 · Desktop then Android · Finance intermediate, tech basic, EMI tools frequent.
+Age 33 · Finance intermediate · Tech basic · Calculator experience frequent · Desktop then Android
 
-- A. ₹3,50,000 · 15% reducing · 24 mo → ₹16,970 EMI, ₹4,07,288 total over 24 months.
-- B. ₹3,50,000 · 15% flat · 24 mo → ₹18,958 EMI, ₹4,55,000 total over 24 months.
+For fridge, read the example and check flat early settlement assumptions. Explain the ₹4,771 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹47,712 more in repayments than A.
+- A · ₹35,000 at 15% reducing for 24 months → EMI ₹1,697, interest ₹5,729
+- B · ₹35,000 at 15% flat for 24 months → EMI ₹1,896, interest ₹10,500
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,771.
 
 ### U035 · Maya · course upgrade
 
-Salaried employees · 32 · Android · Finance basic, tech basic, EMI tools new.
+Age 32 · Finance basic · Tech basic · Calculator experience new · Android
 
-- A. ₹99,000 · 15% reducing · 12 mo → ₹8,936 EMI, ₹1,07,227 total over 12 months.
-- B. ₹99,000 · 16.5% reducing · 12 mo → ₹9,006 EMI, ₹1,08,070 total over 12 months.
+For course upgrade, export both quotes and identify them without opening both files. Distinguish the 15% document from the 16.5% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹843 more in repayments than A.
+- A · ₹99,000 at 15% reducing for 12 months → EMI ₹8,936, interest ₹8,227
+- B · ₹99,000 at 16.5% reducing for 12 months → EMI ₹9,006, interest ₹9,070
+
+A has the lowest modelled interest plus fees. A and B differ by ₹843.
+
+## Private-sector professionals
 
 ### U036 · Nikhil · workstation
 
-Private-sector professionals · 63 · iPhone · Finance intermediate, tech intermediate, EMI tools new.
+Age 63 · Finance intermediate · Tech intermediate · Calculator experience new · iPhone
 
-- A. ₹2,94,000 · 16% reducing · 30 mo → ₹11,955 EMI, ₹3,58,640 total over 30 months.
-- B. ₹2,94,000 · 17% reducing · 30 mo → ₹12,098 EMI, ₹3,62,934 total over 30 months.
+For workstation, export both quotes and identify them without opening both files. Distinguish the 16% document from the 17% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹4,294 more in repayments than A.
+- A · ₹2,94,000 at 16% reducing for 30 months → EMI ₹11,955, interest ₹64,640
+- B · ₹2,94,000 at 17% reducing for 30 months → EMI ₹12,098, interest ₹68,934
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,294.
 
 ### U037 · Tina · executive MBA
 
-Private-sector professionals · 33 · Android · Finance advanced, tech basic, EMI tools new.
+Age 33 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹3,43,000 · 16% reducing · 24 mo → ₹16,794 EMI, ₹4,03,064 total over 24 months.
-- B. ₹3,43,000 · 17.5% reducing · 24 mo → ₹17,041 EMI, ₹4,08,989 total over 24 months.
+For executive MBA, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹16,794 debit.
 
-Check the first row against a delayed start. B costs ₹5,925 more in repayments than A.
+- A · ₹3,43,000 at 16% reducing for 24 months → EMI ₹16,794, interest ₹60,064
+- B · ₹3,43,000 at 17.5% reducing for 24 months → EMI ₹17,041, interest ₹65,989
+
+A has the lowest modelled interest plus fees. A and B differ by ₹5,925. Neither models the delay.
 
 ### U038 · Abel · EV charger
 
-Private-sector professionals · 32 · Android · Finance basic, tech advanced, EMI tools frequent.
+Age 32 · Finance basic · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹2,26,000 · 13.5% reducing · 12 mo → ₹20,239 EMI, ₹2,42,865 total over 12 months.
-- B. ₹2,26,000 · 13.5% reducing · 24 mo → ₹10,798 EMI, ₹2,59,143 total over 24 months.
+For EV charger, name each card and try to revise one term without replacing the others. Retain the 13.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹16,277 more in repayments than A.
+- A · ₹2,26,000 at 13.5% reducing for 12 months → EMI ₹20,239, interest ₹16,865
+- B · ₹2,26,000 at 13.5% reducing for 24 months → EMI ₹10,798, interest ₹33,143
+
+A has the lowest modelled interest plus fees. A and B differ by ₹16,277.
 
 ### U039 · Pia · standing desk
 
-Private-sector professionals · 36 · Android · Finance advanced, tech intermediate, EMI tools occasional.
+Age 36 · Finance advanced · Tech intermediate · Calculator experience occasional · Android
 
-- A. ₹1,71,000 · 10% reducing · 12 mo → ₹15,034 EMI, ₹1,80,403 total over 12 months.
-- B. ₹1,71,000 · 11.5% reducing · 12 mo → ₹15,153 EMI, ₹1,81,838 total over 12 months.
+For standing desk, paste the principal and check the nearest slider value before editing the rate. Keep ₹1,71,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹1,435 more in repayments than A.
+- A · ₹1,71,000 at 10% reducing for 12 months → EMI ₹15,034, interest ₹9,403
+- B · ₹1,71,000 at 11.5% reducing for 12 months → EMI ₹15,153, interest ₹10,838
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,435.
 
 ### U040 · Vik · overseas transfer
 
-Private-sector professionals · 37 · iPhone · Finance basic, tech basic, EMI tools frequent.
+Age 37 · Finance basic · Tech basic · Calculator experience frequent · iPhone
 
-- A. ₹3,67,000 · 12% reducing · 18 mo → ₹22,380 EMI, ₹4,02,847 total over 18 months.
-- B. ₹3,67,000 · 13.5% reducing · 18 mo → ₹22,637 EMI, ₹4,07,466 total over 18 months.
+For overseas transfer, put a 2% fee on A only and compare the net payout with B. Check whether ₹3,59,660 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹4,618 more in repayments than A. Test a separate fee of ₹7,340 on A outside LoanLens.
+- A · ₹3,67,000 at 12% reducing for 18 months, ₹7,340 fee → EMI ₹22,380, interest ₹35,847
+- B · ₹3,67,000 at 13.5% reducing for 18 months → EMI ₹22,637, interest ₹40,466
+
+B has the lowest modelled interest plus fees. A and B differ by ₹2,722. A releases ₹3,59,660 after the deduction.
 
 ### U041 · Lila · sound studio
 
-Private-sector professionals · 47 · Desktop then Android · Finance advanced, tech basic, EMI tools new.
+Age 47 · Finance advanced · Tech basic · Calculator experience new · Desktop then Android
 
-- A. ₹7,22,000 · 11.25% reducing · 36 mo → ₹23,723 EMI, ₹8,54,025 total over 36 months.
-- B. ₹7,22,000 · 11.25% reducing · 36 mo + ₹7,220/mo + ₹86,640 after EMI 3 → ₹23,723 EMI, ₹7,98,624 total over 24 months.
+For sound studio, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 3.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹55,402 less in repayments than A and finishes 12 months earlier.
+- A · ₹7,22,000 at 11.25% reducing for 36 months → EMI ₹23,723, interest ₹1,32,025
+- B · ₹7,22,000 at 11.25% reducing for 36 months, ₹7,220 monthly plus ₹86,640 after EMI 3 → EMI ₹23,723, interest ₹76,624
+
+B closes 12 months earlier and saves ₹55,402 before charges.
 
 ### U042 · Om · equipment
 
-Private-sector professionals · 23 · Android · Finance intermediate, tech advanced, EMI tools frequent.
+Age 23 · Finance intermediate · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹7,10,000 · 15% reducing · 60 mo → ₹16,891 EMI, ₹10,13,451 total over 60 months.
-- B. ₹7,10,000 · 16% reducing · 60 mo → ₹17,266 EMI, ₹10,35,949 total over 60 months.
+For equipment, reconcile the headline with the last debit. Multiply the displayed ₹16,891 by 60 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹22,498 more in repayments than A.
+- A · ₹7,10,000 at 15% reducing for 60 months → EMI ₹16,891, interest ₹3,03,451
+- B · ₹7,10,000 at 16% reducing for 60 months → EMI ₹17,266, interest ₹3,25,949
+
+A has the lowest modelled interest plus fees. A and B differ by ₹22,498.
 
 ### U043 · Dia · sabbatical
 
-Private-sector professionals · 50 · iPhone · Finance intermediate, tech basic, EMI tools occasional.
+Age 50 · Finance intermediate · Tech basic · Calculator experience occasional · iPhone
 
-- A. ₹7,97,000 · 11.25% reducing · 24 mo → ₹37,239 EMI, ₹8,93,737 total over 24 months.
-- B. ₹7,97,000 · 11.75% reducing · 24 mo → ₹37,425 EMI, ₹8,98,190 total over 24 months.
+For sabbatical, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹7,97,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹4,453 more in repayments than A.
+- A · ₹7,97,000 at 11.25% reducing for 24 months → EMI ₹37,239, interest ₹96,737
+- B · ₹7,97,000 at 11.75% reducing for 24 months → EMI ₹37,425, interest ₹1,01,190
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,453.
 
 ### U044 · Sam · lease buyout
 
-Private-sector professionals · 43 · Android · Finance basic, tech basic, EMI tools new.
+Age 43 · Finance basic · Tech basic · Calculator experience new · Android
 
-- A. ₹1,21,000 · 13.5% reducing · 60 mo → ₹2,784 EMI, ₹1,67,051 total over 60 months.
-- B. ₹1,21,000 · 13.5% flat · 60 mo → ₹3,378 EMI, ₹2,02,675 total over 60 months.
+For lease buyout, read the example and check flat early settlement assumptions. Explain the ₹35,624 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹35,624 more in repayments than A.
+- A · ₹1,21,000 at 13.5% reducing for 60 months → EMI ₹2,784, interest ₹46,051
+- B · ₹1,21,000 at 13.5% flat for 60 months → EMI ₹3,378, interest ₹81,675
+
+A has the lowest modelled interest plus fees. A and B differ by ₹35,624.
 
 ### U045 · Gita · renovation
 
-Private-sector professionals · 42 · Desktop then Android · Finance intermediate, tech advanced, EMI tools occasional.
+Age 42 · Finance intermediate · Tech advanced · Calculator experience occasional · Desktop then Android
 
-- A. ₹3,28,000 · 16% reducing · 12 mo → ₹29,760 EMI, ₹3,57,117 total over 12 months.
-- B. ₹3,28,000 · 17% reducing · 12 mo → ₹29,915 EMI, ₹3,58,982 total over 12 months.
+For renovation, find the final debit and align the year breakdown with a personal deadline. Map month 12 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹1,865 more in repayments than A.
+- A · ₹3,28,000 at 16% reducing for 12 months → EMI ₹29,760, interest ₹29,117
+- B · ₹3,28,000 at 17% reducing for 12 months → EMI ₹29,915, interest ₹30,982
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,865.
+
+## Self-employed and business owners
 
 ### U046 · Hari · bakery oven
 
-Self-employed and business owners · 49 · iPhone · Finance basic, tech intermediate, EMI tools frequent.
+Age 49 · Finance basic · Tech intermediate · Calculator experience frequent · iPhone
 
-- A. ₹5,48,000 · 13.5% reducing · 9 mo → ₹64,365 EMI, ₹5,79,285 total over 9 months.
-- B. ₹5,48,000 · 14.5% reducing · 9 mo → ₹64,626 EMI, ₹5,81,638 total over 9 months.
+For bakery oven, put a 2% fee on A only and compare the net payout with B. Check whether ₹5,37,040 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹2,354 more in repayments than A. Test a separate fee of ₹10,960 on A outside LoanLens.
+- A · ₹5,48,000 at 13.5% reducing for 9 months, ₹10,960 fee → EMI ₹64,365, interest ₹31,285
+- B · ₹5,48,000 at 14.5% reducing for 9 months → EMI ₹64,626, interest ₹33,638
+
+B has the lowest modelled interest plus fees. A and B differ by ₹8,606. A releases ₹5,37,040 after the deduction.
 
 ### U047 · Nita · textile stock
 
-Self-employed and business owners · 26 · Android · Finance intermediate, tech intermediate, EMI tools frequent.
+Age 26 · Finance intermediate · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹4,80,000 · 9.5% reducing · 18 mo → ₹28,717 EMI, ₹5,16,906 total over 18 months.
-- B. ₹4,80,000 · 9.5% reducing · 18 mo + ₹4,800/mo + ₹57,600 after EMI 3 → ₹28,717 EMI, ₹5,05,879 total over 14 months.
+For textile stock, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 3.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹11,027 less in repayments than A and finishes 4 months earlier.
+- A · ₹4,80,000 at 9.5% reducing for 18 months → EMI ₹28,717, interest ₹36,906
+- B · ₹4,80,000 at 9.5% reducing for 18 months, ₹4,800 monthly plus ₹57,600 after EMI 3 → EMI ₹28,717, interest ₹25,879
+
+B closes 4 months earlier and saves ₹11,027 before charges.
 
 ### U048 · Kabir · printing press
 
-Self-employed and business owners · 32 · Android · Finance intermediate, tech intermediate, EMI tools frequent.
+Age 32 · Finance intermediate · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹9,02,000 · 13.5% reducing · 12 mo → ₹80,776 EMI, ₹9,69,311 total over 12 months.
-- B. ₹9,02,000 · 14.5% reducing · 12 mo → ₹81,200 EMI, ₹9,74,404 total over 12 months.
+For printing press, export both quotes and identify them without opening both files. Distinguish the 13.5% document from the 14.5% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹5,093 more in repayments than A.
+- A · ₹9,02,000 at 13.5% reducing for 12 months → EMI ₹80,776, interest ₹67,311
+- B · ₹9,02,000 at 14.5% reducing for 12 months → EMI ₹81,200, interest ₹72,404
+
+A has the lowest modelled interest plus fees. A and B differ by ₹5,093.
 
 ### U049 · Veda · tailoring unit
 
-Self-employed and business owners · 34 · Android · Finance basic, tech advanced, EMI tools frequent.
+Age 34 · Finance basic · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹7,45,000 · 9.5% reducing · 30 mo → ₹27,997 EMI, ₹8,39,899 total over 30 months.
-- B. ₹7,45,000 · 9.5% flat · 30 mo → ₹30,731 EMI, ₹9,21,938 total over 30 months.
+For tailoring unit, read the example and check flat early settlement assumptions. Explain the ₹82,039 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹82,039 more in repayments than A.
+- A · ₹7,45,000 at 9.5% reducing for 30 months → EMI ₹27,997, interest ₹94,899
+- B · ₹7,45,000 at 9.5% flat for 30 months → EMI ₹30,731, interest ₹1,76,938
+
+A has the lowest modelled interest plus fees. A and B differ by ₹82,039.
 
 ### U050 · John · food cart
 
-Self-employed and business owners · 43 · Android · Finance advanced, tech basic, EMI tools new.
+Age 43 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹13,20,000 · 10% reducing · 18 mo → ₹79,275 EMI, ₹14,26,956 total over 18 months.
-- B. ₹13,20,000 · 10.5% reducing · 18 mo → ₹79,580 EMI, ₹14,32,432 total over 18 months.
+For food cart, paste the principal and check the nearest slider value before editing the rate. Keep ₹13,20,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹5,476 more in repayments than A.
+- A · ₹13,20,000 at 10% reducing for 18 months → EMI ₹79,275, interest ₹1,06,956
+- B · ₹13,20,000 at 10.5% reducing for 18 months → EMI ₹79,580, interest ₹1,12,432
+
+A has the lowest modelled interest plus fees. A and B differ by ₹5,476.
 
 ### U051 · Rani · dairy chiller
 
-Self-employed and business owners · 28 · Android · Finance advanced, tech basic, EMI tools new.
+Age 28 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹91,000 · 9.5% reducing · 18 mo → ₹5,444 EMI, ₹97,997 total over 18 months.
-- B. ₹91,000 · 11.0% reducing · 18 mo → ₹5,507 EMI, ₹99,129 total over 18 months.
+For dairy chiller, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹5,444 debit.
 
-Check the first row against a delayed start. B costs ₹1,133 more in repayments than A.
+- A · ₹91,000 at 9.5% reducing for 18 months → EMI ₹5,444, interest ₹6,997
+- B · ₹91,000 at 11% reducing for 18 months → EMI ₹5,507, interest ₹8,129
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,133. Neither models the delay.
 
 ### U052 · Omar · clinic fitout
 
-Self-employed and business owners · 52 · iPhone · Finance basic, tech basic, EMI tools frequent.
+Age 52 · Finance basic · Tech basic · Calculator experience frequent · iPhone
 
-- A. ₹13,40,000 · 12% reducing · 60 mo → ₹29,808 EMI, ₹17,88,454 total over 60 months.
-- B. ₹13,40,000 · 12% reducing · 72 mo → ₹26,197 EMI, ₹18,86,203 total over 72 months.
+For clinic fitout, name each card and try to revise one term without replacing the others. Retain the 12% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹97,749 more in repayments than A.
+- A · ₹13,40,000 at 12% reducing for 60 months → EMI ₹29,808, interest ₹4,48,454
+- B · ₹13,40,000 at 12% reducing for 72 months → EMI ₹26,197, interest ₹5,46,203
+
+A has the lowest modelled interest plus fees. A and B differ by ₹97,749.
 
 ### U053 · Neha · salon chairs
 
-Self-employed and business owners · 53 · Android · Finance basic, tech intermediate, EMI tools occasional.
+Age 53 · Finance basic · Tech intermediate · Calculator experience occasional · Android
 
-- A. ₹2,86,000 · 12% reducing · 9 mo → ₹33,388 EMI, ₹3,00,490 total over 9 months.
-- B. ₹2,86,000 · 12.5% reducing · 9 mo → ₹33,456 EMI, ₹3,01,102 total over 9 months.
+For salon chairs, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹2,86,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹612 more in repayments than A.
+- A · ₹2,86,000 at 12% reducing for 9 months → EMI ₹33,388, interest ₹14,490
+- B · ₹2,86,000 at 12.5% reducing for 9 months → EMI ₹33,456, interest ₹15,102
+
+A has the lowest modelled interest plus fees. A and B differ by ₹612.
 
 ### U054 · Irfan · delivery stock
 
-Self-employed and business owners · 62 · Android · Finance basic, tech basic, EMI tools new.
+Age 62 · Finance basic · Tech basic · Calculator experience new · Android
 
-- A. ₹11,78,000 · 11.25% reducing · 60 mo → ₹25,760 EMI, ₹15,45,581 total over 60 months.
-- B. ₹11,78,000 · 11.25% reducing · 60 mo + ₹11,780/mo + ₹1,41,360 after EMI 7 → ₹25,760 EMI, ₹13,58,825 total over 33 months.
+For delivery stock, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 7.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹1,86,756 less in repayments than A and finishes 27 months earlier.
+- A · ₹11,78,000 at 11.25% reducing for 60 months → EMI ₹25,760, interest ₹3,67,581
+- B · ₹11,78,000 at 11.25% reducing for 60 months, ₹11,780 monthly plus ₹1,41,360 after EMI 7 → EMI ₹25,760, interest ₹1,80,825
+
+B closes 27 months earlier and saves ₹1,86,756 before charges.
 
 ### U055 · Lara · pottery kiln
 
-Self-employed and business owners · 49 · Android · Finance basic, tech advanced, EMI tools new.
+Age 49 · Finance basic · Tech advanced · Calculator experience new · Android
 
-- A. ₹8,15,000 · 11.25% reducing · 18 mo → ₹49,417 EMI, ₹8,89,504 total over 18 months.
-- B. ₹8,15,000 · 12.25% reducing · 18 mo → ₹49,795 EMI, ₹8,96,311 total over 18 months.
+For pottery kiln, find the final debit and align the year breakdown with a personal deadline. Map month 18 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹6,807 more in repayments than A.
+- A · ₹8,15,000 at 11.25% reducing for 18 months → EMI ₹49,417, interest ₹74,504
+- B · ₹8,15,000 at 12.25% reducing for 18 months → EMI ₹49,795, interest ₹81,311
+
+A has the lowest modelled interest plus fees. A and B differ by ₹6,807.
+
+## Personal-loan users
 
 ### U056 · Akash · debt consolidation
 
-Personal-loan users · 33 · iPhone · Finance intermediate, tech advanced, EMI tools frequent.
+Age 33 · Finance intermediate · Tech advanced · Calculator experience frequent · iPhone
 
-- A. ₹1,50,000 · 12% reducing · 12 mo → ₹13,327 EMI, ₹1,59,928 total over 12 months.
-- B. ₹1,50,000 · 15% reducing · 12 mo → ₹13,539 EMI, ₹1,62,465 total over 12 months.
+For debt consolidation, put a 2% fee on A only and compare the net payout with B. Check whether ₹1,47,000 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹2,537 more in repayments than A. Test a separate fee of ₹3,000 on A outside LoanLens.
+- A · ₹1,50,000 at 12% reducing for 12 months, ₹3,000 fee → EMI ₹13,327, interest ₹9,928
+- B · ₹1,50,000 at 15% reducing for 12 months → EMI ₹13,539, interest ₹12,465
+
+B has the lowest modelled interest plus fees. A and B differ by ₹463. A releases ₹1,47,000 after the deduction.
 
 ### U057 · Simi · medical travel
 
-Personal-loan users · 68 · iPhone · Finance advanced, tech intermediate, EMI tools occasional.
+Age 68 · Finance advanced · Tech intermediate · Calculator experience occasional · iPhone
 
-- A. ₹2,59,000 · 13.5% reducing · 30 mo → ₹10,220 EMI, ₹3,06,601 total over 30 months.
-- B. ₹2,59,000 · 13.5% reducing · 42 mo → ₹7,772 EMI, ₹3,26,417 total over 42 months.
+For medical travel, name each card and try to revise one term without replacing the others. Retain the 13.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹19,816 more in repayments than A.
+- A · ₹2,59,000 at 13.5% reducing for 30 months → EMI ₹10,220, interest ₹47,601
+- B · ₹2,59,000 at 13.5% reducing for 42 months → EMI ₹7,772, interest ₹67,417
+
+A has the lowest modelled interest plus fees. A and B differ by ₹19,816.
 
 ### U058 · Jaya · emergency repair
 
-Personal-loan users · 25 · Desktop then Android · Finance intermediate, tech intermediate, EMI tools frequent.
+Age 25 · Finance intermediate · Tech intermediate · Calculator experience frequent · Desktop then Android
 
-- A. ₹3,49,000 · 15% reducing · 24 mo → ₹16,922 EMI, ₹4,06,124 total over 24 months.
-- B. ₹3,49,000 · 16% reducing · 24 mo → ₹17,088 EMI, ₹4,10,115 total over 24 months.
+For emergency repair, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹3,49,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹3,991 more in repayments than A.
+- A · ₹3,49,000 at 15% reducing for 24 months → EMI ₹16,922, interest ₹57,124
+- B · ₹3,49,000 at 16% reducing for 24 months → EMI ₹17,088, interest ₹61,115
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,991.
 
 ### U059 · Pavan · education dues
 
-Personal-loan users · 40 · Android · Finance advanced, tech basic, EMI tools occasional.
+Age 40 · Finance advanced · Tech basic · Calculator experience occasional · Android
 
-- A. ₹5,10,000 · 11.25% reducing · 60 mo → ₹11,152 EMI, ₹6,69,140 total over 60 months.
-- B. ₹5,10,000 · 12.25% reducing · 60 mo → ₹11,409 EMI, ₹6,84,552 total over 60 months.
+For education dues, reconcile the headline with the last debit. Multiply the displayed ₹11,152 by 60 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹15,413 more in repayments than A.
+- A · ₹5,10,000 at 11.25% reducing for 60 months → EMI ₹11,152, interest ₹1,59,140
+- B · ₹5,10,000 at 12.25% reducing for 60 months → EMI ₹11,409, interest ₹1,74,552
+
+A has the lowest modelled interest plus fees. A and B differ by ₹15,413.
 
 ### U060 · Aria · dental work
 
-Personal-loan users · 54 · Desktop then Android · Finance advanced, tech basic, EMI tools new.
+Age 54 · Finance advanced · Tech basic · Calculator experience new · Desktop then Android
 
-- A. ₹1,63,000 · 10% reducing · 24 mo → ₹7,522 EMI, ₹1,80,519 total over 24 months.
-- B. ₹1,63,000 · 10% flat · 24 mo → ₹8,150 EMI, ₹1,95,600 total over 24 months.
+For dental work, read the example and check flat early settlement assumptions. Explain the ₹15,081 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹15,081 more in repayments than A.
+- A · ₹1,63,000 at 10% reducing for 24 months → EMI ₹7,522, interest ₹17,519
+- B · ₹1,63,000 at 10% flat for 24 months → EMI ₹8,150, interest ₹32,600
+
+A has the lowest modelled interest plus fees. A and B differ by ₹15,081.
 
 ### U061 · Sid · family event
 
-Personal-loan users · 44 · iPhone · Finance advanced, tech basic, EMI tools occasional.
+Age 44 · Finance advanced · Tech basic · Calculator experience occasional · iPhone
 
-- A. ₹1,05,000 · 9.5% reducing · 24 mo → ₹4,821 EMI, ₹1,15,705 total over 24 months.
-- B. ₹1,05,000 · 9.5% reducing · 24 mo + ₹1,050/mo + ₹12,600 after EMI 7 → ₹4,821 EMI, ₹1,12,451 total over 18 months.
+For family event, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 7.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹3,254 less in repayments than A and finishes 6 months earlier.
+- A · ₹1,05,000 at 9.5% reducing for 24 months → EMI ₹4,821, interest ₹10,705
+- B · ₹1,05,000 at 9.5% reducing for 24 months, ₹1,050 monthly plus ₹12,600 after EMI 7 → EMI ₹4,821, interest ₹7,451
+
+B closes 6 months earlier and saves ₹3,254 before charges.
 
 ### U062 · Kim · rent arrears
 
-Personal-loan users · 50 · iPhone · Finance basic, tech advanced, EMI tools frequent.
+Age 50 · Finance basic · Tech advanced · Calculator experience frequent · iPhone
 
-- A. ₹74,000 · 16% reducing · 48 mo → ₹2,097 EMI, ₹1,00,665 total over 48 months.
-- B. ₹74,000 · 17% reducing · 48 mo → ₹2,135 EMI, ₹1,02,493 total over 48 months.
+For rent arrears, paste the principal and check the nearest slider value before editing the rate. Keep ₹74,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹1,828 more in repayments than A.
+- A · ₹74,000 at 16% reducing for 48 months → EMI ₹2,097, interest ₹26,665
+- B · ₹74,000 at 17% reducing for 48 months → EMI ₹2,135, interest ₹28,493
+
+A has the lowest modelled interest plus fees. A and B differ by ₹1,828.
 
 ### U063 · Zain · house painting
 
-Personal-loan users · 45 · iPhone · Finance intermediate, tech advanced, EMI tools occasional.
+Age 45 · Finance intermediate · Tech advanced · Calculator experience occasional · iPhone
 
-- A. ₹5,04,000 · 9.5% reducing · 30 mo → ₹18,940 EMI, ₹5,68,200 total over 30 months.
-- B. ₹5,04,000 · 10.0% reducing · 30 mo → ₹19,057 EMI, ₹5,71,709 total over 30 months.
+For house painting, find the final debit and align the year breakdown with a personal deadline. Map month 30 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹3,509 more in repayments than A.
+- A · ₹5,04,000 at 9.5% reducing for 30 months → EMI ₹18,940, interest ₹64,200
+- B · ₹5,04,000 at 10% reducing for 30 months → EMI ₹19,057, interest ₹67,709
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,509.
 
 ### U064 · Indu · legal costs
 
-Personal-loan users · 31 · Android · Finance basic, tech basic, EMI tools occasional.
+Age 31 · Finance basic · Tech basic · Calculator experience occasional · Android
 
-- A. ₹1,42,000 · 11.25% reducing · 48 mo → ₹3,687 EMI, ₹1,76,992 total over 48 months.
-- B. ₹1,42,000 · 12.75% reducing · 48 mo → ₹3,792 EMI, ₹1,82,012 total over 48 months.
+For legal costs, export both quotes and identify them without opening both files. Distinguish the 11.25% document from the 12.75% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹5,020 more in repayments than A.
+- A · ₹1,42,000 at 11.25% reducing for 48 months → EMI ₹3,687, interest ₹34,992
+- B · ₹1,42,000 at 12.75% reducing for 48 months → EMI ₹3,792, interest ₹40,012
+
+A has the lowest modelled interest plus fees. A and B differ by ₹5,020.
 
 ### U065 · Naveen · plumbing
 
-Personal-loan users · 68 · iPhone · Finance advanced, tech basic, EMI tools occasional.
+Age 68 · Finance advanced · Tech basic · Calculator experience occasional · iPhone
 
-- A. ₹2,45,000 · 12% reducing · 24 mo → ₹11,533 EMI, ₹2,76,792 total over 24 months.
-- B. ₹2,45,000 · 12.5% reducing · 24 mo → ₹11,590 EMI, ₹2,78,167 total over 24 months.
+For plumbing, put a 2% fee on A only and compare the net payout with B. Check whether ₹2,40,100 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹1,375 more in repayments than A. Test a separate fee of ₹4,900 on A outside LoanLens.
+- A · ₹2,45,000 at 12% reducing for 24 months, ₹4,900 fee → EMI ₹11,533, interest ₹31,792
+- B · ₹2,45,000 at 12.5% reducing for 24 months → EMI ₹11,590, interest ₹33,167
+
+B has the lowest modelled interest plus fees. A and B differ by ₹3,525. A releases ₹2,40,100 after the deduction.
+
+## Home and land loan users
 
 ### U066 · Sara · first flat
 
-Home and land loan users · 37 · Android · Finance intermediate, tech advanced, EMI tools frequent.
+Age 37 · Finance intermediate · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹35,00,000 · 8.5% reducing · 240 mo → ₹30,374 EMI, ₹72,89,715 total over 240 months.
-- B. ₹35,00,000 · 9% reducing · 240 mo → ₹31,490 EMI, ₹75,57,698 total over 240 months.
+For first flat, name each card and try to revise one term without replacing the others. Retain the 8.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹2,67,983 more in repayments than A.
+- A · ₹35,00,000 at 8.5% reducing for 240 months → EMI ₹30,374, interest ₹37,89,715
+- B · ₹35,00,000 at 9% reducing for 240 months → EMI ₹31,490, interest ₹40,57,698
+
+A has the lowest modelled interest plus fees. A and B differ by ₹2,67,983.
 
 ### U067 · Manu · plot
 
-Home and land loan users · 29 · iPhone · Finance advanced, tech basic, EMI tools frequent.
+Age 29 · Finance advanced · Tech basic · Calculator experience frequent · iPhone
 
-- A. ₹53,90,000 · 8% reducing · 180 mo → ₹51,510 EMI, ₹92,71,737 total over 180 months.
-- B. ₹53,90,000 · 9% reducing · 180 mo → ₹54,669 EMI, ₹98,40,414 total over 180 months.
+For plot, find the final debit and align the year breakdown with a personal deadline. Map month 180 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹5,68,678 more in repayments than A.
+- A · ₹53,90,000 at 8% reducing for 180 months → EMI ₹51,510, interest ₹38,81,737
+- B · ₹53,90,000 at 9% reducing for 180 months → EMI ₹54,669, interest ₹44,50,414
+
+A has the lowest modelled interest plus fees. A and B differ by ₹5,68,678.
 
 ### U068 · Rita · townhouse
 
-Home and land loan users · 60 · Android · Finance intermediate, tech basic, EMI tools new.
+Age 60 · Finance intermediate · Tech basic · Calculator experience new · Android
 
-- A. ₹30,26,000 · 8.25% reducing · 120 mo → ₹37,115 EMI, ₹44,53,762 total over 120 months.
-- B. ₹30,26,000 · 8.25% reducing · 120 mo + ₹30,260/mo + ₹3,63,120 after EMI 5 → ₹37,115 EMI, ₹34,98,029 total over 47 months.
+For townhouse, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 5.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹9,55,733 less in repayments than A and finishes 73 months earlier.
+- A · ₹30,26,000 at 8.25% reducing for 120 months → EMI ₹37,115, interest ₹14,27,762
+- B · ₹30,26,000 at 8.25% reducing for 120 months, ₹30,260 monthly plus ₹3,63,120 after EMI 5 → EMI ₹37,115, interest ₹4,72,029
+
+B closes 73 months earlier and saves ₹9,55,733 before charges.
 
 ### U069 · Adi · construction
 
-Home and land loan users · 33 · Android · Finance basic, tech advanced, EMI tools frequent.
+Age 33 · Finance basic · Tech advanced · Calculator experience frequent · Android
 
-- A. ₹71,34,000 · 8.25% reducing · 180 mo → ₹69,210 EMI, ₹1,24,57,766 total over 180 months.
-- B. ₹71,34,000 · 9.25% reducing · 180 mo → ₹73,423 EMI, ₹1,32,16,064 total over 180 months.
+For construction, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹69,210 debit.
 
-Check the first row against a delayed start. B costs ₹7,58,298 more in repayments than A.
+- A · ₹71,34,000 at 8.25% reducing for 180 months → EMI ₹69,210, interest ₹53,23,766
+- B · ₹71,34,000 at 9.25% reducing for 180 months → EMI ₹73,423, interest ₹60,82,064
+
+A has the lowest modelled interest plus fees. A and B differ by ₹7,58,298. Neither models the delay.
 
 ### U070 · Anil · farmhouse
 
-Home and land loan users · 57 · Android · Finance advanced, tech intermediate, EMI tools frequent.
+Age 57 · Finance advanced · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹39,51,000 · 9% reducing · 120 mo → ₹50,050 EMI, ₹60,05,952 total over 120 months.
-- B. ₹39,51,000 · 10.5% reducing · 120 mo → ₹53,313 EMI, ₹63,97,538 total over 120 months.
+For farmhouse, reconcile the headline with the last debit. Multiply the displayed ₹50,050 by 120 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹3,91,586 more in repayments than A.
+- A · ₹39,51,000 at 9% reducing for 120 months → EMI ₹50,050, interest ₹20,54,952
+- B · ₹39,51,000 at 10.5% reducing for 120 months → EMI ₹53,313, interest ₹24,46,538
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,91,586.
 
 ### U071 · Lina · apartment
 
-Home and land loan users · 61 · Android · Finance intermediate, tech intermediate, EMI tools occasional.
+Age 61 · Finance intermediate · Tech intermediate · Calculator experience occasional · Android
 
-- A. ₹37,20,000 · 8.5% reducing · 300 mo → ₹29,954 EMI, ₹89,86,334 total over 300 months.
-- B. ₹37,20,000 · 9.0% reducing · 300 mo → ₹31,218 EMI, ₹93,65,431 total over 300 months.
+For apartment, export both quotes and identify them without opening both files. Distinguish the 8.5% document from the 9% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹3,79,097 more in repayments than A.
+- A · ₹37,20,000 at 8.5% reducing for 300 months → EMI ₹29,954, interest ₹52,66,334
+- B · ₹37,20,000 at 9% reducing for 300 months → EMI ₹31,218, interest ₹56,45,431
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,79,097.
 
 ### U072 · Dinesh · refinance
 
-Home and land loan users · 60 · Desktop then Android · Finance basic, tech basic, EMI tools frequent.
+Age 60 · Finance basic · Tech basic · Calculator experience frequent · Desktop then Android
 
-- A. ₹57,79,000 · 8.5% reducing · 120 mo → ₹71,651 EMI, ₹85,98,160 total over 120 months.
-- B. ₹57,79,000 · 10.0% reducing · 120 mo → ₹76,370 EMI, ₹91,64,389 total over 120 months.
+For refinance, put a 2% fee on A only and compare the net payout with B. Check whether ₹56,63,420 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹5,66,230 more in repayments than A. Test a separate fee of ₹1,15,580 on A outside LoanLens.
+- A · ₹57,79,000 at 8.5% reducing for 120 months, ₹1,15,580 fee → EMI ₹71,651, interest ₹28,19,160
+- B · ₹57,79,000 at 10% reducing for 120 months → EMI ₹76,370, interest ₹33,85,389
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,50,650. A releases ₹56,63,420 after the deduction.
 
 ### U073 · Nora · land registration
 
-Home and land loan users · 33 · Android · Finance advanced, tech basic, EMI tools occasional.
+Age 33 · Finance advanced · Tech basic · Calculator experience occasional · Android
 
-- A. ₹63,99,000 · 8.5% reducing · 180 mo → ₹63,013 EMI, ₹1,13,42,427 total over 180 months.
-- B. ₹63,99,000 · 8.5% reducing · 180 mo + ₹63,990/mo + ₹7,67,880 after EMI 7 → ₹63,013 EMI, ₹76,05,119 total over 54 months.
+For land registration, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 7.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹37,37,308 less in repayments than A and finishes 126 months earlier.
+- A · ₹63,99,000 at 8.5% reducing for 180 months → EMI ₹63,013, interest ₹49,43,427
+- B · ₹63,99,000 at 8.5% reducing for 180 months, ₹63,990 monthly plus ₹7,67,880 after EMI 7 → EMI ₹63,013, interest ₹12,06,119
+
+B closes 126 months earlier and saves ₹37,37,308 before charges.
 
 ### U074 · Balu · resale flat
 
-Home and land loan users · 23 · Android · Finance advanced, tech intermediate, EMI tools frequent.
+Age 23 · Finance advanced · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹21,93,000 · 9% reducing · 180 mo → ₹22,243 EMI, ₹40,03,716 total over 180 months.
-- B. ₹21,93,000 · 9% flat · 180 mo → ₹28,631 EMI, ₹51,53,550 total over 180 months.
+For resale flat, read the example and check flat early settlement assumptions. Explain the ₹11,49,834 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹11,49,834 more in repayments than A.
+- A · ₹21,93,000 at 9% reducing for 180 months → EMI ₹22,243, interest ₹18,10,716
+- B · ₹21,93,000 at 9% flat for 180 months → EMI ₹28,631, interest ₹29,60,550
+
+A has the lowest modelled interest plus fees. A and B differ by ₹11,49,834.
 
 ### U075 · Jai · duplex
 
-Home and land loan users · 51 · Android · Finance advanced, tech intermediate, EMI tools frequent.
+Age 51 · Finance advanced · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹29,95,000 · 8.5% reducing · 180 mo → ₹29,493 EMI, ₹53,08,731 total over 180 months.
-- B. ₹29,95,000 · 10.0% reducing · 180 mo → ₹32,184 EMI, ₹57,93,196 total over 180 months.
+For duplex, find the final debit and align the year breakdown with a personal deadline. Map month 180 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹4,84,465 more in repayments than A.
+- A · ₹29,95,000 at 8.5% reducing for 180 months → EMI ₹29,493, interest ₹23,13,731
+- B · ₹29,95,000 at 10% reducing for 180 months → EMI ₹32,184, interest ₹27,98,196
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,84,465.
+
+## Vehicle and two-wheeler buyers
 
 ### U076 · Mira · hatchback
 
-Vehicle and two-wheeler buyers · 62 · iPhone · Finance advanced, tech basic, EMI tools new.
+Age 62 · Finance advanced · Tech basic · Calculator experience new · iPhone
 
-- A. ₹8,00,000 · 9.5% reducing · 48 mo → ₹20,099 EMI, ₹9,64,728 total over 48 months.
-- B. ₹7,20,000 · 9.5% reducing · 48 mo → ₹18,089 EMI, ₹8,68,256 total over 48 months.
+For hatchback, reduce principal by the additional deposit and reconstruct full cash outlay. Account for the ₹80,000 deposit separately.
 
-Reduce principal by 10% and compare cash plus instalments. B costs ₹96,473 less in repayments than A before the ₹80,000 extra deposit.
+- A · ₹8,00,000 at 9.5% reducing for 48 months → EMI ₹20,099, interest ₹1,64,728
+- B · ₹7,20,000 at 9.5% reducing for 48 months → EMI ₹18,089, interest ₹1,48,256
+
+B needs ₹80,000 more upfront. With that deposit the overall outlay falls by ₹16,473.
 
 ### U077 · Rohan · motorcycle
 
-Vehicle and two-wheeler buyers · 31 · iPhone · Finance advanced, tech advanced, EMI tools new.
+Age 31 · Finance advanced · Tech advanced · Calculator experience new · iPhone
 
-- A. ₹4,13,000 · 13.5% reducing · 60 mo → ₹9,503 EMI, ₹5,70,184 total over 60 months.
-- B. ₹3,71,700 · 13.5% reducing · 60 mo → ₹8,553 EMI, ₹5,13,166 total over 60 months.
+For motorcycle, reduce principal by the additional deposit and reconstruct full cash outlay. Account for the ₹41,300 deposit separately.
 
-Reduce principal by 10% and compare cash plus instalments. B costs ₹57,018 less in repayments than A before the ₹41,300 extra deposit.
+- A · ₹4,13,000 at 13.5% reducing for 60 months → EMI ₹9,503, interest ₹1,57,184
+- B · ₹3,71,700 at 13.5% reducing for 60 months → EMI ₹8,553, interest ₹1,41,466
+
+B needs ₹41,300 more upfront. With that deposit the overall outlay falls by ₹15,718.
 
 ### U078 · Esha · moped
 
-Vehicle and two-wheeler buyers · 59 · Desktop then Android · Finance advanced, tech intermediate, EMI tools frequent.
+Age 59 · Finance advanced · Tech intermediate · Calculator experience frequent · Desktop then Android
 
-- A. ₹8,37,000 · 15% reducing · 48 mo → ₹23,294 EMI, ₹11,18,128 total over 48 months.
-- B. ₹8,37,000 · 15% flat · 48 mo → ₹27,900 EMI, ₹13,39,200 total over 48 months.
+For moped, read the example and check flat early settlement assumptions. Explain the ₹22,107 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹2,21,072 more in repayments than A.
+- A · ₹83,700 at 15% reducing for 48 months → EMI ₹2,329, interest ₹28,113
+- B · ₹83,700 at 15% flat for 48 months → EMI ₹2,790, interest ₹50,220
+
+A has the lowest modelled interest plus fees. A and B differ by ₹22,107.
 
 ### U079 · Alex · van
 
-Vehicle and two-wheeler buyers · 30 · Android · Finance intermediate, tech intermediate, EMI tools new.
+Age 30 · Finance intermediate · Tech intermediate · Calculator experience new · Android
 
-- A. ₹2,70,000 · 12% reducing · 30 mo → ₹10,462 EMI, ₹3,13,860 total over 30 months.
-- B. ₹2,43,000 · 12% reducing · 30 mo → ₹9,416 EMI, ₹2,82,474 total over 30 months.
+For van, reduce principal by the additional deposit and reconstruct full cash outlay. Account for the ₹27,000 deposit separately.
 
-Reduce principal by 10% and compare cash plus instalments. B costs ₹31,386 less in repayments than A before the ₹27,000 extra deposit.
+- A · ₹2,70,000 at 12% reducing for 30 months → EMI ₹10,462, interest ₹43,860
+- B · ₹2,43,000 at 12% reducing for 30 months → EMI ₹9,416, interest ₹39,474
+
+B needs ₹27,000 more upfront. With that deposit the overall outlay falls by ₹4,386.
 
 ### U080 · Veer · electric cycle
 
-Vehicle and two-wheeler buyers · 58 · Desktop then Android · Finance basic, tech advanced, EMI tools frequent.
+Age 58 · Finance basic · Tech advanced · Calculator experience frequent · Desktop then Android
 
-- A. ₹67,000 · 15% reducing · 12 mo → ₹6,047 EMI, ₹72,568 total over 12 months.
-- B. ₹67,000 · 16.5% reducing · 12 mo → ₹6,095 EMI, ₹73,138 total over 12 months.
+For electric cycle, paste the principal and check the nearest slider value before editing the rate. Keep ₹67,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹570 more in repayments than A.
+- A · ₹67,000 at 15% reducing for 12 months → EMI ₹6,047, interest ₹5,568
+- B · ₹67,000 at 16.5% reducing for 12 months → EMI ₹6,095, interest ₹6,138
+
+A has the lowest modelled interest plus fees. A and B differ by ₹570.
 
 ### U081 · Rosa · used car
 
-Vehicle and two-wheeler buyers · 48 · Android · Finance advanced, tech basic, EMI tools frequent.
+Age 48 · Finance advanced · Tech basic · Calculator experience frequent · Android
 
-- A. ₹1,36,000 · 16% reducing · 36 mo → ₹4,781 EMI, ₹1,72,129 total over 36 months.
-- B. ₹1,36,000 · 17.5% reducing · 36 mo → ₹4,883 EMI, ₹1,75,777 total over 36 months.
+For used car, put a 2% fee on A only and compare the net payout with B. Check whether ₹1,33,280 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹3,648 more in repayments than A. Test a separate fee of ₹2,720 on A outside LoanLens.
+- A · ₹1,36,000 at 16% reducing for 36 months, ₹2,720 fee → EMI ₹4,781, interest ₹36,129
+- B · ₹1,36,000 at 17.5% reducing for 36 months → EMI ₹4,883, interest ₹39,777
+
+A has the lowest modelled interest plus fees. A and B differ by ₹928. A releases ₹1,33,280 after the deduction.
 
 ### U082 · Varun · pickup
 
-Vehicle and two-wheeler buyers · 46 · iPhone · Finance basic, tech advanced, EMI tools new.
+Age 46 · Finance basic · Tech advanced · Calculator experience new · iPhone
 
-- A. ₹4,40,000 · 12% reducing · 18 mo → ₹26,832 EMI, ₹4,82,978 total over 18 months.
-- B. ₹3,96,000 · 12% reducing · 18 mo → ₹24,149 EMI, ₹4,34,680 total over 18 months.
+For pickup, reduce principal by the additional deposit and reconstruct full cash outlay. Account for the ₹44,000 deposit separately.
 
-Reduce principal by 10% and compare cash plus instalments. B costs ₹48,298 less in repayments than A before the ₹44,000 extra deposit.
+- A · ₹4,40,000 at 12% reducing for 18 months → EMI ₹26,832, interest ₹42,978
+- B · ₹3,96,000 at 12% reducing for 18 months → EMI ₹24,149, interest ₹38,680
+
+B needs ₹44,000 more upfront. With that deposit the overall outlay falls by ₹4,298.
 
 ### U083 · Leah · scooter
 
-Vehicle and two-wheeler buyers · 24 · Android · Finance basic, tech basic, EMI tools frequent.
+Age 24 · Finance basic · Tech basic · Calculator experience frequent · Android
 
-- A. ₹5,71,000 · 11.25% reducing · 48 mo → ₹14,827 EMI, ₹7,11,706 total over 48 months.
-- B. ₹5,71,000 · 11.25% reducing · 60 mo → ₹12,486 EMI, ₹7,49,174 total over 60 months.
+For scooter, name each card and try to revise one term without replacing the others. Retain the 11.25% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹37,468 more in repayments than A.
+- A · ₹57,100 at 11.25% reducing for 48 months → EMI ₹1,483, interest ₹14,071
+- B · ₹57,100 at 11.25% reducing for 60 months → EMI ₹1,249, interest ₹17,817
+
+A has the lowest modelled interest plus fees. A and B differ by ₹3,747.
 
 ### U084 · Arif · taxi
 
-Vehicle and two-wheeler buyers · 43 · Android · Finance advanced, tech basic, EMI tools new.
+Age 43 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹7,50,000 · 12% reducing · 36 mo → ₹24,911 EMI, ₹8,96,786 total over 36 months.
-- B. ₹7,50,000 · 12% reducing · 36 mo + ₹7,500/mo + ₹90,000 after EMI 7 → ₹24,911 EMI, ₹8,39,341 total over 24 months.
+For taxi, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 7.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹57,445 less in repayments than A and finishes 12 months earlier.
+- A · ₹7,50,000 at 12% reducing for 36 months → EMI ₹24,911, interest ₹1,46,786
+- B · ₹7,50,000 at 12% reducing for 36 months, ₹7,500 monthly plus ₹90,000 after EMI 7 → EMI ₹24,911, interest ₹89,341
+
+B closes 12 months earlier and saves ₹57,445 before charges.
 
 ### U085 · Mina · SUV
 
-Vehicle and two-wheeler buyers · 55 · Android · Finance advanced, tech basic, EMI tools new.
+Age 55 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹5,15,000 · 13.5% reducing · 48 mo → ₹13,944 EMI, ₹6,69,327 total over 48 months.
-- B. ₹4,63,500 · 13.5% reducing · 48 mo → ₹12,550 EMI, ₹6,02,394 total over 48 months.
+For SUV, reduce principal by the additional deposit and reconstruct full cash outlay. Account for the ₹51,500 deposit separately.
 
-Reduce principal by 10% and compare cash plus instalments. B costs ₹66,933 less in repayments than A before the ₹51,500 extra deposit.
+- A · ₹5,15,000 at 13.5% reducing for 48 months → EMI ₹13,944, interest ₹1,54,327
+- B · ₹4,63,500 at 13.5% reducing for 48 months → EMI ₹12,550, interest ₹1,38,894
+
+B needs ₹51,500 more upfront. With that deposit the overall outlay falls by ₹15,433.
+
+## Financially experienced users
 
 ### U086 · Tej · bond backed credit
 
-Financially experienced users · 26 · Android · Finance advanced, tech advanced, EMI tools new.
+Age 26 · Finance advanced · Tech advanced · Calculator experience new · Android
 
-- A. ₹18,71,000 · 15% reducing · 18 mo → ₹1,16,722 EMI, ₹21,00,995 total over 18 months.
-- B. ₹18,71,000 · 15.5% reducing · 18 mo → ₹1,17,163 EMI, ₹21,08,928 total over 18 months.
+For bond backed credit, reconcile the headline with the last debit. Multiply the displayed ₹1,16,722 by 18 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹7,933 more in repayments than A.
+- A · ₹18,71,000 at 15% reducing for 18 months → EMI ₹1,16,722, interest ₹2,29,995
+- B · ₹18,71,000 at 15.5% reducing for 18 months → EMI ₹1,17,163, interest ₹2,37,928
+
+A has the lowest modelled interest plus fees. A and B differ by ₹7,933.
 
 ### U087 · Pooja · bridge finance
 
-Financially experienced users · 57 · Android · Finance advanced, tech basic, EMI tools new.
+Age 57 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹4,25,000 · 15% reducing · 18 mo → ₹26,514 EMI, ₹4,77,244 total over 18 months.
-- B. ₹4,25,000 · 15.5% reducing · 18 mo → ₹26,614 EMI, ₹4,79,046 total over 18 months.
+For bridge finance, put a 2% fee on A only and compare the net payout with B. Check whether ₹4,16,500 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹1,802 more in repayments than A. Test a separate fee of ₹8,500 on A outside LoanLens.
+- A · ₹4,25,000 at 15% reducing for 18 months, ₹8,500 fee → EMI ₹26,514, interest ₹52,244
+- B · ₹4,25,000 at 15.5% reducing for 18 months → EMI ₹26,614, interest ₹54,046
+
+B has the lowest modelled interest plus fees. A and B differ by ₹6,698. A releases ₹4,16,500 after the deduction.
 
 ### U088 · Jatin · capital equipment
 
-Financially experienced users · 67 · Android · Finance advanced, tech basic, EMI tools new.
+Age 67 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹10,14,000 · 12% reducing · 9 mo → ₹1,18,375 EMI, ₹10,65,373 total over 9 months.
-- B. ₹10,14,000 · 13% reducing · 9 mo → ₹1,18,857 EMI, ₹10,69,714 total over 9 months.
+For capital equipment, export both quotes and identify them without opening both files. Distinguish the 12% document from the 13% document.
 
-Save a name and inspect PDF or Excel for the loan reference. B costs ₹4,341 more in repayments than A.
+- A · ₹10,14,000 at 12% reducing for 9 months → EMI ₹1,18,375, interest ₹51,373
+- B · ₹10,14,000 at 13% reducing for 9 months → EMI ₹1,18,857, interest ₹55,714
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,341.
 
 ### U089 · Faye · staff advance
 
-Financially experienced users · 64 · iPhone · Finance advanced, tech intermediate, EMI tools occasional.
+Age 64 · Finance advanced · Tech intermediate · Calculator experience occasional · iPhone
 
-- A. ₹24,65,000 · 16% reducing · 30 mo → ₹1,00,232 EMI, ₹30,06,961 total over 30 months.
-- B. ₹24,65,000 · 16% flat · 30 mo → ₹1,15,033 EMI, ₹34,51,000 total over 30 months.
+For staff advance, read the example and check flat early settlement assumptions. Explain the ₹4,44,039 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹4,44,039 more in repayments than A.
+- A · ₹24,65,000 at 16% reducing for 30 months → EMI ₹1,00,232, interest ₹5,41,961
+- B · ₹24,65,000 at 16% flat for 30 months → EMI ₹1,15,033, interest ₹9,86,000
+
+A has the lowest modelled interest plus fees. A and B differ by ₹4,44,039.
 
 ### U090 · Ashok · portfolio loan
 
-Financially experienced users · 43 · Android · Finance advanced, tech intermediate, EMI tools frequent.
+Age 43 · Finance advanced · Tech intermediate · Calculator experience frequent · Android
 
-- A. ₹26,30,000 · 9.5% reducing · 24 mo → ₹1,20,755 EMI, ₹28,98,123 total over 24 months.
-- B. ₹26,30,000 · 9.5% reducing · 24 mo + ₹26,300/mo + ₹3,15,600 after EMI 5 → ₹1,20,755 EMI, ₹28,11,187 total over 17 months.
+For portfolio loan, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 5.
 
-Combine monthly extras and a lump sum then try a second event. B costs ₹86,935 less in repayments than A and finishes 7 months earlier.
+- A · ₹26,30,000 at 9.5% reducing for 24 months → EMI ₹1,20,755, interest ₹2,68,123
+- B · ₹26,30,000 at 9.5% reducing for 24 months, ₹26,300 monthly plus ₹3,15,600 after EMI 5 → EMI ₹1,20,755, interest ₹1,81,187
+
+B closes 7 months earlier and saves ₹86,935 before charges.
+
+## Users with limited technical knowledge
 
 ### U091 · Joy · sewing machine
 
-Users with limited technical knowledge · 45 · Android · Finance intermediate, tech basic, EMI tools new.
+Age 45 · Finance intermediate · Tech basic · Calculator experience new · Android
 
-- A. ₹93,000 · 13.5% reducing · 24 mo → ₹4,443 EMI, ₹1,06,638 total over 24 months.
-- B. ₹93,000 · 14.0% reducing · 24 mo → ₹4,465 EMI, ₹1,07,165 total over 24 months.
+For sewing machine, paste the principal and check the nearest slider value before editing the rate. Keep ₹93,000 intact when switching rates.
 
-Paste the amount and compare the formatted result with the slider. B costs ₹526 more in repayments than A.
+- A · ₹93,000 at 13.5% reducing for 24 months → EMI ₹4,443, interest ₹13,638
+- B · ₹93,000 at 14% reducing for 24 months → EMI ₹4,465, interest ₹14,165
+
+A has the lowest modelled interest plus fees. A and B differ by ₹526.
 
 ### U092 · Madhu · water pump
 
-Users with limited technical knowledge · 62 · Android · Finance basic, tech basic, EMI tools new.
+Age 62 · Finance basic · Tech basic · Calculator experience new · Android
 
-- A. ₹1,18,000 · 13.5% reducing · 12 mo → ₹10,567 EMI, ₹1,26,806 total over 12 months.
-- B. ₹1,18,000 · 13.5% flat · 12 mo → ₹11,161 EMI, ₹1,33,930 total over 12 months.
+For water pump, read the example and check flat early settlement assumptions. Explain the ₹7,124 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹7,124 more in repayments than A.
+- A · ₹1,18,000 at 13.5% reducing for 12 months → EMI ₹10,567, interest ₹8,806
+- B · ₹1,18,000 at 13.5% flat for 12 months → EMI ₹11,161, interest ₹15,930
+
+A has the lowest modelled interest plus fees. A and B differ by ₹7,124.
 
 ### U093 · Rafi · phone
 
-Users with limited technical knowledge · 52 · Android · Finance advanced, tech basic, EMI tools new.
+Age 52 · Finance advanced · Tech basic · Calculator experience new · Android
 
-- A. ₹15,000 · 12% reducing · 12 mo → ₹1,333 EMI, ₹15,993 total over 12 months.
-- B. ₹15,000 · 12.5% reducing · 12 mo → ₹1,336 EMI, ₹16,035 total over 12 months.
+For phone, check what a second browser user could see before choosing private mode. Decide whether to leave the ₹15,000 estimate in history.
 
-Reopen the estimate and inspect Saved & history. B costs ₹42 more in repayments than A.
+- A · ₹15,000 at 12% reducing for 12 months → EMI ₹1,333, interest ₹993
+- B · ₹15,000 at 12.5% reducing for 12 months → EMI ₹1,336, interest ₹1,035
+
+A has the lowest modelled interest plus fees. A and B differ by ₹42.
 
 ### U094 · Umair · spectacles
 
-Users with limited technical knowledge · 63 · Android · Finance basic, tech basic, EMI tools new.
+Age 63 · Finance basic · Tech basic · Calculator experience new · Android
 
-- A. ₹96,000 · 10% reducing · 12 mo → ₹8,440 EMI, ₹1,01,279 total over 12 months.
-- B. ₹96,000 · 11% reducing · 12 mo → ₹8,485 EMI, ₹1,01,816 total over 12 months.
+For spectacles, reconcile the headline with the last debit. Multiply the displayed ₹844 by 12 and check the gap.
 
-Multiply the displayed EMI by the term and reconcile the schedule. B costs ₹537 more in repayments than A.
+- A · ₹9,600 at 10% reducing for 12 months → EMI ₹844, interest ₹528
+- B · ₹9,600 at 11% reducing for 12 months → EMI ₹848, interest ₹582
+
+A has the lowest modelled interest plus fees. A and B differ by ₹54.
 
 ### U095 · Aditi · freezer
 
-Users with limited technical knowledge · 53 · iPhone · Finance basic, tech basic, EMI tools occasional.
+Age 53 · Finance basic · Tech basic · Calculator experience occasional · iPhone
 
-- A. ₹88,000 · 11.25% reducing · 9 mo → ₹10,242 EMI, ₹92,176 total over 9 months.
-- B. ₹88,000 · 12.75% reducing · 9 mo → ₹10,305 EMI, ₹92,741 total over 9 months.
+For freezer, find the final debit and align the year breakdown with a personal deadline. Map month 9 to a calendar deadline.
 
-Expand the final year and locate the closing instalment. B costs ₹565 more in repayments than A.
+- A · ₹88,000 at 11.25% reducing for 9 months → EMI ₹10,242, interest ₹4,176
+- B · ₹88,000 at 12.75% reducing for 9 months → EMI ₹10,305, interest ₹4,741
+
+A has the lowest modelled interest plus fees. A and B differ by ₹565.
+
+## Users comparing multiple loan offers
 
 ### U096 · Kunal · balance transfer
 
-Users comparing multiple loan offers · 62 · Android · Finance advanced, tech basic, EMI tools occasional.
+Age 62 · Finance advanced · Tech basic · Calculator experience occasional · Android
 
-- A. ₹6,83,000 · 9.5% reducing · 12 mo → ₹59,888 EMI, ₹7,18,654 total over 12 months.
-- B. ₹6,83,000 · 9.5% reducing · 24 mo → ₹31,360 EMI, ₹7,52,630 total over 24 months.
-- C. ₹6,83,000 · 10.25% reducing · 18 mo → ₹41,098 EMI, ₹7,39,758 total over 18 months.
+For balance transfer, name each card and try to revise one term without replacing the others. Retain the 9.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹33,976 more in repayments than A. Also inspect C in the third slot.
+- A · ₹6,83,000 at 9.5% reducing for 12 months → EMI ₹59,888, interest ₹35,654
+- B · ₹6,83,000 at 9.5% reducing for 24 months → EMI ₹31,360, interest ₹69,630
+- C · ₹6,83,000 at 10.25% reducing for 18 months → EMI ₹41,098, interest ₹56,758
+
+A has the lowest modelled interest plus fees. A and B differ by ₹33,976.
 
 ### U097 · Zara · study refinance
 
-Users comparing multiple loan offers · 30 · Desktop then Android · Finance intermediate, tech advanced, EMI tools occasional.
+Age 30 · Finance intermediate · Tech advanced · Calculator experience occasional · Desktop then Android
 
-- A. ₹4,28,000 · 11.25% reducing · 36 mo → ₹14,063 EMI, ₹5,06,264 total over 36 months.
-- B. ₹4,28,000 · 11.75% reducing · 36 mo → ₹14,165 EMI, ₹5,09,928 total over 36 months.
-- C. ₹4,28,000 · 12.0% reducing · 42 mo → ₹12,530 EMI, ₹5,26,259 total over 42 months.
+For study refinance, put a 2% fee on A only and compare the net payout with B. Check whether ₹4,19,440 covers the invoice.
 
-Compare total paid with a quote carrying a 2% setup fee. B costs ₹3,664 more in repayments than A. Test a separate fee of ₹8,560 on A outside LoanLens. Also inspect C in the third slot.
+- A · ₹4,28,000 at 11.25% reducing for 36 months, ₹8,560 fee → EMI ₹14,063, interest ₹78,264
+- B · ₹4,28,000 at 11.75% reducing for 36 months → EMI ₹14,165, interest ₹81,928
+- C · ₹4,28,000 at 12% reducing for 42 months → EMI ₹12,530, interest ₹98,259
+
+B has the lowest modelled interest plus fees. A and B differ by ₹4,896. A releases ₹4,19,440 after the deduction.
 
 ### U098 · Jayant · fleet van
 
-Users comparing multiple loan offers · 25 · Desktop then Android · Finance basic, tech basic, EMI tools frequent.
+Age 25 · Finance basic · Tech basic · Calculator experience frequent · Desktop then Android
 
-- A. ₹7,07,000 · 13.5% reducing · 12 mo → ₹63,313 EMI, ₹7,59,759 total over 12 months.
-- B. ₹6,36,300 · 13.5% reducing · 12 mo → ₹56,982 EMI, ₹6,83,783 total over 12 months.
-- C. ₹5,65,600 · 14.25% reducing · 18 mo → ₹35,086 EMI, ₹6,31,539 total over 18 months.
+For fleet van, reduce principal by the additional deposit and reconstruct full cash outlay. Account for the ₹70,700 deposit separately.
 
-Reduce principal by 10% and compare cash plus instalments. B costs ₹75,976 less in repayments than A before the ₹70,700 extra deposit. Also inspect C in the third slot.
+- A · ₹7,07,000 at 13.5% reducing for 12 months → EMI ₹63,313, interest ₹52,759
+- B · ₹6,36,300 at 13.5% reducing for 12 months → EMI ₹56,982, interest ₹47,483
+- C · ₹5,65,600 at 14.25% reducing for 18 months → EMI ₹35,086, interest ₹65,939
+
+B needs ₹70,700 more upfront. With that deposit the overall outlay falls by ₹5,276.
 
 ### U099 · Nidhi · shop upgrade
 
-Users comparing multiple loan offers · 41 · Desktop then Android · Finance basic, tech intermediate, EMI tools occasional.
+Age 41 · Finance basic · Tech intermediate · Calculator experience occasional · Desktop then Android
 
-- A. ₹3,41,000 · 13.5% reducing · 12 mo → ₹30,537 EMI, ₹3,66,447 total over 12 months.
-- B. ₹3,41,000 · 13.5% reducing · 24 mo → ₹16,292 EMI, ₹3,91,007 total over 24 months.
-- C. ₹3,41,000 · 14.25% reducing · 18 mo → ₹21,153 EMI, ₹3,80,755 total over 18 months.
+For shop upgrade, name each card and try to revise one term without replacing the others. Retain the 13.5% offer while negotiating B.
 
-Pin both offers and look for lender labels after reload. B costs ₹24,560 more in repayments than A. Also inspect C in the third slot.
+- A · ₹3,41,000 at 13.5% reducing for 12 months → EMI ₹30,537, interest ₹25,447
+- B · ₹3,41,000 at 13.5% reducing for 24 months → EMI ₹16,292, interest ₹50,007
+- C · ₹3,41,000 at 14.25% reducing for 18 months → EMI ₹21,153, interest ₹39,755
+
+A has the lowest modelled interest plus fees. A and B differ by ₹24,560.
 
 ### U100 · Tom · electronics
 
-Users comparing multiple loan offers · 52 · iPhone · Finance advanced, tech advanced, EMI tools frequent.
+Age 52 · Finance advanced · Tech advanced · Calculator experience frequent · iPhone
 
-- A. ₹1,23,000 · 11.25% reducing · 60 mo → ₹2,690 EMI, ₹1,61,381 total over 60 months.
-- B. ₹1,23,000 · 11.25% flat · 60 mo → ₹3,203 EMI, ₹1,92,188 total over 60 months.
-- C. ₹1,23,000 · 12.0% reducing · 66 mo → ₹2,555 EMI, ₹1,68,615 total over 66 months.
+For electronics, read the example and check flat early settlement assumptions. Explain the ₹30,807 gap to a second borrower.
 
-Switch rate methods and inspect the flat payoff note. B costs ₹30,807 more in repayments than A. Also inspect C in the third slot.
+- A · ₹1,23,000 at 11.25% reducing for 60 months → EMI ₹2,690, interest ₹38,381
+- B · ₹1,23,000 at 11.25% flat for 60 months → EMI ₹3,203, interest ₹69,188
+- C · ₹1,23,000 at 12% reducing for 66 months → EMI ₹2,555, interest ₹45,615
+
+A has the lowest modelled interest plus fees. A and B differ by ₹30,807.

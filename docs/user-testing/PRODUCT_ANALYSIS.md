@@ -1,73 +1,93 @@
 # Product analysis
 
-**Simulation · 24 December 2026.** No people were recruited. Profiles, actions, impressions and ratings are synthetic. Numeric estimates come from executing the repository calculation code. See [QA evidence](QA_REPORT.md).
+24 December 2026 · **Synthetic study, zero participants.** Scenarios, comments, intent and scores are authored. Only calculations were replayed for every profile. [QA](QA_REPORT.md) separates live interactions, code tests and untested hypotheses.
 
-**Simulated only** · Overall 7.32/10 · 81% would reuse · 63% would recommend.
+**Decision.** Keep the current version available as an estimate tool in a limited beta. Before broader promotion, make the money received, the assumptions behind savings and the storage choice easy to verify.
 
-## Interpretation
-
-Three UX perspectives cover discovery, comprehension and phone use. Two finance perspectives cover amortization and offer comparability. QA covers browser workflows and independent arithmetic. Product prioritization weighs decision risk before feature popularity. These are analytical roles within a simulation.
-
-The 100 fictional briefs were deliberately selected to surface friction. Each has one primary issue and a related favourite feature. Counts therefore reflect scenario design. Seed 877 varied inputs and ratings. Ease starts at 6–8 adjusted for proficiency and input/comparison friction. Clarity starts at 6–8 with penalties for rate, rounding, deposit or fee ambiguity. Design is sampled from 7–9. Usefulness starts at 7–9 with a two-point penalty for unsupported payment, deposit or fee needs. Mobile is ease ±1 including hypothetical phone follow-ups. Overall is the rounded mean with usefulness counted twice plus up to one point of variation. Reuse requires overall ≥7. Recommendation also requires ease and clarity ≥6. These thresholds and favourable starting ranges shape every percentage. No statistical inference is warranted.
+## Simulated outcomes
 
 
-|Segment|N|Ease|Design|Clarity|Usefulness|Mobile|Overall|
-|---|---|---|---|---|---|---|---|
-|Students and first-time borrowers|15|6.87|8|6.93|7.53|6.8|7.27|
-|Salaried employees|20|7.25|8|7|7.65|6.95|7.75|
-|Private-sector professionals|10|7.6|7.8|6.8|7|7.3|7.5|
-|Self-employed and business owners|10|7.3|8.2|6.2|7.6|7.5|7.5|
-|Personal-loan users|10|7.3|8|6.5|7.6|7.2|7|
-|Home and land loan users|10|7.4|8.1|6.8|7.3|7.6|7.5|
-|Vehicle and two-wheeler buyers|10|7.3|7.9|5.8|6.9|7.3|6.6|
-|Financially experienced users|5|7.2|8|7.4|7.4|7.8|7|
-|Users with limited technical knowledge|5|6.8|8.4|6.8|7.8|7|7.4|
-|Users comparing multiple loan offers|5|7|8|5.6|7|7.4|7|
-|All|100|7.22|8.02|6.64|7.41|7.21|7.32|
+Measure | Mean out of 10
+--- | ---
+Ease | 7.66
+Design | 8.02
+Clarity | 7.13
+Usefulness | 7.81
+Mobile | 7.21
+Overall | 7.56
+
+**92% reuse · 74% recommend**, out of exactly 100 scripted profiles. Each has one primary benefit and one concern. Counts reflect the scenario allocation. They cannot estimate market frequency.
+
+The earlier [V4 study](https://github.com/Goutham009-GK/emi-calculator/tree/1482a335178602c8ea9549bd751ba923e4ec347e/docs/user-testing) supplied the cohort and baseline category ratings. We retained IDs and refreshed quotes and comments to account for fees, naming, private mode, validation and the worked example. For F, C, S, I and T we modelled a 0–2 point uplift in ease, clarity and usefulness capped at 10. Overall is the rounded five-category mean with synthetic variation of ±0.3 or ±0.6 or zero and a 0.9 penalty for unsupported deferral. Seed 2412. Reuse requires 7 overall or 6 with usefulness ≥8. Recommendation requires 8 or 7 with clarity ≥7 outside S and M. A stricter overall ≥8 rule alone gives 60 recommendations. Scores reflect these choices. No measured version uplift can be inferred.
+
+
+Most useful | Simulated mentions
+--- | ---
+Compare | 29
+Schedule | 24
+Prepay | 12
+Rate example | 11
+Live EMI | 9
+History | 8
+Exports | 7
+
+
+Cohort | Profiles | Mean overall
+--- | --- | ---
+Students and first-time borrowers | 15 | 7.53
+Salaried employees | 20 | 7.55
+Private-sector professionals | 10 | 7.80
+Self-employed and business owners | 10 | 7.30
+Personal-loan users | 10 | 7.40
+Home and land loan users | 10 | 7.70
+Vehicle and two-wheeler buyers | 10 | 7.30
+Financially experienced users | 5 | 8.20
+Users with limited technical knowledge | 5 | 7.80
+Users comparing multiple loan offers | 5 | 7.40
+
 
 ## Feature review
 
-
-|Feature|Simulated preference or concern|Evidence|Opportunity|
-|---|---|---|---|
-|Calculator and chart|Fast typed checks, rounding uncertainty|B1, F01. Chart visible|Explain rounding near total|
-|Presets, sliders, undo and lock|Exact amounts between stops|B1, T4. Touch pending|Show exact entry hint|
-|Prepay|Useful bonus test, repeated bonuses missing|B3, F04|Explain flat allocation and support repeated events|
-|Compare|Quick shortlist, hard to retain lender identity|B2|Name and preserve offers|
-|Schedule|Year totals help, missing calendar dates|B3, T1|Optional start month|
-|PDF and Excel|Reusable records lack identifying titles|B5, T3|Opt-in reference|
-|Share|Preview helps check figures, wrong-plan risk|B5, T2|Show active plan above preview|
-|Saved loans and history|Convenient recall, shared-device concern|B4, T2|Private mode and visible retention|
-|Theme and mobile|Touch discoverability needs testing|B1, T4|Test narrow screen, zoom and drag|
-|Install and offline|Hypothesis: repeat access matters away from connectivity|T4 only|Test first install and cached launch|
-
-### Favourite features by assigned scenario
+Observations in the second column use the QA evidence IDs. The third column gives hypotheses from the simulation.
 
 
-|Feature|Simulated mentions|
-|---|---|
-|Compare|40|
-|Schedule|24|
-|Prepay|12|
-|Live EMI|9|
-|History|8|
-|Exports|7|
+Feature | Evidence | Simulated response and opportunity
+--- | --- | ---
+Amount, rate, term | L1 live, I1 harness, month limits in code | U006 values manual entry below ₹10,000. Explain slider steps and accept clean currency pastes.
+Preset, lock, undo | L1 partial live | U023 needs to preserve exact amounts. Make locked scope and undo result clear.
+Flat and reducing | L3 live, F01–04, C1 | U034 questions unchanged interest. Repeat the flat assumption at payoff.
+Fees and comparison | L3 live, C1 source, F14 model | U056 sees lower EMI on A but lower cost on B. Highlight ₹3,000 less cash on A.
+Prepayment | L2 live, F02, F08–11, F16–17 | U061 can enter a refund but needs a separate bonus. Show recurring cash due including extras.
+Monthly and annual schedule | L2 live summary, grouping in source | U067 wants a pension deadline. Add an optional first month and link the last debit.
+PDF and Excel | L5 events and X1 content | U048 needs the machine reference on exported copies. Offer an opt-in label.
+Sharing | L5 preview only | U026 needs a recognisable quote. Let the sender preview any name before inclusion.
+Named loans, history, private | L4 live, S1 source | U058 wants control over recall. Explain that switching modes leaves old records intact.
+Theme and mobile | L4 theme, I1 mocked drag, CSS only | U091 may miss drag behaviour. Test fine adjustments with keyboard open in both themes.
+Install and offline | W1 mocked navigation only | A returning commuter might expect offline startup. Verify it before advertising reliability.
+
 
 ## Issue register
 
-Counts are fictional primary concerns. X emerged from QA alone. Evidence describes the trigger. Severity and human impact are judgments. No critical defect was demonstrated within scope.
+Severity reflects plausible decision impact. High means a material privacy or loan-fit concern. Medium adds confusion or repeated work. Low has a simple workaround. No Critical failure was observed. All counts are assigned simulated concerns. IDs identify limitations or hypotheses, not confirmed defects in every case.
 
-|ID|Issue|Severity|Simulated N|Evidence|Resolution|
-|---|---|---|---|---|---|
-|I|Amount interpretation|High|9|B1 / slider ranges|Validate grouping and flag values outside slider steps|
-|S|Unexpected recall on shared devices|High|8|B4 / default remember=true|Offer a private session before entry|
-|C|Temporary numbered offers|Medium|11|B2 / plans Map|Save named comparison sets locally|
-|F|Interest excludes charges|Medium|12|B2 / footer|Add optional fees and separate net cash received|
-|T|Flat payoff assumptions|Medium|11|B2 / F04|Show one worked flat versus reducing example|
-|R|Independent rounding|Low|8|F01|Expose paise and explain final rounding|
-|D|Months lack dates|Low|10|B3|Add an optional first EMI date|
-|P|Only one lump sum|Medium|12|B3|Allow a dated list of extra payments|
-|E|Unlabelled report context|Low|7|B5 / lines(x)|Offer an optional report title|
-|V|Deposit outside loan totals|Medium|6|Compare formula|Show deposit alongside total outlay|
-|M|Immediate full disbursal assumed|Medium|6|schedule()|Explain unsupported repayment starts before entry|
-|X|Save and export can target different plans|High|0|T2|Label both actions with principal and plan name|
+
+ID | Severity | Concern | Count | Evidence and example | Resolution
+--- | --- | --- | --- | --- | ---
+F | Medium | Costs differ when net proceeds differ | 12 | L3, F14, C1 · U001 | Flag unequal payouts next to lowest cost
+P | Medium | Only one dated lump sum | 12 | L2, F11 · U009 | Support a list and cap events at payoff
+T | Medium | Flat settlement depends on lender terms | 11 | F04, C1 · U008 | Carry the no-rebate assumption into the payoff headline
+C | Medium | Re-entering the calculator to change a pinned offer | 11 | L3, C1 · U002 | Add edit and cancel inside each card
+D | Medium | Month numbers need a calendar | 10 | L2 · U007 | Allow optional month labels across schedule and export
+I | Low | Exact entry versus coarse slider | 9 | I1 · U006 | Offer small increments beside typed amounts
+R | Medium | Rounded figures appear inconsistent | 8 | L2, X1 · U004 | Show exact values together on demand
+S | High | Automatic recall on shared screens | 8 | L4, S1 · U005 | Ask before first automatic save and explain existing history
+E | Medium | Documents lose deal identity | 7 | X1 · U026 | Include a consented label in filenames and headers
+V | Low | Deposits outside the loan total | 6 | C1, U076 · U076 | Separate initial cash from financed costs
+M | High | Immediate repayment assumption | 6 | F01, L2 · U003 | State full disbursal and normal first period immediately, research exceptions
+
+
+## Review perspectives
+
+Three UX reviews focused on entry, comprehension and return visits. Keep fast live feedback, put paise next to savings and ask about local recall early. Two finance reviews separated amortization from offer comparability. Even sound payments can describe different net amounts. Two QA reviews covered calculation and browser state. Device testing has the biggest remaining evidence gap. The product decision weighs these risks above the number of scripted mentions. These are analytical roles in one simulation.
+
+[Personas](USER_PERSONAS.md) · [Responses](USER_FEEDBACK.md) · [Machine-readable inputs and results](TEST_DATA.json) · [Priorities](IMPROVEMENT_ROADMAP.md)

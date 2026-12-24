@@ -115,6 +115,22 @@ The app rounds displayed figures independently. The first example uses an unroun
 4. Open the published GitHub Pages URL after deployment completes.
 5. On Android Chrome, open **⋮ → Add to Home screen** or **Install app**.
 
+### Updating an installed app
+
+If Prepay still shows **Check savings**, save any work you want to keep, connect to the internet and open [LoanLens](https://goutham009-gk.github.io/emi-calculator/). Reload once, then fully close and reopen the installed app. An older service worker may serve the previous screen during the first visit. In V5, entering an extra payment updates savings immediately and **View schedule** appears below the results.
+
+Avoid clearing site data or reinstalling to force an update. You could lose locally saved loans, history and comparison offers.
+
+### Offline behaviour and release checks
+
+The v13 service worker in [sw.js](../sw.js) tries the network first for the app root and `index.html`, including URLs with query strings. It stores successful, non-redirected HTML responses under one cached index key. If the request fails, times out after five seconds or returns unsuitable content, the worker tries that cached copy. Icons and the manifest use a cache-first strategy. An already open screen needs a new navigation to show changed HTML.
+
+Before release, test on a device with the previous version installed.
+
+1. Save a test loan and comparison offer. Reopen online and confirm the new Prepay screen and both saved records.
+2. Once the new worker is active, go offline. Reopen the root, `?v=5.0.1` and `index.html?x=1`. Verify that the calculator loads and updates.
+3. Reconnect and reload. Confirm that saved records remain available. A query parameter is a test case, not a release identifier.
+
 ## 8. Known limitations and cautions
 
 - Results are estimates and may differ from a lender's official schedule because of fees, insurance, taxes, payment dates, rounding and lender-specific rules.

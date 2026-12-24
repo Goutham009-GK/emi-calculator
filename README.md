@@ -6,6 +6,12 @@ LoanLens is an installable, mobile-first loan planner for India. It runs in your
 
 **EMI updates automatically** as you change the loan amount, annual rate, tenure or interest method. Valid inputs immediately refresh the repayment total and principal–interest chart.
 
+## V4.1 safeguards
+
+- Enter 150000, 1,50,000 or 150,000. Invalid grouping such as 1,5 stays visible for correction. Amounts accept up to two decimal places.
+- On **Schedule**, Save, PDF, Excel and Share use the selected loan. Changing calculator inputs returns Schedule to the current calculation. On other screens Save uses the calculator.
+- Choose **Go private** before entering details to pause loan history and hide named saves. Entering and leaving private mode resets inputs, undo and comparison cards after confirmation. Existing history remains on this device. The private flag lasts for the tab when session storage is available. Downloads and shared copies can persist.
+
 ## Try a comparison
 
 1. In **Calculator**, choose **Reducing balance** or **Flat rate** and enter the loan details. Use **Lock** to keep them fixed while experimenting.

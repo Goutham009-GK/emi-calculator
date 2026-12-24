@@ -107,8 +107,20 @@ details{padding:0 10px;margin:12px 0}
 body:not([data-screen=calc]) #reset{display:none}
 @media(prefers-reduced-motion:no-preference){.inputs,.wide,#extraCard{animation:enter .2s ease-out}@keyframes enter{from{opacity:.45;transform:translateY(5px)}}}
 @media(max-width:370px){.tools button{padding:0 8px}.tools h2{font-size:15px}.pair label{font-size:12px!important}#ledger td,#ledger th{font-size:11px;padding:11px 3px}}
+dialog{width:min(94vw,480px);max-height:86dvh;padding:18px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:22px;overscroll-behavior:contain}
+dialog::backdrop{background:#071927aa}
+body:has(dialog[open]){overflow:hidden}
+dialog p{margin:9px 0}dialog b{overflow-wrap:anywhere}
+dialog button,#openLibrary,#ledger .actions button{padding:0 13px;font-size:14px;color:var(--accent)}
+dialog #loanName{width:100%;flex:1;text-align:left}
+#saveLoan,#send,#ledger #share{background:#087568;color:white}
+dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:var(--accent)}
+#summaryText{width:100%;height:220px;background:var(--soft);color:inherit;font:inherit;padding:10px;border:0;border-radius:12px}
+#ledger .actions{margin:4px 0 18px}#ledger .actions button{flex:1}
+#savedMsg,#warning{color:var(--accent);overflow-wrap:anywhere}
+#openLibrary{font-size:13px;padding:0 9px}
 </style></head><body data-screen="calc"><main>
-<header><img class="logo" src="./lens-192.png" alt=""><h1>LoanLens</h1><button id="themeToggle">☾</button></header>
+<header><img class="logo" src="./lens-192.png" alt=""><h1>LoanLens</h1><button id="openLibrary">Saved &amp; history</button><button id="themeToggle">☾</button></header>
 <section class="hero collapsed" id="hero"><button id="fold" aria-expanded="false" aria-controls="breakdown"><span id="brief"></span></button><div id="breakdown">
 <div class="row"><div style="min-width:0"><small>Monthly EMI</small><strong id="emi" aria-live="polite"></strong><small id="term"></small></div>
 <button id="ring" aria-label="Switch between principal and interest percentage"><span><b id="percent"></b><span id="part" style="display:block;height:auto"></span></span></button></div>
@@ -142,7 +154,7 @@ body:not([data-screen=calc]) #reset{display:none}
 </section>
 <p id="empty" hidden>Enter valid loan details in Calculator to see the schedule.</p><section class="wide" id="ledger">
 <h2>Repayment schedule</h2>
-<select id="choice" aria-label="Schedule for"></select>
+<select id="choice" aria-label="Schedule for"></select><div class="row actions"><button id="pdf">PDF</button><button id="excel">Excel</button><button id="share">Share</button></div>
 <div class="row"><button id="prev" aria-label="Previous year">‹</button><b id="period"></b><button id="next" aria-label="Next year">›</button></div>
 <div id="rows" class="scroll"></div><p id="note"></p><h2>Yearly breakdown</h2><div id="yearsList"></div>
 </section>
@@ -153,6 +165,25 @@ body:not([data-screen=calc]) #reset{display:none}
 <button data-view="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16V9m7 7V4m7 12v-6" stroke-width="2.6"/></svg>Compare</button>
 <button data-view="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15h3m4 0h3"/></svg>Schedule</button>
 </nav>
+<dialog id="library" aria-labelledby="savedTitle">
+<div class="row"><h2 id="savedTitle">Saved loans</h2><button autofocus onclick="this.closest('dialog').close()">Close</button></div>
+<p id="activePlan"></p>
+<form id="saveForm" class="row"><input id="loanName" placeholder="Name this loan" aria-label="Loan name" maxlength="50" required><button id="saveLoan">Save</button></form>
+<p role="status" id="savedMsg"></p>
+<div id="named"></div>
+<h3>History</h3>
+<label><input type="checkbox" id="remember"> Remember my last 20 calculations</label>
+<p>Stored in this browser on this device. When enabled, your latest calculation opens automatically. Saved loans and history are separate.</p>
+<p id="warning" role="alert"></p>
+<button id="clearRecent">Clear history</button>
+<div id="recent"></div>
+</dialog>
+<dialog id="sharing" aria-labelledby="shareTitle">
+<div class="row"><h2 id="shareTitle">Share estimate</h2><button autofocus onclick="this.closest('dialog').close()">Close</button></div>
+<p>Choose WhatsApp in your device’s share menu or copy the summary.</p>
+<textarea id="summaryText" readonly aria-label="Loan summary"></textarea>
+<div class="row"><button id="copy">Copy</button><button id="send">Share…</button></div><p id="shareMsg" role="status"></p>
+</dialog>
 <script>
 
 const $=id=>document.getElementById(id);let mode='reducing';const number=id=>Number(String($(id).value).replace(/,/g,''))||0;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
@@ -427,6 +458,212 @@ for(const track of document.querySelectorAll('.track')){
  track.onlostpointercapture=()=>drag=null;
 }
 syncControls();
-const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}const savedTheme=localStorage.getItem('emi-theme')||'light';applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('emi-theme',next);applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}let savedTheme='light';try{savedTheme=localStorage.getItem('emi-theme')||'light'}catch{}applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';try{localStorage.setItem('emi-theme',next)}catch{}applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function lines(x){
+ return ['LoanLens | Loan estimate',money(x.P)+' at '+x.rate+'% p.a. ('+(x.flat?'flat':'reducing')+') for '+duration(x.n),
+ 'EMI '+money(x.emi)+' | Monthly extra '+money(x.extra),
+ ...(x.used?['One-time payment '+money(x.used)+' after EMI '+x.when]:[]),
+ 'Payoff in '+duration(x.term)+' | Interest '+money(x.interest)+' | Total '+money(x.paid),
+ 'Interest saved '+money(Math.max(0,x.emi*x.n-x.paid))+' | Time saved '+duration(x.n-x.term),
+ x.flat?'Full flat interest assumed. No fees or rebates included.':'Estimate excludes fees, insurance and lender charges.'];
+}
+function download(data,type,extension){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([data],{type}));
+ link.download='LoanLens-'+$('choice').value+'.'+extension;
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+}
+const columns=['Month','Payment','Principal','Interest','Balance'];
+const amounts=r=>[r.i,r.payment,r.principal,r.charge,r.end];
+const totals=x=>['Total',x.paid,x.P,x.interest,0];
+// PDF uses only ASCII content, so string positions equal byte offsets.
+function pdf(x){
+ const pages=Math.ceil(x.term/32),objects=['','<< /Type /Catalog /Pages 2 0 R >>','',
+ '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+ const kids=[];
+ for(let i=0;i<pages;i++){
+  let stream='0.06 0.18 0.27 rg 0 786 595 56 re f\n';
+  function label(a,b,size,t,color='0.07 0.18 0.26'){
+   t=String(t).replaceAll('₹','INR ').replace(/[^ -~]/g,' ').replace(/[()\\]/g,'\\$&');
+   stream+=color+' rg BT /F '+size+' Tf '+a+' '+b+' Td ('+t+') Tj ET\n';
+  }
+  label(30,807,18,'LoanLens   /   Repayment schedule','1 1 1');
+  label(494,809,10,(i+1)+' of '+pages,'1 1 1');
+  lines(x).slice(1).forEach((s,k)=>label(30,765-14*k,9,s));
+  function row(values,y){
+   values.forEach((v,k)=>{
+    const t=typeof v==='number'&&k?v.toFixed(2):String(v);
+    label([32,92,216,339,451][k],y,Math.min(10,184/t.length),t);
+   });
+  }
+  stream+='0.82 0.94 0.92 rg 26 658 543 21 re f\n';
+  row(columns,665);
+  x.rows.slice(i*32,i*32+32).forEach((r,j)=>{
+   if(j%2)stream+='0.95 0.97 0.98 rg 26 '+(636-j*18)+' 543 18 re f\n';
+   row(amounts(r),641-j*18);
+  });
+  if(i===pages-1)row(totals(x),56);
+  label(30,25,9,'INR   /   Balance is remaining principal. Figures are rounded independently.');
+  const id=objects.length;kids.push(id+' 0 R');
+  objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 3 0 R >> >> /Contents '+(id+1)+' 0 R >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+ }
+ objects[2]='<< /Type /Pages /Count '+pages+' /Kids ['+kids.join(' ')+'] >>';
+ let out='%PDF-1.4\n',index='0000000000 65535 f \n';
+ for(let j=1;j<objects.length;j++){
+  index+=String(out.length).padStart(10,'0')+' 00000 n \n';
+  out+=j+' 0 obj\n'+objects[j]+'\nendobj\n';
+ }
+ return out+'xref\n0 '+objects.length+'\n'+index+'trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+out.length+'\n%%EOF';
+}
+// Store the Open XML parts uncompressed so exports also work offline.
+function zip(parts){
+ const enc=new TextEncoder(),body=[],directory=[];
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[...u16(n),...u16(n>>>16)];
+ let offset=0;
+ for(const [name,str] of Object.entries(parts)){
+  const data=enc.encode(str),path=enc.encode(name);
+  let crc=-1;
+  for(const byte of data){
+   crc^=byte;
+   for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+  }
+  const meta=[20,0,0,0,0,0,0,0,33,0,...u32(~crc),...u32(data.length),...u32(data.length),...u16(path.length),0,0];
+  const entry=new Uint8Array([80,75,3,4,...meta,...path]);
+  body.push(entry,data);
+  directory.push(80,75,1,2,20,0,...meta,...Array(10).fill(0),...u32(offset),...path);
+  offset+=entry.length+data.length;
+ }
+ const count=u16(body.length/2);
+ return new Blob([...body,new Uint8Array([...directory,80,75,5,6,0,0,0,0,...count,...count,...u32(directory.length),...u32(offset),0,0])]);
+}
+function workbook(x){
+ const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',sheet=ns+'spreadsheetml/2006/main';
+ const relationship=(type,target)=>'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="r1" Type="'+rel+'/'+type+'" Target="'+target+'"/></Relationships>';
+ const rows=[columns,...x.rows.map(amounts),totals(x),...lines(x).map(t=>[t])];
+ const xml=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>{
+ const ref=String.fromCharCode(65+j)+(i+1);
+ return '<c r="'+ref+'" '+(typeof v==='number'?'t="n"><v>'+v.toFixed(2)+'</v>':'t="inlineStr"><is><t>'+v.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</t></is>')+'</c>';
+ }).join('')+'</row>').join('');
+ return zip({
+ '[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+ '_rels/.rels':relationship('officeDocument','xl/workbook.xml'),
+ 'xl/workbook.xml':'<workbook xmlns="'+sheet+'" xmlns:r="'+rel+'"><sheets><sheet name="Repayment INR" sheetId="1" r:id="r1"/></sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':relationship('worksheet','worksheets/sheet1.xml'),
+ 'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+sheet+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="5" width="20" customWidth="1"/></cols><sheetData>'+xml+'</sheetData></worksheet>'
+ });
+}
+const storageKey='loanlens.v4';
+let vault={named:[],recent:[],remember:true},timer;
+function persist(){
+ try{localStorage.setItem(storageKey,JSON.stringify(vault));return true}
+ catch{$('warning').textContent='Storage unavailable. Changes may only last for this session.';return false}
+}
+function validEntry(t){
+ return t&&typeof t.flat==='boolean'&&Number.isInteger(t.n)&&t.n>=1&&t.n<=611&&t.P>0&&t.rate<=100&&
+ ['P','rate','extra','once','when','time'].every(k=>Number.isFinite(t[k])&&t[k]>=0)&&(!t.once||Number.isInteger(t.when)&&t.when>=1&&t.when<=t.n);
+}
+try{
+ const data=JSON.parse(localStorage.getItem(storageKey));
+ if(data&&Array.isArray(data.named)&&Array.isArray(data.recent)){
+  vault={named:data.named.filter(validEntry),recent:data.recent.filter(validEntry).slice(0,20),remember:data.remember!==false};
+ }
+}catch{$('warning').textContent='Could not load local history.'}
+function entry(x){
+ const {P,rate,n,flat,extra,once,when}=x;
+ return {P,rate,n,flat,extra,once,when:once?when:1};
+}
+function currentLoan(){
+ if(!base||($('extra').value.trim()||$('once').value.trim())&&!scenario)return null;
+ return scenario||base;
+}
+function remember(){
+ clearTimeout(timer);
+ const x=currentLoan();
+ if(!x||!vault.remember)return;
+ const item=entry(x);
+ vault.recent=vault.recent.filter(t=>!Object.keys(item).every(k=>item[k]===t[k]));
+ vault.recent.unshift({...item,time:Date.now()});
+ vault.recent.length=Math.min(20,vault.recent.length);
+ persist();
+}
+let changed=false;
+function queueRecent(){
+ changed=true;clearTimeout(timer);
+ timer=setTimeout(flush,1100);
+}
+function flush(){if(changed){changed=false;remember()}}
+window.addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+document.addEventListener('input',e=>{if(fields.includes(e.target.id)||['loan','length','rate'].includes(e.target.id))queueRecent()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-lakh],#flat,#reducing,#undo,#reset,#checkSavings'))queueRecent()});
+function restore(t,initial=false){
+ if(!initial){locked=false;save(snapshot())}
+ mode=t.flat?'flat':'reducing';checked=!!(t.extra||t.once);
+ const vals=[t.P.toLocaleString('en-IN',{maximumFractionDigits:2}),t.rate,Math.floor(t.n/12),t.n%12,t.extra||'',t.once||'',t.when];
+ fields.forEach((k,i)=>$(k).value=String(vals[i]));
+ $('choice').value='base';calculate();syncControls();
+ if(!initial){$('library').close();navigate(checked?'pay':'calc');remember()}
+}
+function drawLibrary(){
+ $('remember').checked=vault.remember;
+ const x=currentLoan();
+ $('saveLoan').disabled=!x;
+ $('activePlan').textContent=x?money(x.P)+' · '+x.rate+'% · '+duration(x.term)+' to payoff'+(x.extra||x.once?' · with extras':''):'Correct your loan or prepayment inputs to save.';
+ for(const key of ['named','recent']){
+  const root=$(key);root.replaceChildren();
+  if(!vault[key].length)root.textContent=key==='named'?'No saved loans yet.':'No recent calculations.';
+  for(const t of vault[key]){
+   const card=document.createElement('article');
+   card.innerHTML='<b></b><p></p><p></p><div class="row"><button>Restore</button><button>Delete</button></div>';
+   card.children[0].textContent=t.name||money(t.P);
+   card.children[1].textContent=(t.name?money(t.P)+' · ':'')+t.rate+'% '+(t.flat?'flat':'reducing')+' · '+duration(t.n);
+   card.children[2].textContent=(t.extra?money(t.extra)+'/mo extra · ':'')+(t.once?money(t.once)+' after EMI '+t.when+' · ':'')+new Date(t.time).toLocaleString('en-IN');
+   const [open,del]=card.querySelectorAll('button');
+   open.onclick=()=>restore(t);
+   del.onclick=()=>{
+    if(!confirm('Delete this '+(t.name?'saved loan':'history entry')+'?'))return;
+    vault[key]=vault[key].filter(v=>v!==t);persist();drawLibrary();
+   };
+   root.append(card);
+  }
+ }
+}
+$('openLibrary').onclick=()=>{
+ flush();$('loanName').value='';$('savedMsg').textContent='';drawLibrary();$('library').showModal();$('library').scrollTop=0;
+};
+$('saveForm').onsubmit=e=>{
+ e.preventDefault();const x=currentLoan(),name=$('loanName').value.trim();
+ if(!x||!name){$('savedMsg').textContent='Enter a loan name.';return}
+ vault.named.unshift({...entry(x),name,time:Date.now()});
+ $('savedMsg').textContent=persist()?'Saved '+name+'.':'Saved for this session.';
+ $('loanName').value='';drawLibrary();
+};
+$('remember').onchange=e=>{vault.remember=e.target.checked;persist();if(vault.remember)remember();drawLibrary()};
+$('clearRecent').onclick=()=>{
+ if(confirm('Clear recent calculations and last session? Named loans will stay.')){
+ vault.recent=[];persist();drawLibrary();
+ }
+};
+if(vault.remember&&vault.recent.length)restore(vault.recent[0],true);
+function selectedLoan(){
+ const key=$('choice').value;
+ return key==='base'?base:key==='scenario'?scenario:plans.get(key);
+}
+$('pdf').onclick=()=>download(pdf(selectedLoan()),'application/pdf','pdf');
+$('excel').onclick=()=>download(workbook(selectedLoan()),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','xlsx');
+$('share').onclick=()=>{
+ $('summaryText').value=lines(selectedLoan()).join('\n');$('shareMsg').textContent='';
+ $('send').hidden=!navigator.share;$('sharing').showModal();
+};
+$('send').onclick=async()=>{
+ try{await navigator.share({text:$('summaryText').value});$('sharing').close()}
+ catch(e){if(e.name!=='AbortError')$('shareMsg').textContent='Use Copy instead.'}
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('summaryText').value);$('shareMsg').textContent='Copied.'}
+ catch{$('summaryText').select();$('shareMsg').textContent='Select Copy on your device.'}
+};
 </script></body></html>
+
 

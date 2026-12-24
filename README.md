@@ -1,27 +1,27 @@
-# EMI Calculator
+# LoanLens — EMI calculator
 
-A responsive, installable EMI calculator for estimating loan repayments in India.
+[Open LoanLens](https://goutham009-gk.github.io/emi-calculator/) · [Project guide](docs/PROJECT_GUIDE.md)
 
-## Features
+LoanLens is an installable, mobile-first loan planner for India. It runs in your browser without a login or backend.
 
-- Reducing-balance EMI and flat-rate EMI calculations.
-- Loan amount, annual interest rate, years and additional months.
-- Indian number formatting (for example, ₹1,50,000).
-- Monthly EMI, principal, total interest, total repayment and tenure.
-- Visual principal/interest split.
-- Optional extra monthly principal payment estimate for reducing-balance loans.
-- Explicit **Calculate EMI** button and reset action.
-- Android-installable PWA with app-shell caching for offline use after first load.
-- No backend, login or external API required.
+**EMI updates automatically** as you change the loan amount, annual rate, tenure or interest method. Valid inputs immediately refresh the repayment total and principal–interest chart.
 
-## Calculation notes
+## Try a comparison
 
-- Reducing-balance EMI uses the standard monthly amortization formula.
-- Flat-rate interest is calculated on the original principal for the full loan tenure.
-- Flat and reducing rates are not directly comparable; a flat rate usually has a higher effective cost.
-- Extra-payment results are estimates and assume monthly extra payments reduce principal while regular EMI remains unchanged.
+1. In **Calculator**, choose **Reducing balance** or **Flat rate** and enter the loan details. Use **Lock** to keep them fixed while experimenting.
+2. In **Compare**, tap **+ Add plan** to capture the original loan.
+3. In **Prepay**, enter a monthly extra, a one-time amount after a chosen EMI, or both. Review the revised payoff term and total.
+4. Return to **Compare** and add the revised plan. Compare up to three plans until you reload.
+5. Choose **View schedule** on a card to inspect monthly payments and expandable yearly totals.
 
-For formulas, test cases, limitations and future plans, see [the Project Guide](docs/PROJECT_GUIDE.md).
+## Save, export and share
+
+- **Saved & history** lets you name, restore and delete loans. Automatic history keeps up to 20 distinct calculations and reopens the latest one. You can disable it or clear history separately.
+- **Schedule** lets you select the original loan, the prepayment scenario or a comparison plan. Download the full schedule as PDF or Excel (.xlsx), or preview and share a summary using the device share menu or Copy.
+
+Saved data stays in this browser on this device. Clearing site data removes it. Comparison cards are temporary, so save the current calculation by name before changing it if you want to keep it.
+
+Flat-rate prepayments assume all contracted interest remains payable. Reducing-balance prepayments keep the EMI fixed and reduce outstanding principal.
 
 ## Publish with GitHub Pages
 

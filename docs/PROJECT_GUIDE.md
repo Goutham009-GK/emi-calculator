@@ -2,6 +2,16 @@
 
 [Open the calculator](https://goutham009-gk.github.io/emi-calculator/) · [README](../README.md)
 
+## Dealer quotes · Reverse EMI
+
+Open **Dealer quotes** in Calculator or **Compare dealer EMIs** in Compare. Enter a common cash price and down payment, then add up to three monthly EMI and term pairs. Ranking uses the down payment plus all instalments and separately paid fees. It assumes comparable purchases, full repayment and no balloon payment. Closing the dialog keeps edits until Clear all, reload or a private mode change. Quotes stay outside saved loans and history.
+
+Financed fees increase assumed principal. Upfront fees only affect outlay. Exclude items already included in the price. With monthly EMI E, n payments and principal P, annual flat percent is 1200 × (En − P)/(Pn). The reducing estimate solves the ordinary annuity by bisection and annualises the monthly rate by multiplying by 12. Neither is an APR disclosure.
+
+Enter an optional quoted annual percentage and method to infer principal. For monthly rate r, flat principal is En/(1+rn), reducing principal is E × (1−(1+r)^−n)/r, and both use En at zero. The signed gap compares inferred and assumed principal. Verify any difference against the lender's fee breakdown, payment dates and Key Facts Statement. It does not confirm hidden charges.
+
+Run `node tests/dealer-quotes.mjs` from the repository root for calculation checks.
+
 ## V5 · Offers and fees
 
 Enter an optional processing fee in rupees. LoanLens assumes it is deducted once at disbursal. Net cash equals principal minus fee. Borrowing cost equals interest plus fee, without an APR adjustment. EMI and schedule payments exclude this upfront deduction. The rate explanation uses the current inputs to compare both methods before prepayments.
@@ -123,7 +133,7 @@ Avoid clearing site data or reinstalling to force an update. You could lose loca
 
 ### Offline behaviour and release checks
 
-The v13 service worker in [sw.js](../sw.js) tries the network first for the app root and `index.html`, including URLs with query strings. It stores successful, non-redirected HTML responses under one cached index key. If the request fails, times out after five seconds or returns unsuitable content, the worker tries that cached copy. Icons and the manifest use a cache-first strategy. An already open screen needs a new navigation to show changed HTML.
+The v14 service worker in [sw.js](../sw.js) tries the network first for the app root and `index.html`, including URLs with query strings. It stores successful, non-redirected HTML responses under one cached index key. If the request fails, times out after five seconds or returns unsuitable content, the worker tries that cached copy. Icons and the manifest use a cache-first strategy. An already open screen needs a new navigation to show changed HTML.
 
 Before release, test on a device with the previous version installed.
 

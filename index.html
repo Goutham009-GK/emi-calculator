@@ -126,6 +126,16 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 #plans article b{overflow-wrap:anywhere}
 #costs,#settle{color:var(--accent);font-weight:600;margin:10px 0}
 #extraCard button{width:100%}
+#qOpen,#qCompare{display:block;width:100%;margin:12px 0;color:var(--accent);font-weight:650;padding:10px}
+#quotes{width:min(96vw,540px);overflow:auto}
+#quotes .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+#quotes input,#quotes select{font-size:16px;min-width:0;width:100%;padding:8px;min-height:44px}
+#quotes select{margin-top:6px;color:var(--ink);background:var(--soft);border:0;border-radius:10px}
+#quotes .row{justify-content:space-between}
+#qNeed,.qWin{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+#qForm>.row{margin:10px 0}
+#quotes article{padding:11px}
+#quotes p{overflow-wrap:anywhere}
 </style></head><body data-screen="calc"><main>
 <header><img class="logo" src="./lens-192.png" alt=""><h1>LoanLens</h1><button id="openLibrary">Saved &amp; history</button><button id="themeToggle">☾</button></header>
 <div class="row" id="privacyBar"><p id="privacyText" role="status"></p><button id="privateToggle">Go private</button></div>
@@ -136,6 +146,7 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 </div></section>
 <section class="inputs">
 <div class="row tools"><h2>Loan details</h2><button id="undo">↶ Undo</button><button id="lock">Lock</button></div>
+<button id="qOpen">Dealer quotes · Check an EMI →</button>
 <nav aria-label="Interest calculation"><button id="reducing">Reducing balance</button><button id="flat">Flat rate</button></nav>
 <p id="hint"></p><p id="precision"></p>
 <div class="row field"><label for="amount">Loan amount (₹)</label><input id="amount" inputmode="decimal"></div>
@@ -162,6 +173,7 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 <button id="reset">Reset calculator</button>
 <section class="wide" id="plans">
 <div class="row"><h2>Compare loans</h2><button id="pin">+ Add plan</button></div>
+<button id="qCompare">Compare dealer EMIs →</button>
 <label for="offer">Offer name</label><input id="offer" autocomplete="off" maxlength="32" placeholder="Optional · e.g. Bank A">
 <p id="retention" role="status"></p><p id="preview"></p><p>Tap Add plan, then adjust Calculator or Prepay and return to add another. Compare up to three plans. For equal principal, the lowest cost uses interest plus the entered fee.</p>
 <div id="comparison"></div>
@@ -179,6 +191,25 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 <button data-view="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16V9m7 7V4m7 12v-6" stroke-width="2.6"/></svg>Compare</button>
 <button data-view="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15h3m4 0h3"/></svg>Schedule</button>
 </nav>
+<dialog id="quotes" aria-labelledby="qt">
+<div class="row"><h2 id="qt">Dealer quotes</h2><button autofocus id="qClose">Close</button></div>
+<p>Enter the cash price including on-road costs. Use the same purchase and down payment for each offer.</p>
+<form id="qForm" autocomplete="off">
+<div class="pair">
+<label>Cash price ₹<input id="qPrice" inputmode="decimal" placeholder="1,00,000"></label>
+<label>Down payment ₹<input id="qDown" inputmode="decimal" placeholder="0"></label>
+</div>
+<div id="qNeed"></div><p id="qSummary" role="status"></p>
+<div id="qRows"></div>
+<div class="row"><button type="button" id="qAdd">+ Add offer</button><button type="button" id="qClear">Clear all</button></div>
+</form>
+<div id="qResults" role="status"></div>
+<details><summary>How to check for extra charges</summary>
+<p>Amount needed = price minus down payment. Known financed fees increase the assumed loan. Separate upfront fees increase cash outlay only. Enter each fee once.</p>
+<p>Implied rates assume equal monthly payments starting one month later. Reducing rate is monthly rate × 12. Neither rate is a lender APR. No advance EMI, balloon or rebate is assumed.</p>
+<p>Enter the lender’s annual rate and method to estimate what principal the EMI supports. Differences can reflect fees, rounding, timing or a different rate method. Ask for the sanctioned amount, itemised charges and Key Facts Statement.</p></details>
+<p>Quotes stay in this tab until cleared, reloaded or private mode changes. They are separate from saved loans.</p>
+</dialog>
 <dialog id="library" aria-labelledby="savedTitle">
 <div class="row"><h2 id="savedTitle">Saved loans</h2><button autofocus onclick="this.closest('dialog').close()">Close</button></div>
 <p id="activePlan"></p>
@@ -699,6 +730,7 @@ function privacyUI(){
 $('privateToggle').onclick=()=>{
  if(!confirm(privateMode?'Exit private mode and discard these inputs and comparisons?':'Start fresh without saving loan history? Inputs reset. Saved comparisons return on exit. Existing history stays on this device.'))return;
  clearTimeout(timer);changed=false;privateMode=!privateMode;
+ $('quotes').dispatchEvent(new Event('quote-reset'));
  try{sessionStorage.setItem('loanlens.private',privateMode?'1':'0')}catch{}
  plans.clear();serial=0;stack.length=0;locked=false;
  $('offer').value='';$('summaryText').value='';$('loanName').value='';
@@ -746,6 +778,95 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('summaryText').value);$('shareMsg').textContent='Copied.'}
  catch{$('summaryText').select();$('shareMsg').textContent='Select Copy on your device.'}
 };
+// Dealer quotes use integer paise for cash totals and monthly annuity math for rates.
+function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
+ const principal=price-down+financed,paid=emi*n,total=down+paid+upfront;
+ const factor=r=>r===0?n:-Math.expm1(-n*Math.log1p(r))/r;
+ let reducing=null;
+ if(paid>=principal){
+  let lo=0,hi=emi/principal;
+  for(let i=0;i<80;i++){
+   const mid=(lo+hi)/2;
+   if(emi*factor(mid)>principal)lo=mid;else hi=mid;
+  }
+  reducing=paid===principal?0:1200*(lo+hi)/2;
+ }
+ const implied=rate===null?null:Math.round(flat?paid/(1+rate*n/1200):emi*factor(rate/1200));
+ return {principal,paid,total,cost:total-price,interest:paid-principal,flatRate:paid<principal?null:1200*(paid-principal)/principal/n,reducing,implied,gap:implied===null?null:implied-principal};
+}
+(()=>{
+ const rows=$('qRows'),form=$('qForm'),results=$('qResults'),dialog=$('quotes');
+ const rupees=p=>exact(p/100);
+ const cents=(el,optional=false)=>{
+  const v=el.value.trim().replace(/^₹\s*/,'');
+  if(!el.value.trim()&&optional)return 0;
+  if(!/^(?:\d+|\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(v))return NaN;
+  const amount=Number(v.replaceAll(',',''));
+  return amount<=1e10?Math.round(amount*100):NaN;
+ };
+ function render(){
+  const price=cents($('qPrice')),down=cents($('qDown'),true);
+  const ready=price>down;
+  $('qNeed').textContent=ready?'Amount needed · '+rupees(price-down):'Enter a positive price and a smaller down payment.';
+  const offers=[];
+  [...rows.children].forEach((card,i)=>{
+   const name='Offer '+('ABC'[i]);
+   card.querySelector('b').textContent=name;
+   card.querySelector('button').hidden=rows.children.length===1;
+   const [payment,term,loanFee,cashFee,annual]=card.querySelectorAll('input');
+   const emi=cents(payment),n=Number(term.value),f=cents(loanFee,true),u=cents(cashFee,true);
+   const rate=annual.value.trim()===''?null:Number(annual.value);
+   const note=card.querySelector('.qNote');
+   note.textContent='';
+   if(!ready)return;
+   if(!(emi>0&&/^\d+$/.test(term.value)&&n>=1&&n<=611&&f>=0&&u>=0)){
+    note.textContent='Enter a positive EMI, 1–611 whole months and valid fees.';return;
+   }
+   if(rate!==null&&(!/^\d+(?:\.\d+)?$/.test(annual.value.trim())||rate>100)){
+    note.textContent='Use an annual rate from 0 to 100% or leave blank.';return;
+   }
+   const flat=card.querySelector('select').value==='flat';
+   const x=quoteMath(price,down,emi,n,f,u,rate,flat);
+   offers.push({...x,name,n,emi,rate,flat});
+  });
+  $('qAdd').disabled=rows.children.length>=3;
+  const complete=offers.length===rows.children.length&&offers.every(x=>x.interest>=0);
+  const min=Math.min(...offers.map(x=>x.total));
+  $('qSummary').textContent=complete&&offers.length>1?'Lowest outlay · '+offers.filter(x=>x.total===min).map(x=>x.name).join(' + ')+' · '+rupees(min):'';
+  results.innerHTML=offers.map(x=>{
+   const best=complete&&offers.length>1&&x.total===min;
+   const gap=x.gap===null?'':`<p>At ${x.rate}% ${x.flat?'flat':'reducing'}, the EMI implies <b>${rupees(x.implied)}</b> financed.</p><p>${x.gap===0?'Matches the assumed loan.':rupees(Math.abs(x.gap))+(x.gap>0?' above':' below')+' the assumed loan. Check the breakdown. This difference does not prove a hidden fee.'}</p>`;
+   return `<article class="${best?'highlight':''}"><b>${x.name} · ${x.n} months</b>
+   ${best?'<p class="qWin">Lowest total outlay'+(offers.filter(y=>y.total===min).length>1?' · tie':'')+'</p>':''}
+   <div class="stats">${metric('Total outlay',rupees(x.total))}${metric('Cost vs cash price',rupees(x.cost))}${metric('Assumed loan',rupees(x.principal))}${metric('EMI total',rupees(x.paid))}
+   ${x.interest>=0?metric('Implied flat / yr',x.flatRate.toFixed(2)+'%')+metric('Reducing / yr',x.reducing.toFixed(2)+'%'):''}</div>
+   ${x.interest<0?'<p>Payments fall short of the loan. Check for a subsidy or final lump sum. Ranking paused.</p>':'<p>Interest if charges are complete · '+rupees(x.interest)+'</p>'}
+   ${gap}</article>`;
+  }).join('');
+ }
+ function add(){
+  if(rows.children.length>=3)return;
+  const card=document.createElement('article');
+  card.innerHTML=`<div class="row"><b></b><button type="button">Remove</button></div>
+  <div class="pair"><label>Monthly EMI ₹<input inputmode="decimal"></label><label>Months<input inputmode="numeric"></label></div>
+  <details><summary>Fees &amp; quoted rate</summary>
+  <div class="pair"><label>Financed fees ₹<input inputmode="decimal" placeholder="0"></label><label>Paid upfront ₹<input inputmode="decimal" placeholder="0"></label></div>
+  <p>Only fees outside the price and down payment.</p>
+  <div class="pair"><label>Annual rate %<input inputmode="decimal" placeholder="Optional"></label><label>Method<select><option value="reducing">Reducing</option><option value="flat">Flat</option></select></label></div></details>
+  <p class="qNote"></p>`;
+  card.querySelector('button').onclick=()=>{card.remove();render()};
+  rows.append(card);render();
+ }
+ function clear(){form.reset();rows.replaceChildren();add();dialog.scrollTop=0}
+ $('qAdd').onclick=()=>{add();rows.lastElementChild.querySelector('input').focus()};
+ $('qClear').onclick=clear;
+ form.onsubmit=e=>e.preventDefault();
+ form.oninput=render;
+ $('qClose').onclick=()=>dialog.close();
+ for(const id of ['qOpen','qCompare'])$(id).onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+ clear();
+ dialog.addEventListener('quote-reset',clear);
+})();
 </script></body></html>
 
 

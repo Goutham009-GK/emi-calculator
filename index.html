@@ -73,13 +73,47 @@ tfoot td,.best{background:var(--soft);color:var(--accent);font-weight:700}
 #ledger button{font-size:22px}
 #reset{margin:0 auto 10px}
 @media(max-width:500px){#rows table{font-size:12px}#rows td,#rows th{padding:10px 4px}}
-</style></head><body><main>
+body{padding:16px 14px calc(108px + env(safe-area-inset-bottom))}
+main{display:block;max-width:620px}
+section{margin-bottom:16px;padding:clamp(15px,4vw,24px);box-shadow:0 4px 16px #102d4506}
+h2{font-size:19px;letter-spacing:-.4px}.tools h2{font-size:17px}
+button,select,input:not([type=range]),#themeToggle{min-height:46px}
+.field{margin-top:20px}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,650px);background:var(--paper);border:1px solid var(--edge);border-bottom:0;border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));margin:0;gap:2px;box-shadow:0 -5px 22px #0e283911;z-index:5}
+#dock button{display:grid;justify-items:center;gap:4px;background:none;color:var(--muted);font-size:12px;padding:7px 0;min-width:0;border-radius:15px}
+#dock button[aria-current=page]{background:#087568;color:white}
+#dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body:not([data-screen=calc]) :is(.inputs,#reset),body:not([data-screen=pay]) #extraCard,body:not([data-screen=compare]) #plans,body:not([data-screen=schedule]) :is(#ledger,#empty),body[data-screen=calc] #fold,body:not([data-screen=calc]) .collapsed #breakdown{display:none}
+#fold{width:100%;background:none;color:white;text-align:left;padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#fold span{font-size:14px;overflow-wrap:anywhere}
+#fold:after{content:'−';font-size:22px}.collapsed #fold:after{content:'+'}
+body:not([data-screen=calc]) .hero{padding:8px 16px}
+#extraResult .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#extraResult small,.stats small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+#extraResult b,.stats b{overflow-wrap:anywhere}
+#extraCard label{font-size:14px}.pair{margin:18px 0}
+#comparison{display:grid;gap:14px;overflow:visible}
+article,details{padding:14px;border:1px solid var(--edge);border-radius:16px;margin-top:8px}
+article.highlight{border-color:var(--accent);background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+details{padding:0 10px;margin:12px 0}
+#ledger details button{font-size:14px}
+.scroll{overflow:auto}
+#ledger table{margin:8px 0}
+#ledger td,#ledger th{padding:11px 5px}
+#yearsList{max-height:58vh;overflow:auto}
+@media(min-width:720px){body[data-screen=compare] main{max-width:960px}#comparison{grid-template-columns:repeat(auto-fit,minmax(275px,1fr))}}
+body:not([data-screen=calc]) #reset{display:none}
+@media(prefers-reduced-motion:no-preference){.inputs,.wide,#extraCard{animation:enter .2s ease-out}@keyframes enter{from{opacity:.45;transform:translateY(5px)}}}
+@media(max-width:370px){.tools button{padding:0 8px}.tools h2{font-size:15px}.pair label{font-size:12px!important}#ledger td,#ledger th{font-size:11px;padding:11px 3px}}
+</style></head><body data-screen="calc"><main>
 <header><img class="logo" src="./lens-192.png" alt=""><h1>LoanLens</h1><button id="themeToggle">☾</button></header>
-<section class="hero">
+<section class="hero collapsed" id="hero"><button id="fold" aria-expanded="false" aria-controls="breakdown"><span id="brief"></span></button><div id="breakdown">
 <div class="row"><div style="min-width:0"><small>Monthly EMI</small><strong id="emi" aria-live="polite"></strong><small id="term"></small></div>
 <button id="ring" aria-label="Switch between principal and interest percentage"><span><b id="percent"></b><span id="part" style="display:block;height:auto"></span></span></button></div>
 <div class="summary"><div><small><i class="dot"></i>Principal</small><b id="principal"></b></div><div><small><i class="dot orange"></i>Interest</small><b id="interest"></b></div><div><small>Total payable</small><b id="total"></b></div></div>
-</section>
+</div></section>
 <section class="inputs">
 <div class="row tools"><h2>Loan details</h2><button id="undo">↶ Undo</button><button id="lock">Lock</button></div>
 <nav aria-label="Interest calculation"><button id="reducing">Reducing balance</button><button id="flat">Flat rate</button></nav>
@@ -103,21 +137,45 @@ tfoot td,.best{background:var(--soft);color:var(--accent);font-weight:700}
 <button id="reset">Reset calculator</button>
 <section class="wide" id="plans">
 <div class="row"><h2>Compare loans</h2><button id="pin">+ Add plan</button></div>
-<p id="preview"></p><p>Save up to three plans here, then change the calculator to try another. Plans last until you reload.</p>
+<p id="preview"></p><p>Tap Add plan, then adjust Calculator or Prepay and return to add another. Up to three plans stay until you reload.</p>
 <div id="comparison"></div>
 </section>
-<section class="wide" id="ledger">
+<p id="empty" hidden>Enter valid loan details in Calculator to see the schedule.</p><section class="wide" id="ledger">
 <h2>Repayment schedule</h2>
 <select id="choice" aria-label="Schedule for"></select>
 <div class="row"><button id="prev" aria-label="Previous year">‹</button><b id="period"></b><button id="next" aria-label="Next year">›</button></div>
-<div id="rows"></div><p id="note"></p>
+<div id="rows" class="scroll"></div><p id="note"></p><h2>Yearly breakdown</h2><div id="yearsList"></div>
 </section>
 <footer>Estimates exclude fees, insurance and lender-specific charges.</footer>
-</main><script>
+</main><nav id="dock" aria-label="Loan tools">
+<button data-view="calc" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m3 0h1m3 0h.1M8 17h1m3 0h1m3 0h.1"/></svg>Calculator</button>
+<button data-view="pay"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 7h8m-8 3h8m-8-3h2a3 3 0 0 1 0 6H9l5 5"/></svg>Prepay</button>
+<button data-view="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 16V9m7 7V4m7 12v-6" stroke-width="2.6"/></svg>Compare</button>
+<button data-view="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 15h3m4 0h3"/></svg>Schedule</button>
+</nav>
+<script>
 
 const $=id=>document.getElementById(id);let mode='reducing';const number=id=>Number(String($(id).value).replace(/,/g,''))||0;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 let showInterest=false,checked=false,share=0;
 const duration=m=>m+(m===1?' month':' months');
+
+const tabs=[...document.querySelectorAll('[data-view]')];
+function navigate(view){
+ document.body.dataset.screen=view;
+ tabs.forEach(t=>t.setAttribute('aria-current',t.dataset.view===view?'page':'false'));
+ window.scrollTo(0,0);
+}
+tabs.forEach(t=>t.onclick=()=>navigate(t.dataset.view));
+$('fold').onclick=()=>{
+ const collapsed=$('hero').classList.toggle('collapsed');
+ $('fold').setAttribute('aria-expanded',!collapsed);
+};
+$('yearsList').onclick=e=>{
+ if(!e.target.dataset.year)return;
+ page=Number(e.target.dataset.year)-1;
+ renderSchedule();
+ $('period').scrollIntoView({block:'center'});
+};
 function chart(){
  $('ring').style.setProperty('--share',share+'%');
  $('percent').textContent=Number((showInterest?100-share:share).toFixed(1))+'%';
@@ -151,6 +209,7 @@ const plans=new Map();
 let serial=0,base,scenario,page=0;
 function updatePlans(original,modified){
  base=original;scenario=modified;
+ $('brief').textContent=base?'Loan '+money(base.P)+' · EMI '+money(base.emi)+' · '+duration(base.n):'Check loan details in Calculator';
  const current=scenario||base;
  $('pin').disabled=!current||plans.size>=3;
  $('preview').textContent=current?(scenario?'With prepayments':'Original loan')+' · '+duration(current.term)+' · '+money(current.paid)+' total':'Check your inputs before adding a plan.';
@@ -162,19 +221,23 @@ function updatePlans(original,modified){
  choice.value=plans.has(old)?old:scenario?'scenario':base?'base':choice.value;
  page=0;renderSchedule();
 }
+function metric(title,value){return '<div><small>'+title+'</small><b>'+value+'</b></div>'}
 function compare(){
  const items=[...plans.values()];
  const equal=items.length>1&&items.every(x=>x.P===items[0].P);
  const min=Math.min(...items.map(x=>Math.round(x.interest)));
- const metrics=[
- ['Loan',x=>money(x.P)],['Rate',x=>x.rate+'% '+(x.flat?'flat':'reducing')],
- ['Original term',x=>duration(x.n)],['EMI',x=>money(x.emi)],
- ['Monthly extra',x=>money(x.extra)],['One-time',x=>x.once?money(x.used)+' · M'+x.when:'—'],
- ['Payoff',x=>duration(x.term)],['Interest',x=>money(x.interest)],['Total paid',x=>money(x.paid)]];
- $('comparison').innerHTML=!items.length?'':'<table><thead><tr><th>Details</th>'+[...plans.keys()].map(id=>'<th>Plan '+id+'</th>').join('')+'</tr></thead><tbody>'+
- metrics.map(([label,format])=>'<tr><th>'+label+'</th>'+items.map(x=>'<td class="'+(equal&&label==='Interest'&&Math.round(x.interest)===min?'best':'')+'">'+format(x)+'</td>').join('')+'</tr>').join('')+
- '<tr><th></th>'+[...plans.keys()].map(id=>'<td><button data-remove="'+id+'" aria-label="Remove plan '+id+'">Remove</button></td>').join('')+'</tr></tbody></table>'+
- (equal?'<p>Lowest interest highlighted for the same loan amount.</p>':'');
+ const max=Math.max(...items.map(x=>Math.round(x.interest)));
+ $('comparison').innerHTML=[...plans].map(([id,x])=>{
+  const best=equal&&max>min&&Math.round(x.interest)===min;
+  return `<article class="${best?'highlight':''}">
+  <div class="row"><b>Plan ${id}</b><button data-remove="${id}" aria-label="Remove plan ${id}">Remove</button></div>
+  <p>${money(x.P)} · ${x.rate}% ${x.flat?'flat':'reducing'} · ${duration(x.n)}</p>
+  ${best?'<b style="color:var(--accent)">Lowest interest · '+money(max-min)+' less than highest</b>':''}
+  <div class="stats">${metric('EMI',money(x.emi))}${metric('Payoff',duration(x.term))}
+  ${metric('Interest',money(x.interest))}${metric('Total paid',money(x.paid))}</div>
+  <p>${x.extra?money(x.extra)+' extra monthly':'No monthly extra'}${x.used?' · '+money(x.used)+' after EMI '+x.when:''}</p>
+  <button data-open="${id}">View schedule →</button></article>`;
+ }).join('');
  $('pin').disabled=plans.size>=3||!(scenario||base);
 }
 $('pin').onclick=()=>{
@@ -184,14 +247,26 @@ $('pin').onclick=()=>{
  plans.set(id,current);$('choice').add(new Option('Plan '+id,id));compare();
 };
 $('comparison').onclick=e=>{
+ const open=e.target.dataset.open;
+ if(plans.has(open)){
+  $('choice').value=open;page=0;renderSchedule();navigate('schedule');return;
+ }
  const id=e.target.dataset.remove;
  if(plans.delete(id)){compare();calculate()}
 };
 function renderSchedule(){
  const key=$('choice').value;
  const x=key==='base'?base:key==='scenario'?scenario:plans.get(key);
- $('ledger').hidden=!x;
+ $('ledger').hidden=!x;$('empty').hidden=!!x;
  if(!x)return;
+ $('yearsList').innerHTML=Array.from({length:Math.ceil(x.term/12)},(_,i)=>{
+ const chunk=x.rows.slice(i*12,i*12+12);
+ const sum=key=>money(chunk.reduce((a,row)=>a+row[key],0));
+ return `<details><summary>Year ${i+1} · ${sum('payment')} paid</summary>
+ <div class="stats">${metric('Principal',sum('principal'))}${metric('Interest',sum('charge'))}
+ ${metric('Balance',money(chunk.at(-1).end))}${metric('Months',chunk.length)}</div>
+ <button data-year="${i+1}">See months ${chunk[0].i}–${chunk.at(-1).i} ↓</button></details>`;
+ }).join('');
  const start=page*12,rows=x.rows.slice(start,start+12);
  $('prev').disabled=!page;$('next').disabled=start+12>=x.term;
  $('period').textContent='Months '+(start+1)+'–'+(start+rows.length)+' of '+x.term;
@@ -249,11 +324,12 @@ function calculate(){
  updatePlans(original,x);
  result.innerHTML=`<strong>${duration(n-x.term)} saved</strong>
  <div>Interest saved <b>${money(Math.max(0,total-x.paid))}</b></div>
- <div>Payoff term <b>${duration(x.term)}</b></div>
+ <div class="row"><span><small>Original term</small><b>${duration(n)}</b></span><span><small>New term</small><b>${duration(x.term)}</b></span></div>
+ <div class="row"><span><small>Original total</small><b>${money(total)}</b></span><span><small>New total</small><b>${money(x.paid)}</b></span></div>
  <div>Regular payment <b>${money(Math.min(emi+extra,x.rows[0].payment))}</b></div>
  ${once?'<div>One-time paid <b>'+money(x.used)+'</b></div>':''}
  <div>Final payment <b>${money(x.rows.at(-1).payment)}</b></div>
- <div>Total repayment <b>${money(x.paid)}</b></div>`+
+ `+
  (once>x.used+.005?'<p>Only the amount still due is applied. The loan ends in month '+x.term+'.</p>':'');
 }
 $('ring').onclick=()=>{showInterest=!showInterest;chart()};
@@ -353,3 +429,4 @@ for(const track of document.querySelectorAll('.track')){
 syncControls();
 const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}const savedTheme=localStorage.getItem('emi-theme')||'light';applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('emi-theme',next);applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
+

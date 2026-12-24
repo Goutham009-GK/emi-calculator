@@ -2,11 +2,17 @@
 
 [Open the calculator](https://goutham009-gk.github.io/emi-calculator/) · [README](../README.md)
 
-## V4.1 safeguards
+## V5 · Offers and fees
+
+Enter an optional processing fee in rupees. LoanLens assumes it is deducted once at disbursal. Net cash equals principal minus fee. Borrowing cost equals interest plus fee, without an APR adjustment. EMI and schedule payments exclude this upfront deduction. The rate explanation uses the current inputs to compare both methods before prepayments.
+
+Prepay updates automatically. **View schedule** opens the revised payments. Regular EMI and final payment appear to two decimal places. Calculations use unrounded amounts.
+
+## Safeguards
 
 - Enter 150000, 1,50,000 or 150,000. Invalid grouping such as 1,5 stays visible for correction. Amounts accept up to two decimal places.
 - On **Schedule**, Save, PDF, Excel and Share use the selected loan. Changing calculator inputs returns Schedule to the current calculation. On other screens Save uses the calculator.
-- Choose **Go private** before entering details to pause loan history and hide named saves. Entering and leaving private mode resets inputs, undo and comparison cards after confirmation. Existing history remains on this device. The private flag lasts for the tab when session storage is available. Downloads and shared copies can persist.
+- Choose **Go private** before entering details to pause loan history and hide named saves. Entering and leaving private mode resets inputs and undo after confirmation. Existing history remains on this device. The private flag lasts for the tab when session storage is available. Downloads and shared copies can persist.
 
 ## 1. Calculator
 
@@ -20,11 +26,11 @@ Switching between the four bottom tabs preserves inputs. Outside Calculator, exp
 
 ### Prepay
 
-Enter a monthly extra starting with the first payment, a one-time extra after a numbered EMI, or both. The estimate updates as you edit. **Check savings** (reducing balance) and **Check payoff** (flat rate) apply to this simulation only. Review the original and revised terms, total paid, interest saved and final payment.
+Enter a monthly extra starting with the first payment, a one-time extra after a numbered EMI, or both. The estimate updates as you edit. Use **View schedule** to inspect the result. Review the original and revised terms, total paid, interest saved and final payment.
 
 ### Compare
 
-Tap **+ Add plan** before entering extras to capture the baseline. Change the loan or prepayment inputs, then add another plan. Each card retains its own values. When all principals match and rounded interest differs, LoanLens highlights the lowest interest. Remove a card to free one of the three slots. Reloading clears all cards.
+Tap **+ Add plan** before entering extras to capture the baseline. Change the loan or prepayment inputs, then add another plan. Each card retains its own values. Enter an optional unique name. For equal principals, the lowest interest plus processing fee is highlighted when costs differ. Remove a card to free one of the three slots. Cards persist locally under `loanlens.offers.v5` separately from history. Private mode hides these and discards temporary offers on exit.
 
 ### Schedule
 
@@ -89,7 +95,7 @@ Use ₹1,50,000 over 12 months. Change the rate or method and verify the results
 The app rounds displayed figures independently. The first example uses an unrounded EMI of about ₹13,327.3183 to compute the total.
 
 - Add ₹5,000 monthly at 12%. Both plans should end in month 9. Reducing balance saves about ₹2,629 in interest and flat rate saves ₹0.
-- Save a named plan and reload. Verify that it restores correctly and temporary comparison cards disappear.
+- Save a named plan and reload. Verify that it restores correctly and normal comparison cards persist.
 - Export a multi-year schedule in both formats. Check the last month, zero closing balance and full-term totals against the selected plan.
 
 ## 6. Technology and repository structure
@@ -112,7 +118,7 @@ The app rounds displayed figures independently. The first example uses an unroun
 ## 8. Known limitations and cautions
 
 - Results are estimates and may differ from a lender's official schedule because of fees, insurance, taxes, payment dates, rounding and lender-specific rules.
-- The calculator does not model processing fees, prepayment penalties, changing rates, moratoriums, missed payments, balloon payments or lender-specific compounding.
+- The calculator does not model financed fees, prepayment penalties, changing rates, moratoriums, missed payments, balloon payments or lender-specific compounding.
 - Flat-rate calculations are a simplified comparison and should not be treated as an APR disclosure.
 - The service worker caches the app shell. A first visit still requires network access.
 

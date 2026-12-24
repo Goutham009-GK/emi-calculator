@@ -44,6 +44,14 @@ Flat-rate prepayments assume all contracted interest remains payable. Reducing-b
    `https://goutham009-gk.github.io/emi-calculator/`
 5. Open the URL in Android Chrome → ⋮ → **Add to Home screen** or **Install app**.
 
+### Updating an installed app
+
+If Prepay still shows **Check savings**, save any work you want to keep, connect to the internet and open [LoanLens](https://goutham009-gk.github.io/emi-calculator/). Reload once, then fully close and reopen the installed app. An older service worker may serve the previous screen during the first visit. In V5, entering an extra payment updates savings immediately and **View schedule** appears below the results.
+
+Avoid clearing site data or reinstalling to force an update. You could lose locally saved loans, history and comparison offers.
+
+A first online visit is required. After the service worker caches the calculator, it can reopen offline, including from links with query parameters.
+
 ## Important
 
 This is an estimation tool, not a lender quote. Actual repayments can differ because of processing fees, insurance, taxes, payment dates, rounding, prepayment rules and lender-specific calculations.

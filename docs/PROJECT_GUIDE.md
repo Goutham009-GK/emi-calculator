@@ -1,27 +1,45 @@
-# EMI Calculator — Project Guide
+# LoanLens — Project guide
 
-## 1. Purpose
+[Open the calculator](https://goutham009-gk.github.io/emi-calculator/) · [README](../README.md)
 
-A lightweight, mobile-first EMI calculator for estimating repayments on loans commonly offered in India. It is a client-side Progressive Web App (PWA), so calculations happen in the browser and no account or backend is required.
+## 1. Calculator
 
-## 2. Current features
+**The EMI recalculates automatically on input.** Enter a positive INR amount, annual rate (0–100%), years (0–50) and additional months (0–11). The total term must be at least one month. Invalid inputs clear the estimate and display a validation message.
 
-- Loan principal entered in INR, with Indian digit grouping.
-- Annual interest rate input, including decimal rates.
-- Tenure entered as years plus additional months.
-- Two calculation modes:
-  - **Reducing balance:** interest is calculated on the outstanding principal.
-  - **Flat rate:** interest is calculated on the original principal for the full tenure.
-- Displays estimated monthly EMI, principal, total interest, total repayment and tenure.
-- Visual principal-versus-interest split.
-- Optional extra monthly principal payment estimate in reducing-balance mode.
-- Explicit **Calculate EMI** action; changing inputs does not automatically refresh the result.
-- Reset to the default example values.
-- Installable on Android and supports app-shell caching for offline use after the first successful load.
+Choose **Reducing balance** or **Flat rate**. Type exact values, use a quick amount button or drag a slider handle horizontally. Tap the chart to switch between principal and interest percentages. **Lock** freezes loan details while allowing prepayment experiments. Unlock to use **Undo** or **Reset calculator**.
 
-## 3. Calculation logic
+## 2. V3 and V3.1 workflows
 
-Let:
+Switching between the four bottom tabs preserves inputs. Outside Calculator, expand the loan summary to review the original estimate.
+
+### Prepay
+
+Enter a monthly extra starting with the first payment, a one-time extra after a numbered EMI, or both. The estimate updates as you edit. **Check savings** (reducing balance) and **Check payoff** (flat rate) apply to this simulation only. Review the original and revised terms, total paid, interest saved and final payment.
+
+### Compare
+
+Tap **+ Add plan** before entering extras to capture the baseline. Change the loan or prepayment inputs, then add another plan. Each card retains its own values. When all principals match and rounded interest differs, LoanLens highlights the lowest interest. Remove a card to free one of the three slots. Reloading clears all cards.
+
+### Schedule
+
+Use the selector or a card’s **View schedule** shortcut. Each row shows payment, principal, interest and remaining principal. An asterisk marks a one-time payment. Arrows move through 12-month blocks. The total covers the whole loan. Expand a year for its totals and a shortcut to its months.
+
+## 3. V4 storage and exports
+
+| Control | Behaviour |
+| --- | --- |
+| Saved & history → Save | Name the current calculator inputs and extras. Selecting a different schedule alone does not change what gets saved. |
+| Restore / Delete | Restore inputs to Calculator or Prepay, or confirm deletion of one entry. |
+| Remember my last 20 calculations | Enabled by default. Repeated inputs move to the top. The latest calculation reopens on launch. Turning this off stops automatic recording and restoration. |
+| Clear history | Removes recent calculations while preserving named loans. Delete named loans separately. |
+| Schedule → PDF / Excel | Downloads every month of the selected plan, including totals, as a PDF or .xlsx workbook. |
+| Schedule → Share | Preview a summary. Choose WhatsApp from the device share menu if available, or use Copy. |
+
+LoanLens stores named loans, history and the remember setting in browser local storage under `loanlens.v4`. There is no account sync. Clearing site data erases local saves. On shared devices, disable automatic history and remove stored entries. Exported files remain separate.
+
+## 4. Calculation logic
+
+The formula variables are below.
 
 - (P) = principal / loan amount
 - (R) = annual interest rate in percent
@@ -38,7 +56,7 @@ For a zero-interest loan:
 
 `EMI = P / n`
 
-Total repayment is `EMI × n`; estimated interest is total repayment minus principal.
+Before prepayments, total repayment is `EMI × n`. Estimated interest is total repayment minus principal.
 
 ### Flat-rate EMI
 
@@ -48,31 +66,36 @@ Total repayment is `EMI × n`; estimated interest is total repayment minus princ
 
 Flat-rate and reducing-balance rates are not directly comparable: a flat rate generally results in a higher effective borrowing cost for the same stated annual percentage.
 
-### Extra monthly payment estimate
+### Prepayment assumptions
 
-For reducing-balance mode, the calculator simulates monthly interest and payments using the regular EMI plus the entered extra amount, reducing the outstanding balance until it is paid off. It reports an estimated payoff duration and total paid. This is an illustrative estimate, not a lender amortization schedule.
+Reducing-balance interest accrues on outstanding principal. Extra payments reduce principal while the regular EMI stays fixed. Flat-rate simulations retain full contractual interest and allocate each payment proportionally between principal and interest. This can shorten the term with zero interest savings. Both models cap payments at the amount due and stop at payoff.
 
-## 4. Example test case
+## 5. Checks after a change
 
-Inputs: principal ₹1,50,000, annual rate 12%, tenure 1 year, reducing-balance mode.
+Use ₹1,50,000 over 12 months. Change the rate or method and verify the results update immediately.
 
-Expected approximate result:
-- Monthly EMI: ₹13,328
-- Total repayment: approximately ₹1,59,9xx
-- Total interest: approximately ₹9,9xx
+| Method | Annual rate | EMI | Interest | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Reducing balance | 12% | ₹13,327 | ₹9,928 | ₹1,59,928 |
+| Flat rate | 12% | ₹14,000 | ₹18,000 | ₹1,68,000 |
+| Either | 0% | ₹12,500 | ₹0 | ₹1,50,000 |
 
-The displayed values are rounded to whole rupees. Use this as a smoke test rather than a lender quote.
+The app rounds displayed figures independently. The first example uses an unrounded EMI of about ₹13,327.3183 to compute the total.
 
-## 5. Technology and repository structure
+- Add ₹5,000 monthly at 12%. Both plans should end in month 9. Reducing balance saves about ₹2,629 in interest and flat rate saves ₹0.
+- Save a named plan and reload. Verify that it restores correctly and temporary comparison cards disappear.
+- Export a multi-year schedule in both formats. Check the last month, zero closing balance and full-term totals against the selected plan.
+
+## 6. Technology and repository structure
 
 - `index.html`: user interface, styling and calculation logic.
 - `manifest.webmanifest`: installable PWA metadata.
 - `sw.js`: service worker and app-shell cache.
-- `icon.svg`: app icon.
+- `icon.svg`, `lens-192.png` and `lens-512.png` provide icon assets.
 - Hosting: GitHub Pages (static hosting).
 - No backend, database, login, analytics or third-party API is required.
 
-## 6. Publish and install
+## 7. Publish and install
 
 1. Open the repository's **Settings → Pages**.
 2. Set source to **Deploy from a branch**.
@@ -80,19 +103,10 @@ The displayed values are rounded to whole rupees. Use this as a smoke test rathe
 4. Open the published GitHub Pages URL after deployment completes.
 5. On Android Chrome, open **⋮ → Add to Home screen** or **Install app**.
 
-## 7. Known limitations and cautions
+## 8. Known limitations and cautions
 
 - Results are estimates and may differ from a lender's official schedule because of fees, insurance, taxes, payment dates, rounding and lender-specific rules.
 - The calculator does not model processing fees, prepayment penalties, changing rates, moratoriums, missed payments, balloon payments or lender-specific compounding.
 - Flat-rate calculations are a simplified comparison and should not be treated as an APR disclosure.
-- Extra-payment payoff estimates assume the extra amount is applied to principal monthly and that the regular EMI remains unchanged.
-- The service worker caches the app shell; a first visit still requires network access.
+- The service worker caches the app shell. A first visit still requires network access.
 
-## 8. Potential future improvements
-
-- Month-by-month amortization schedule and downloadable CSV/PDF.
-- Processing fee and other charges in total borrowing cost.
-- One-time prepayment and changing monthly extra-payment scenarios.
-- Side-by-side comparison of two loan offers.
-- Input validation and clearer warnings for unrealistic loan terms.
-- Automated calculation tests for zero interest, short tenure, flat rate and extra-payment edge cases.

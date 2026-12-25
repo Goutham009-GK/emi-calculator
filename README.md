@@ -6,6 +6,12 @@ LoanLens is an installable, mobile-first loan planner for India. It runs in your
 
 **EMI updates automatically** as you change the loan amount, annual rate, tenure or interest method. Valid inputs immediately refresh the repayment total and principal–interest chart.
 
+## Dealer quotes
+
+Open **Dealer quotes** to compare up to three EMIs for one purchase. Set a default down payment, override it per dealer and include any known financed or upfront fees. See total outlay and implied rates. Enter the lender’s rate and method to investigate a difference in the amount financed. A difference alone cannot establish an undisclosed charge.
+
+Name and save a comparison locally, then open it from **Saved comparisons** to edit, update, duplicate under a new name or delete it. Private mode hides saved comparisons and disables saving. Unsaved changes disappear on reload or private mode change.
+
 ## V5 · Offers and fees
 
 Enter an optional processing fee in rupees. LoanLens assumes it is deducted once at disbursal. Net cash equals principal minus fee. Borrowing cost equals interest plus fee, without an APR adjustment. EMI and schedule payments exclude this upfront deduction. The rate explanation uses the current inputs to compare both methods before prepayments.
@@ -28,7 +34,7 @@ Prepay updates automatically. **View schedule** opens the revised payments. Regu
 
 ## Save, export and share
 
-- **Saved & history** lets you name, restore and delete loans. Automatic history keeps up to 20 distinct calculations and reopens the latest one. You can disable it or clear history separately.
+- **Saved & history** lets you name, restore and delete loans. Automatic history starts off for new users. Existing settings are retained. When enabled, history keeps up to 20 distinct calculations and reopens the latest one. You can disable it or clear history separately.
 - **Schedule** lets you select the original loan, the prepayment scenario or a comparison plan. Download the full schedule as PDF or Excel (.xlsx), or preview and share a summary using the device share menu or Copy.
 
 Saved data stays in this browser on this device. Clearing site data removes it. Comparison cards persist independently of history. Remove them individually. Private comparisons disappear on exit.

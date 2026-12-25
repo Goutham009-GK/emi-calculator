@@ -4,7 +4,11 @@
 
 ## Dealer quotes · Reverse EMI
 
-Open **Dealer quotes** in Calculator or **Compare dealer EMIs** in Compare. Enter a common cash price and down payment, then add up to three monthly EMI and term pairs. Ranking uses the down payment plus all instalments and separately paid fees. It assumes comparable purchases, full repayment and no balloon payment. Closing the dialog keeps edits until Clear all, reload or a private mode change. Quotes stay outside saved loans and history.
+Open **Dealer quotes** in Calculator or **Compare dealer EMIs** in Compare. Enter one on-road cash price and a default down payment. Add up to three offers. Each accepts a dealer name and an optional deposit override. A blank override inherits the default. Enter 0 for no deposit. **View breakdown** jumps to results.
+
+The lowest total outlay includes the actual down payment, all equal monthly payments and separate upfront fees. The spread shows the difference from the most expensive offer. If payments fall short, verify the indicated amount with the dealer. A subsidy, advance payment or special last debit needs separate confirmation. Incomplete offers and shortfalls pause ranking.
+
+**Save comparison** keeps a named set of offers on this browser under `loanlens.dealer.v1`. Open **Saved comparisons** to load or delete a set. Edit in place and choose **Update saved** or change the name and choose **Save as new**. A new comparison clears the form while preserving saved sets. Deleting a saved copy leaves the current working inputs visible. Unsaved inputs disappear on reload or private mode changes. Private mode hides saved sets and prevents new dealer saves. Local storage is accessible to others using this browser profile.
 
 Financed fees increase assumed principal. Upfront fees only affect outlay. Exclude items already included in the price. With monthly EMI E, n payments and principal P, annual flat percent is 1200 × (En − P)/(Pn). The reducing estimate solves the ordinary annuity by bisection and annualises the monthly rate by multiplying by 12. Neither is an APR disclosure.
 
@@ -16,7 +20,7 @@ Run `node tests/dealer-quotes.mjs` from the repository root for calculation chec
 
 Enter an optional processing fee in rupees. LoanLens assumes it is deducted once at disbursal. Net cash equals principal minus fee. Borrowing cost equals interest plus fee, without an APR adjustment. EMI and schedule payments exclude this upfront deduction. The rate explanation uses the current inputs to compare both methods before prepayments.
 
-Prepay updates automatically. **View schedule** opens the revised payments. Regular EMI and final payment appear to two decimal places. Calculations use unrounded amounts.
+Prepay updates automatically. **View schedule** opens the revised payments. Regular EMI and final payment appear to two decimal places. Prepay shows both totals and savings to paise. Calculations use unrounded amounts, so separately rounded values can differ slightly.
 
 ## Safeguards
 
@@ -40,7 +44,7 @@ Enter a monthly extra starting with the first payment, a one-time extra after a 
 
 ### Compare
 
-Tap **+ Add plan** before entering extras to capture the baseline. Change the loan or prepayment inputs, then add another plan. Each card retains its own values. Enter an optional unique name. For equal principals, the lowest interest plus processing fee is highlighted when costs differ. Remove a card to free one of the three slots. Cards persist locally under `loanlens.offers.v5` separately from history. Private mode hides these and discards temporary offers on exit.
+Tap **+ Add plan** before entering extras to capture the baseline. Change the loan or prepayment inputs, then add another plan. Each card retains its own values. Enter an optional unique name. For equal principals, the lowest interest plus processing fee is highlighted when costs differ. When fees differ on equal principals, each card calls out the cash received after the deduction. Remove a card to free one of the three slots. Cards persist locally under `loanlens.offers.v5` separately from history. Private mode hides these and discards temporary offers on exit.
 
 ### Schedule
 
@@ -52,7 +56,7 @@ Use the selector or a card’s **View schedule** shortcut. Each row shows paymen
 | --- | --- |
 | Saved & history → Save | On Schedule, save the selected plan. Elsewhere save the current calculator inputs and extras. |
 | Restore / Delete | Restore inputs to Calculator or Prepay, or confirm deletion of one entry. |
-| Remember my last 20 calculations | Enabled by default. Repeated inputs move to the top. The latest calculation reopens on launch. Turning this off stops automatic recording and restoration. |
+| Remember my last 20 calculations | Off for new users. Existing browser preferences are retained. Repeated inputs move to the top. The latest calculation reopens on launch. Turning this off stops automatic recording and restoration. |
 | Clear history | Removes recent calculations while preserving named loans. Delete named loans separately. |
 | Schedule → PDF / Excel | Downloads every month of the selected plan, including totals, as a PDF or .xlsx workbook. |
 | Schedule → Share | Preview a summary. Choose WhatsApp from the device share menu if available, or use Copy. |
@@ -133,7 +137,7 @@ Avoid clearing site data or reinstalling to force an update. You could lose loca
 
 ### Offline behaviour and release checks
 
-The v14 service worker in [sw.js](../sw.js) tries the network first for the app root and `index.html`, including URLs with query strings. It stores successful, non-redirected HTML responses under one cached index key. If the request fails, times out after five seconds or returns unsuitable content, the worker tries that cached copy. Icons and the manifest use a cache-first strategy. An already open screen needs a new navigation to show changed HTML.
+The v15 service worker in [sw.js](../sw.js) tries the network first for the app root and `index.html`, including URLs with query strings. It stores successful, non-redirected HTML responses under one cached index key. If the request fails, times out after five seconds or returns unsuitable content, the worker tries that cached copy. Icons and the manifest use a cache-first strategy. An already open screen needs a new navigation to show changed HTML.
 
 Before release, test on a device with the previous version installed.
 
@@ -144,7 +148,7 @@ Before release, test on a device with the previous version installed.
 ## 8. Known limitations and cautions
 
 - Results are estimates and may differ from a lender's official schedule because of fees, insurance, taxes, payment dates, rounding and lender-specific rules.
-- The calculator does not model financed fees, prepayment penalties, changing rates, moratoriums, missed payments, balloon payments or lender-specific compounding.
+- Outside Dealer quotes, the calculator does not model financed fees. The app does not model prepayment penalties, changing rates, moratoriums, missed payments, balloon payments or lender-specific compounding.
 - Flat-rate calculations are a simplified comparison and should not be treated as an APR disclosure.
 - The service worker caches the app shell. A first visit still requires network access.
 

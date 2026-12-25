@@ -136,6 +136,33 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 #qForm>.row{margin:10px 0}
 #quotes article{padding:11px}
 #quotes p{overflow-wrap:anywhere}
+#quotes{padding:0 16px 18px;scroll-padding-top:72px}
+#quotes>.row:first-child{position:sticky;top:0;background:var(--paper);z-index:2;padding:10px 0;border-bottom:1px solid var(--edge)}
+#quotes .row{flex-wrap:wrap;gap:6px}
+#quotes button{min-height:44px;padding:0 10px}
+#quotes input{text-align:left;margin-top:4px}
+#quotes label{display:block;min-width:0;font-size:13px;font-weight:600}
+#quotes .qNote:empty,#qMessage:empty,#qSummary:empty{display:none}
+#qSummary,#qStorage{padding:12px;background:var(--soft);border-radius:14px}
+#qStorage{margin-top:14px}
+#qStorage input{background:var(--paper)}
+#qSave,#quotes #qAdd{background:#087568;color:white}
+#qSaved b{display:block;overflow-wrap:anywhere}
+#qSaved>div{padding:10px 0;border-top:1px solid var(--edge)}
+#qResults .stats{gap:10px}
+#quotes .qGap{border-left:3px solid var(--accent);padding:4px 10px;background:var(--soft);border-radius:6px}
+#qMessage,.qNote{color:var(--accent)}
+#quotes summary{font-size:14px}
+#quotes details{margin:10px 0}
+@media(max-width:420px){
+ #quotes{width:100%;max-width:100%;max-height:94dvh;margin:auto auto 0;border-radius:20px 20px 0 0;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
+ #quotes article{padding:10px}
+ #quotes .stats b{font-size:15px}
+ #quotes .pair{gap:8px}
+ #quotes button{font-size:13px}
+ #quotes input,#quotes select{padding:7px}
+ #extraResult .row b{font-size:15px}
+}
 </style></head><body data-screen="calc"><main>
 <header><img class="logo" src="./lens-192.png" alt=""><h1>LoanLens</h1><button id="openLibrary">Saved &amp; history</button><button id="themeToggle">☾</button></header>
 <div class="row" id="privacyBar"><p id="privacyText" role="status"></p><button id="privateToggle">Go private</button></div>
@@ -193,22 +220,30 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 </nav>
 <dialog id="quotes" aria-labelledby="qt">
 <div class="row"><h2 id="qt">Dealer quotes</h2><button autofocus id="qClose">Close</button></div>
-<p>Enter the cash price including on-road costs. Use the same purchase and down payment for each offer.</p>
+<p>Use one on-road price. Leave an offer’s down payment blank to use the default deposit.</p>
+<details id="qShelf"><summary>Saved comparisons</summary><div id="qSaved"></div></details>
 <form id="qForm" autocomplete="off">
 <div class="pair">
 <label>Cash price ₹<input id="qPrice" inputmode="decimal" placeholder="1,00,000"></label>
-<label>Down payment ₹<input id="qDown" inputmode="decimal" placeholder="0"></label>
+<label>Default down payment ₹<input id="qDown" inputmode="decimal" placeholder="0"></label>
 </div>
 <div id="qNeed"></div><p id="qSummary" role="status"></p>
+<button type="button" hidden id="qJump">View breakdown ↓</button>
 <div id="qRows"></div>
-<div class="row"><button type="button" id="qAdd">+ Add offer</button><button type="button" id="qClear">Clear all</button></div>
+<div class="row"><button type="button" id="qAdd">+ Add offer</button><button type="button" id="qClear">New comparison</button></div>
 </form>
-<div id="qResults" role="status"></div>
+<div id="qResults" tabindex="-1"></div>
+<div id="qStorage">
+<label>Comparison name<input id="qTitle" maxlength="48" placeholder="e.g. Scooter shortlist" autocomplete="off"></label>
+<p>Saved only when you choose to save, on this browser. Other users of this device can see saved quotes.</p>
+<div class="row"><button id="qSave">Save comparison</button><button id="qCopy" hidden>Save as new</button></div>
+</div>
+<p id="qMessage" role="status"></p>
 <details><summary>How to check for extra charges</summary>
 <p>Amount needed = price minus down payment. Known financed fees increase the assumed loan. Separate upfront fees increase cash outlay only. Enter each fee once.</p>
 <p>Implied rates assume equal monthly payments starting one month later. Reducing rate is monthly rate × 12. Neither rate is a lender APR. No advance EMI, balloon or rebate is assumed.</p>
 <p>Enter the lender’s annual rate and method to estimate what principal the EMI supports. Differences can reflect fees, rounding, timing or a different rate method. Ask for the sanctioned amount, itemised charges and Key Facts Statement.</p></details>
-<p>Quotes stay in this tab until cleared, reloaded or private mode changes. They are separate from saved loans.</p>
+<p>Unsaved edits last until reload, a new comparison or a private mode change. In private mode, saving is disabled.</p>
 </dialog>
 <dialog id="library" aria-labelledby="savedTitle">
 <div class="row"><h2 id="savedTitle">Saved loans</h2><button autofocus onclick="this.closest('dialog').close()">Close</button></div>
@@ -218,7 +253,7 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 <div id="named"></div>
 <h3>History</h3>
 <label><input type="checkbox" id="remember"> Remember my last 20 calculations</label>
-<p>Stored in this browser on this device. When enabled, your latest calculation opens automatically. Saved loans and history are separate.</p>
+<p>Stored in this browser on this device. When enabled, your latest calculation opens automatically. Turning history off keeps previous entries. Clear history to remove them. Named loans and saved comparisons stay separate.</p>
 <p id="warning" role="alert"></p>
 <button id="clearRecent">Clear history</button>
 <div id="recent"></div>
@@ -315,6 +350,7 @@ function metric(title,value){return '<div><small>'+title+'</small><b>'+value+'</
 function compare(){
  const items=[...plans.values()];
  const equal=items.length>1&&items.every(x=>x.P===items[0].P);
+ const differentCash=equal&&items.some(x=>x.fee!==items[0].fee);
  const min=Math.min(...items.map(x=>Math.round((x.interest+x.fee)*100)));
  const max=Math.max(...items.map(x=>Math.round((x.interest+x.fee)*100)));
  $('comparison').innerHTML=[...plans].map(([id,x])=>{
@@ -323,6 +359,7 @@ function compare(){
   <div class="row"><b data-title="${id}"></b><button data-remove="${id}" aria-label="Remove plan ${id}">Remove</button></div>
   <p>${money(x.P)} · ${x.rate}% ${x.flat?'flat':'reducing'} · ${duration(x.n)}</p>
   ${best?'<b style="color:var(--accent)">Lowest cost · '+exact((max-min)/100)+' less than highest</b>':''}
+  ${differentCash?'<p>Fees change the payout. This plan gives you <b>'+exact(x.P-x.fee)+'</b> in cash. Check it covers your purchase.</p>':''}
   <div class="stats">${metric('EMI',money(x.emi))}${metric('Payoff',duration(x.term))}
   ${metric('Interest',money(x.interest))}${metric('Instalments',exact(x.paid))}${metric('Fee',exact(x.fee))}${metric('Interest + fee',exact(x.interest+x.fee))}${metric('Cash received',exact(x.P-x.fee))}${metric('Last payment',exact(x.rows.at(-1).payment))}</div>
   <p>${x.extra?money(x.extra)+' extra monthly':'No monthly extra'}${x.used?' · '+money(x.used)+' after EMI '+x.when:''}</p>
@@ -371,7 +408,7 @@ function renderSchedule(){
  rows.map(row=>'<tr><th>'+row.i+(row.i===x.when&&x.used?' *':'')+'</th>'+[row.payment,row.principal,row.charge,row.end].map(v=>'<td>'+money(v)+'</td>').join('')+'</tr>').join('')+
  '</tbody><tfoot><tr><td>All</td><td>'+money(x.paid)+'</td><td>'+money(x.P)+'</td><td>'+money(x.interest)+'</td><td>₹0</td></tr></tfoot></table>';
  $('settle').textContent='Regular EMI '+exact(x.emi)+' · Final payment '+exact(x.rows.at(-1).payment)+' · Interest + fee '+exact(x.interest+x.fee);
- $('note').textContent='Each row rounds independently. Calculations keep full precision and the last payment clears the remaining balance. Upfront fees are outside the schedule. '+(x.used?'* Includes '+money(x.used)+' after EMI '+x.when+'. ':'')+(x.flat?'Full flat interest retained. Payments split proportionally. ':'')+'Balance shows principal. Totals cover all months. Each figure is rounded separately.';
+ $('note').textContent='Each row rounds independently. Calculations keep full precision and the last payment clears the remaining balance. Upfront fees are outside the schedule. '+(x.used?'* Includes '+money(x.used)+' after EMI '+x.when+'. ':'')+(x.flat?'Full flat interest retained. Payments split proportionally. ':'')+'Balance shows principal. Totals cover all months. Individual rounded amounts may differ from their total.';
 }
 $('choice').onchange=()=>{page=0;renderSchedule()};
 $('prev').onclick=()=>{page--;renderSchedule()};
@@ -425,12 +462,13 @@ function calculate(){
  const x=schedule(P,rate,n,flat,emi,extra,once,when);
  updatePlans(original,x);
  result.innerHTML=`<strong>${duration(n-x.term)} saved</strong>
- <div>Interest saved <b>${money(Math.max(0,total-x.paid))}</b></div>
+ <div>Interest saved <b>${exact(Math.max(0,total-x.paid))}</b></div>
  <div class="row"><span><small>Original term</small><b>${duration(n)}</b></span><span><small>New term</small><b>${duration(x.term)}</b></span></div>
- <div class="row"><span><small>Original total</small><b>${money(total)}</b></span><span><small>New total</small><b>${money(x.paid)}</b></span></div>
- <div>Regular payment <b>${money(Math.min(emi+extra,x.rows[0].payment))}</b></div>
+ <div class="row"><span><small>Original total</small><b>${exact(total)}</b></span><span><small>New total</small><b>${exact(x.paid)}</b></span></div>
+ <div>Monthly incl. extra <b>${money(Math.min(emi+extra,x.rows[0].payment))}</b></div>
  ${once?'<div>One-time paid <b>'+money(x.used)+'</b></div>':''}
  <div>Final payment <b>${exact(x.rows.at(-1).payment)}</b></div>
+ <p>Savings use unrounded payments. Rounded figures can differ slightly.</p>
  `+
  (once>x.used+.005?'<p>Only the amount still due is applied. The loan ends in month '+x.term+'.</p>':'');
 }
@@ -627,7 +665,7 @@ function workbook(x){
  });
 }
 const storageKey='loanlens.v4';
-let vault={named:[],recent:[],remember:true},timer;
+let vault={named:[],recent:[],remember:false},timer;
 function persist(){
  if(privateMode)return false;
  try{localStorage.setItem(storageKey,JSON.stringify(vault));return true}
@@ -640,7 +678,7 @@ function validEntry(t){
 try{
  const data=JSON.parse(localStorage.getItem(storageKey));
  if(data&&Array.isArray(data.named)&&Array.isArray(data.recent)){
-  vault={named:data.named.filter(validEntry),recent:data.recent.filter(validEntry).slice(0,20),remember:data.remember!==false};
+  vault={named:data.named.filter(validEntry),recent:data.recent.filter(validEntry).slice(0,20),remember:data.remember===true};
  }
 }catch{$('warning').textContent='Could not load local history.'}
 function entry(x){
@@ -725,7 +763,7 @@ $('clearRecent').onclick=()=>{
 function privacyUI(){
  $('openLibrary').hidden=privateMode;
  $('privateToggle').textContent=privateMode?'Exit private':'Go private';
- $('privacyText').textContent=privateMode?'Private · No loan history. Downloads and shares can leave copies.':vault.remember?'History on · Saved on this device':'Automatic history off';
+ $('privacyText').textContent=privateMode?'Private · No loan history. Downloads and shares can leave copies.':vault.remember?'History on · Saved on this device':'History off · Enable in Saved & history';
 }
 $('privateToggle').onclick=()=>{
  if(!confirm(privateMode?'Exit private mode and discard these inputs and comparisons?':'Start fresh without saving loan history? Inputs reset. Saved comparisons return on exit. Existing history stays on this device.'))return;
@@ -807,18 +845,28 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
  function render(){
   const price=cents($('qPrice')),down=cents($('qDown'),true);
   const ready=price>down;
-  $('qNeed').textContent=ready?'Amount needed · '+rupees(price-down):'Enter a positive price and a smaller down payment.';
+  $('qNeed').textContent=ready?'Loan before fees at default deposit · '+rupees(price-down):'Enter a positive price and a smaller down payment.';
   const offers=[];
   [...rows.children].forEach((card,i)=>{
-   const name='Offer '+('ABC'[i]);
+   const label=card.querySelector('.dealerLabel').value.trim();
+   const name='Offer '+('ABC'[i])+(label?' · '+label:'');
    card.querySelector('b').textContent=name;
    card.querySelector('button').hidden=rows.children.length===1;
-   const [payment,term,loanFee,cashFee,annual]=card.querySelectorAll('input');
+   const [payment,term,dealer,deposit,loanFee,cashFee,annual]=card.querySelectorAll('input');
+   deposit.placeholder=ready?'Default '+rupees(down):'Use default';
+   const actual=deposit.value.trim()?cents(deposit):down;
    const emi=cents(payment),n=Number(term.value),f=cents(loanFee,true),u=cents(cashFee,true);
    const rate=annual.value.trim()===''?null:Number(annual.value);
    const note=card.querySelector('.qNote');
    note.textContent='';
    if(!ready)return;
+   if(!(actual<price)){
+    note.textContent='Enter a valid down payment below the cash price.';return;
+   }
+   if(!payment.value&&!term.value&&!loanFee.value&&!cashFee.value&&!annual.value){
+    if(rows.children.length>1)note.textContent='Enter EMI and months or remove this offer.';
+    return;
+   }
    if(!(emi>0&&/^\d+$/.test(term.value)&&n>=1&&n<=611&&f>=0&&u>=0)){
     note.textContent='Enter a positive EMI, 1–611 whole months and valid fees.';return;
    }
@@ -826,46 +874,146 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
     note.textContent='Use an annual rate from 0 to 100% or leave blank.';return;
    }
    const flat=card.querySelector('select').value==='flat';
-   const x=quoteMath(price,down,emi,n,f,u,rate,flat);
-   offers.push({...x,name,n,emi,rate,flat});
+   const x=quoteMath(price,actual,emi,n,f,u,rate,flat);
+   note.textContent=x.interest<0?'Short by '+rupees(-x.interest):'Total outlay · '+rupees(x.total);
+   offers.push({...x,name,n,emi,rate,flat,actual,f,u});
   });
   $('qAdd').disabled=rows.children.length>=3;
+  $('qJump').hidden=offers.length===0;
+  $('qSave').disabled=offers.length!==rows.children.length;
+  $('qSave').title=$('qSave').disabled?'Complete each offer before saving.':'';
+  $('qCopy').disabled=$('qSave').disabled;
   const complete=offers.length===rows.children.length&&offers.every(x=>x.interest>=0);
   const min=Math.min(...offers.map(x=>x.total));
-  $('qSummary').textContent=complete&&offers.length>1?'Lowest outlay · '+offers.filter(x=>x.total===min).map(x=>x.name).join(' + ')+' · '+rupees(min):'';
+  const spread=Math.max(...offers.map(x=>x.total))-min;
+  $('qSummary').textContent=complete&&offers.length>1?'Lowest outlay · '+offers.filter(x=>x.total===min).map(x=>x.name).join(' + ')+' · '+rupees(min)+(spread>0?' · '+rupees(spread)+' less than highest':' · Tie'):ready&&rows.children.length>1&&!complete?'Ranking paused · Check incomplete offers or payment shortfalls.':'';
   results.innerHTML=offers.map(x=>{
    const best=complete&&offers.length>1&&x.total===min;
-   const gap=x.gap===null?'':`<p>At ${x.rate}% ${x.flat?'flat':'reducing'}, the EMI implies <b>${rupees(x.implied)}</b> financed.</p><p>${x.gap===0?'Matches the assumed loan.':rupees(Math.abs(x.gap))+(x.gap>0?' above':' below')+' the assumed loan. Check the breakdown. This difference does not prove a hidden fee.'}</p>`;
-   return `<article class="${best?'highlight':''}"><b>${x.name} · ${x.n} months</b>
+   const gap=x.gap===null?'<p>Enter the quoted rate and method to check the financed amount.</p>':
+   `<div class="qGap"><b>Financing check</b>
+   <p>Price less down payment · ${rupees(price-x.actual)}<br>Financed fees · ${rupees(x.f)}<br>Expected loan · ${rupees(x.principal)}</p>
+   <p>At ${x.rate}% ${x.flat?'flat':'reducing'}, the EMI implies ${rupees(x.implied)} financed.</p>
+   <b>${x.gap===0?'Matches expected loan':rupees(Math.abs(x.gap))+(x.gap>0?' above':' below')+' expected'}</b>
+   ${x.gap===0?'':'<p>A difference alone cannot confirm a fee. Check the rate method, payment dates and itemised charges.'+
+     (x.emi%100===0&&Math.abs(x.gap)<=x.n*50?' Whole-rupee EMI rounding may contribute.':'')+'</p>'}</div>`;
+   return `<article class="${best?'highlight':''}"><b class="resultName"></b> · ${rupees(x.emi)} × ${x.n}
+   <p>${rupees(x.actual)} down + ${rupees(x.paid)} in EMIs + ${rupees(x.u)} upfront fees</p>
    ${best?'<p class="qWin">Lowest total outlay'+(offers.filter(y=>y.total===min).length>1?' · tie':'')+'</p>':''}
    <div class="stats">${metric('Total outlay',rupees(x.total))}${metric('Cost vs cash price',rupees(x.cost))}${metric('Assumed loan',rupees(x.principal))}${metric('EMI total',rupees(x.paid))}
    ${x.interest>=0?metric('Implied flat / yr',x.flatRate.toFixed(2)+'%')+metric('Reducing / yr',x.reducing.toFixed(2)+'%'):''}</div>
-   ${x.interest<0?'<p>Payments fall short of the loan. Check for a subsidy or final lump sum. Ranking paused.</p>':'<p>Interest if charges are complete · '+rupees(x.interest)+'</p>'}
+   ${x.interest<0?'<p>Payments fall short by <b>'+rupees(-x.interest)+'</b>. Confirm the final payment or subsidy. Ranking paused.</p>':'<p>Interest if charges are complete · '+rupees(x.interest)+'</p>'}
    ${gap}</article>`;
   }).join('');
+  results.querySelectorAll('.resultName').forEach((el,i)=>el.textContent=offers[i].name);
  }
  function add(){
   if(rows.children.length>=3)return;
   const card=document.createElement('article');
   card.innerHTML=`<div class="row"><b></b><button type="button">Remove</button></div>
   <div class="pair"><label>Monthly EMI ₹<input inputmode="decimal"></label><label>Months<input inputmode="numeric"></label></div>
+  <div class="pair"><label>Dealer name<input class="dealerLabel" maxlength="32" placeholder="Optional"></label><label>Down payment ₹<input inputmode="decimal" placeholder="Use default"></label></div>
   <details><summary>Fees &amp; quoted rate</summary>
   <div class="pair"><label>Financed fees ₹<input inputmode="decimal" placeholder="0"></label><label>Paid upfront ₹<input inputmode="decimal" placeholder="0"></label></div>
-  <p>Only fees outside the price and down payment.</p>
+  <p>Financed fees are repaid through EMIs. Upfront fees are paid separately. Exclude anything already in the price or deposit.</p>
   <div class="pair"><label>Annual rate %<input inputmode="decimal" placeholder="Optional"></label><label>Method<select><option value="reducing">Reducing</option><option value="flat">Flat</option></select></label></div></details>
   <p class="qNote"></p>`;
-  card.querySelector('button').onclick=()=>{card.remove();render()};
+  card.querySelector('button').onclick=()=>{card.remove();mark();render()};
   rows.append(card);render();
  }
- function clear(){form.reset();rows.replaceChildren();add();dialog.scrollTop=0}
- $('qAdd').onclick=()=>{add();rows.lastElementChild.querySelector('input').focus()};
- $('qClear').onclick=clear;
+ const key='loanlens.dealer.v1';
+ const title=$('qTitle'),message=$('qMessage'),saved=$('qSaved');
+ let editing=null,dirty=false;
+ function readSets(){
+  const data=JSON.parse(localStorage.getItem(key)||'[]');
+  if(!Array.isArray(data)||!data.every(v=>v&&typeof v.id==='string'&&typeof v.title==='string'&&
+     typeof v.price==='string'&&typeof v.down==='string'&&Array.isArray(v.cards)&&
+     v.cards.length>=1&&v.cards.length<=3&&v.cards.every(c=>Array.isArray(c)&&c.length===8&&c.every(x=>typeof x==='string')))){
+   throw Error('Invalid quote store');
+  }
+  return data;
+ }
+ function editor(record){
+  editing=record;
+  $('qSave').textContent=record?'Update saved':'Save comparison';
+  $('qCopy').hidden=!record;
+ }
+ function fieldsOf(card){return [...card.querySelectorAll('input,select')]}
+ function openRecord(record){
+  if(privateMode||dirty&&!confirm('Replace unsaved edits with this comparison?'))return;
+  clear();
+  $('qPrice').value=record.price;$('qDown').value=record.down;title.value=record.title;
+  rows.replaceChildren();
+  for(const values of record.cards){
+   add();
+   fieldsOf(rows.lastElementChild).forEach((field,i)=>field.value=values[i]);
+  }
+  editor(record);render();$('qShelf').open=false;dialog.scrollTop=0;
+ }
+ function removeRecord(record){
+  if(privateMode||!confirm('Delete this saved comparison from this browser?'))return;
+  try{
+   const sets=readSets();
+   const current=sets.find(v=>v.id===record.id);
+   if(JSON.stringify(current)!==JSON.stringify(record)){refresh();message.textContent='The saved copy changed. Reopen it first.';return}
+   localStorage.setItem(key,JSON.stringify(sets.filter(v=>v.id!==record.id)));
+   if(editing?.id===record.id){editor(null);dirty=true}
+   refresh();message.textContent='Saved copy deleted. Current inputs stay until cleared.';
+  }catch{message.textContent='Could not delete the saved comparison.'}
+ }
+ function refresh(){
+  saved.replaceChildren();
+  $('qShelf').hidden=$('qStorage').hidden=privateMode;
+  if(privateMode)return;
+  try{
+   const sets=readSets();
+   if(!sets.length)saved.textContent='No saved comparisons yet.';
+   for(const record of sets){
+    const block=document.createElement('div'),label=document.createElement('b');
+    label.textContent=record.title;block.append(label);
+    for(const [text,action] of [['Open',openRecord],['Delete',removeRecord]]){
+     const button=document.createElement('button');
+     button.textContent=text;button.setAttribute('aria-label',text+' '+record.title);
+     button.onclick=()=>action(record);block.append(button);
+    }
+    saved.append(block);
+   }
+  }catch{saved.textContent='Cannot read comparisons on this browser.'}
+ }
+ function saveSet(copy){
+  if(privateMode||$('qSave').disabled)return;
+  const name=title.value.trim();
+  if(!name){message.textContent='Name this comparison first.';title.focus();return}
+  try{
+   const sets=readSets(),prior=copy?null:editing;
+   if(prior&&JSON.stringify(sets.find(v=>v.id===prior.id))!==JSON.stringify(prior)){
+    refresh();message.textContent='Saved copy changed. Save as new to keep these edits.';return;
+   }
+   if(sets.some(v=>v.id!==prior?.id&&v.title.toLowerCase()===name.toLowerCase())){
+    message.textContent='Choose a different name or open the saved comparison to update it.';return;
+   }
+   const record={id:prior?.id||crypto.randomUUID(),title:name,price:$('qPrice').value,down:$('qDown').value,
+    cards:[...rows.children].map(card=>fieldsOf(card).map(field=>field.value))};
+   localStorage.setItem(key,JSON.stringify([record,...sets.filter(v=>v.id!==record.id)]));
+   editor(record);dirty=false;refresh();message.textContent='Saved on this device · '+name;
+  }catch{message.textContent='Could not save here. Keep this tab open or copy the figures.'}
+ }
+ function mark(){dirty=true;message.textContent=privateMode?'':editing?'Unsaved edits · Update to keep changes.':''}
+ function clear(){
+  form.reset();rows.replaceChildren();title.value='';editor(null);
+  message.textContent='';$('qShelf').open=false;add();dirty=false;dialog.scrollTop=0;
+ }
+ $('qJump').onclick=()=>{results.focus();results.scrollIntoView({block:'start'})};
+ $('qSave').onclick=()=>saveSet(false);
+ $('qCopy').onclick=()=>saveSet(true);
+ $('qAdd').onclick=()=>{add();mark();rows.lastElementChild.querySelector('input').focus()};
+ $('qClear').onclick=()=>{if(!dirty||confirm('Discard unsaved inputs and start again?'))clear()};
  form.onsubmit=e=>e.preventDefault();
- form.oninput=render;
+ form.oninput=()=>{mark();render()};
+ title.oninput=mark;
  $('qClose').onclick=()=>dialog.close();
- for(const id of ['qOpen','qCompare'])$(id).onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+ for(const id of ['qOpen','qCompare'])$(id).onclick=()=>{refresh();dialog.showModal();dialog.scrollTop=0};
  clear();
- dialog.addEventListener('quote-reset',clear);
+ dialog.addEventListener('quote-reset',()=>{clear();refresh()});
 })();
 </script></body></html>
 

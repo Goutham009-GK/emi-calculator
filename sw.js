@@ -1,4 +1,4 @@
-const CACHE='emi-calculator-v14';
+const CACHE='emi-calculator-v15';
 const url=path=>new URL(path,self.registration.scope).href;
 const index=url('./index.html');
 const assets=['manifest.webmanifest','icon.svg','lens-192.png','lens-512.png'].map(url);

@@ -23,3 +23,14 @@ assert.equal(withFees.total,11265000);
 assert.equal(withFees.cost,1265000);
 assert.equal(quote(120000,0,10000,12,0,0,0,false).reducing,0);
 assert.equal(quote(120001,0,10000,12,0,0,0,false).reducing,null);
+
+
+// Same cash price, different deposits. Equal outlay must remain a tie.
+const first=quote(10000000,2000000,750000,12,0,0,10,true);
+const second=quote(10000000,3000000,500000,16,0,0,10,true);
+assert.equal(first.total,second.total);
+assert.equal(first.principal-second.principal,1000000);
+const known=quote(10000000,2000000,750000,12,100000,25000,10,true);
+assert.equal(first.gap-known.gap,100000);
+assert.equal(known.total-first.total,25000);
+assert.equal(known.implied,first.implied);

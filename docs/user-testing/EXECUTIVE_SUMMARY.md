@@ -1,23 +1,23 @@
-# LoanLens · Public release decision
+# LoanLens · Release decision after Dealer Quotes
 
-24 December 2026 · **Synthetic study, zero participants.** Scenarios, comments, intent and scores are authored. Only calculations were replayed for every profile. [QA](QA_REPORT.md) separates live interactions, code tests and untested hypotheses.
+25 December 2026 · **Simulated panel, zero human participants.** All opinions, ratings and intentions are hypothetical. [QA](QA_REPORT.md) distinguishes live interactions, code tests and unverified device behaviour.
 
-**Keep a limited beta while closing three trust gaps.** LoanLens is useful for fixed monthly estimates. A borrower needs to understand the cash received, reconcile savings and control which figures reopen on a shared screen.
+**Continue the beta.** Dealer Quotes solves a practical problem. A shopper can compare total payments from a showroom without knowing the interest rate. Before wider promotion, make the financing difference easier to explain and test storage choices and offline launch on phones.
 
-## What would keep people using it?
+## What keeps people coming back?
 
-Live EMI changes, three-way comparison and a schedule that shows the final debit form a practical sequence. In live Chrome, switching ₹1,50,000 for one year from 12% to 15% moved EMI from ₹13,327 to ₹13,539. Adding ₹1,000 monthly and ₹10,000 after EMI 3 at 12% shortened repayment to 11 months.
+The schedule, three-way quote comparison and early repayment examples help answer different decisions. In U083, ₹1,04,000 less ₹30,000 leaves ₹74,000. Assuming no additional upfront charges, the 12, 18 and 24-month offers cost ₹1,18,560, ₹1,24,140 and ₹1,28,640 including the deposit. The smallest monthly debit costs ₹10,080 more overall than the shortest plan.
 
-**Simulated only** · 7.56/10 overall, 92 of 100 would reuse and 74 would recommend under the study scoring rules. Compare led with 29 primary mentions, followed by Schedule with 24. Net proceeds and multiple windfalls each accounted for 12 assigned concerns. These counts describe the scenarios chosen.
+## What could prevent adoption?
 
-## What could stop adoption?
+- **A misunderstood difference.** In live Chrome, assuming 12% flat on the first quote implied ₹79,071.43 financed. Entering a hypothetical ₹5,000 financed fee reduced the remaining difference to ₹71.43. The actual dealer rate and charges are unknown. A separate ₹6,000 upfront charge changed the cheapest plan to B.
+- **Incomparable offers.** The dialog uses one down payment. Different trade-in values need separate runs. A ₹16 shortfall in U001 also illustrates why a confirmed final payment matters.
+- **Uncertainty after returning.** Standard history can reopen amounts on a shared device, while dealer drafts vanish on reload. Make the distinction explicit before entry. Explain why rounded savings can differ by ₹1.
 
-- **Cost versus cash.** In U056 the 12% offer has a lower EMI. A ₹3,000 fee leaves ₹1,47,000 in hand and makes it ₹462.86 more expensive than the fee-free 15% offer. Show both net amounts beside the ranking.
-- **Trust in savings.** Live rounded totals suggest ₹1,528 saved. Full precision supports ₹1,527.36. Show paise together and distinguish the base EMI from the debit including extras.
-- **Privacy and fit.** Ask before automatic recall. Make flat no-rebate and immediate repayment assumptions visible before a borrower relies on them.
+## How much confidence to place in this
 
-## Release evidence
+**Simulated** · 100 profiles, 7.54/10 overall, 93 scripted returns and 74 recommendations. Twenty dealer questionnaires were reassessed. The other 80 retained prior opinions and received new calculation tasks. The most assigned concerns were multiple windfalls (11), editing offers (10), calendar dates (10) and interpreting dealer gaps (9). These figures cannot predict real adoption.
 
-All 205 scenario plans and 17 controls matched an independent monthly model within half a paisa. Live checks covered selected interactions and download events. Real-phone responsiveness, installation, cold offline recovery and external sharing remain open. Validate these before wider promotion. No production code was changed.
+**Verified** · 303 schedule cases covering 13,856 monthly rows and 63 dealer cases passed independent checks under the stated assumptions. Live Chrome covered selected interactions. Install, actual mobile responsiveness, native sharing and cold offline use remain open. No production code changes.
 
-[QA and controls](QA_REPORT.md) · [Analysis and issues](PRODUCT_ANALYSIS.md) · [Roadmap](IMPROVEMENT_ROADMAP.md) · [100 journeys](USER_PERSONAS.md) · [100 responses](USER_FEEDBACK.md) · [JSON](TEST_DATA.json)
+[QA](QA_REPORT.md) · [Product analysis](PRODUCT_ANALYSIS.md) · [Roadmap](IMPROVEMENT_ROADMAP.md) · [Journeys](USER_PERSONAS.md) · [Feedback](USER_FEEDBACK.md) · [Data](TEST_DATA.json)

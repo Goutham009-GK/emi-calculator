@@ -1,7 +1,6 @@
 {
  "simulated": true,
  "realParticipants": 0,
- "seed": 2412,
  "ratingOrder": [
   "Ease",
   "Design",
@@ -22,40 +21,44 @@
  ],
  "stats": {
   "means": {
-   "Ease": 7.66,
-   "Design": 8.02,
-   "Clarity": 7.13,
-   "Usefulness": 7.81,
-   "Mobile": 7.21,
-   "Overall": 7.56
+   "Ease": 7.52,
+   "Design": 7.97,
+   "Clarity": 7.16,
+   "Usefulness": 7.96,
+   "Mobile": 7.16,
+   "Overall": 7.54
   },
-  "reuse": 92,
+  "reuse": 93,
   "recommend": 74,
   "features": {
-   "Compare": 29,
-   "Schedule": 24,
+   "Schedule": 23,
+   "Dealer quotes": 20,
+   "Compare": 17,
+   "Prepay": 11,
    "History": 8,
-   "Live EMI": 9,
-   "Rate example": 11,
-   "Prepay": 12,
-   "Exports": 7
+   "Live EMI": 8,
+   "Rate example": 7,
+   "Exports": 6
   },
   "issues": {
-   "F": 12,
-   "C": 11,
-   "M": 6,
+   "P": 11,
+   "C": 10,
+   "D": 10,
+   "G": 9,
    "R": 8,
    "S": 8,
-   "I": 9,
-   "D": 10,
-   "T": 11,
-   "P": 12,
-   "E": 7,
-   "V": 6
+   "I": 8,
+   "F": 7,
+   "T": 7,
+   "E": 6,
+   "V": 6,
+   "M": 5,
+   "J": 4,
+   "B": 1
   },
   "segments": {
-   "Students and first-time borrowers": 15,
    "Salaried employees": 20,
+   "Students and first-time borrowers": 15,
    "Private-sector professionals": 10,
    "Self-employed and business owners": 10,
    "Personal-loan users": 10,
@@ -184,19 +187,6 @@
    "business": "Medium",
    "phase": "V5"
   },
-  "V": {
-   "severity": "Low",
-   "problem": "Deposits outside the loan total",
-   "feature": "Compare",
-   "task": "Reduce principal by the additional deposit and reconstruct full cash outlay",
-   "evidence": "C1, U076",
-   "missing": "Deposit line",
-   "fix": "Separate initial cash from financed costs",
-   "value": "Medium",
-   "effort": "Medium",
-   "business": "Low",
-   "phase": "Later"
-  },
   "M": {
    "severity": "High",
    "problem": "Immediate repayment assumption",
@@ -209,6 +199,58 @@
    "effort": "High",
    "business": "Medium",
    "phase": "Later"
+  },
+  "V": {
+   "severity": "Medium",
+   "problem": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "fix": "Allow different deposits on the same cash price and compare full outlays",
+   "value": "High",
+   "effort": "Medium",
+   "business": "Medium",
+   "phase": "V5",
+   "feature": "Dealer quotes",
+   "evidence": "Q1 shared input",
+   "task": "Check dealer terms"
+  },
+  "G": {
+   "severity": "High",
+   "problem": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "fix": "Show known fees, rounding allowance and unexplained remainder together",
+   "value": "High",
+   "effort": "Medium",
+   "business": "High",
+   "phase": "Now",
+   "feature": "Dealer quotes",
+   "evidence": "Q1",
+   "task": "Check dealer terms"
+  },
+  "J": {
+   "severity": "Medium",
+   "problem": "Dealer drafts disappear on reload",
+   "missing": "Opt-in quote retention",
+   "fix": "Offer a named local copy with explicit consent outside private mode",
+   "value": "Medium",
+   "effort": "Medium",
+   "business": "Medium",
+   "phase": "V5",
+   "feature": "Dealer quotes",
+   "evidence": "Q3 source",
+   "task": "Check dealer terms"
+  },
+  "B": {
+   "severity": "Medium",
+   "problem": "Small final shortfall pauses all ranking",
+   "missing": "Shortfall amount and final debit",
+   "fix": "Show the shortfall and request a confirmed last payment before ranking",
+   "value": "High",
+   "effort": "Medium",
+   "business": "High",
+   "phase": "Now",
+   "feature": "Dealer quotes",
+   "evidence": "Q2",
+   "task": "Check dealer terms"
   }
  },
  "reference": [
@@ -823,6 +865,42 @@
     "maxAbsError": 0,
     "passed": true
    }
+  },
+  {
+   "input": [
+    150000,
+    12,
+    30,
+    false,
+    1000,
+    10000,
+    3,
+    0
+   ],
+   "result": {
+    "emi": 5812.2169824,
+    "total": 167880.3901069,
+    "interest": 17880.3901069,
+    "last": 1199.3995122,
+    "balance": 0.0,
+    "saving": 6486.1193644,
+    "net": 150000.0,
+    "cost": 17880.3901069,
+    "months": 24,
+    "reference": {
+     "emi": 5812.2169824,
+     "total": 167880.3901069,
+     "interest": 17880.3901069,
+     "last": 1199.3995122,
+     "balance": 0.0,
+     "saving": 6486.1193644,
+     "net": 150000.0,
+     "cost": 17880.3901069,
+     "months": 24
+    },
+    "maxAbsError": 3.2741809263825417e-11,
+    "passed": true
+   }
   }
  ],
  "users": [
@@ -836,7 +914,7 @@
    "experience": "new",
    "device": "Android",
    "goal": "laptop",
-   "issue": "F",
+   "issue": "B",
    "task": "For laptop, put a 2% fee on A only and compare the net payout with B. Check whether ₹74,480 covers the invoice",
    "inputs": [
     [
@@ -860,21 +938,21 @@
      0
     ]
    ],
-   "comment": "Zero interest still leaves me short of the laptop price once the fee comes out.",
+   "comment": "A ₹16 shortfall on a laptop sounds like rounding. What would the last payment be?",
    "ratings": [
+    6,
+    7,
+    5,
     8,
-    7,
-    7,
-    7,
-    7,
-    7
+    6,
+    5
    ],
-   "useful": "Compare",
-   "confusing": "Costs differ when net proceeds differ",
-   "missing": "Equal-net comparison warning",
-   "priority": "Flag unequal payouts next to lowest cost",
-   "reuse": true,
-   "recommend": true,
+   "useful": "Dealer quotes",
+   "confusing": "Small final shortfall pauses all ranking",
+   "missing": "Shortfall amount and final debit",
+   "priority": "Show the shortfall and request a confirmed last payment before ranking",
+   "reuse": false,
+   "recommend": false,
    "results": [
     {
      "emi": 1583.3333333,
@@ -926,7 +1004,82 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹742. A releases ₹74,480 after the deduction.",
-   "why": "I can check the ₹1,520 deduction before signing"
+   "why": "Shortfall amount and final debit affects my decision",
+   "dealer": [
+    {
+     "input": [
+      95000,
+      19000,
+      1583,
+      48,
+      0,
+      0,
+      0.0,
+      true
+     ],
+     "result": {
+      "principal": 76000.0,
+      "paid": 75984.0,
+      "total": 94984.0,
+      "cost": -16.0,
+      "interest": -16.0,
+      "flatRate": null,
+      "reducing": null,
+      "implied": 75984.0,
+      "gap": -16.0,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      95000,
+      19000,
+      1471,
+      54,
+      500,
+      0,
+      0.0,
+      false
+     ],
+     "result": {
+      "principal": 76500.0,
+      "paid": 79434.0,
+      "total": 98434.0,
+      "cost": 3434.0,
+      "interest": 2934.0,
+      "flatRate": 0.8522875816993464,
+      "reducing": 1.6534735026568648,
+      "implied": 79434.0,
+      "gap": 2934.0,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      95000,
+      19000,
+      1393,
+      60,
+      0,
+      1000,
+      0.0,
+      true
+     ],
+     "result": {
+      "principal": 76000.0,
+      "paid": 83580.0,
+      "total": 103580.0,
+      "cost": 8580.0,
+      "interest": 7580.0,
+      "flatRate": 1.9947368421052631,
+      "reducing": 3.8056515037127343,
+      "implied": 83580.0,
+      "gap": 7580.0,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "Ranking paused because A falls ₹16 short."
   },
   {
    "id": "U002",
@@ -1028,7 +1181,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹6,771.",
-   "why": "I can keep the hostel quotes side by side"
+   "why": "I can keep the hostel quotes side by side",
+   "followUp": {
+    "input": [
+     95000,
+     13.5,
+     6,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 16462.5824793,
+     "total": 98775.4948758,
+     "interest": 3775.4948758,
+     "last": 16462.5824793,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 95000.0,
+     "cost": 3775.4948758,
+     "months": 6,
+     "reference": {
+      "emi": 16462.5824793,
+      "total": 98775.4948758,
+      "interest": 3775.4948758,
+      "last": 16462.5824793,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 95000.0,
+      "cost": 3775.4948758,
+      "months": 6
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": -8418.75
+   }
   },
   {
    "id": "U003",
@@ -1130,7 +1321,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,381. Neither models the delay.",
-   "why": "Deferred or staged disbursal model matters for my design course decision"
+   "why": "Deferred or staged disbursal model matters for my design course decision",
+   "followUp": {
+    "input": [
+     163000,
+     15.75,
+     12,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 14769.8529782,
+     "total": 177238.2357382,
+     "interest": 14238.2357382,
+     "last": 14769.8529782,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 163000.0,
+     "cost": 14238.2357382,
+     "months": 12,
+     "reference": {
+      "emi": 14769.8529782,
+      "total": 177238.2357382,
+      "interest": 14238.2357382,
+      "last": 14769.8529782,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 163000.0,
+      "cost": 14238.2357382,
+      "months": 12
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": 692.98
+   }
   },
   {
    "id": "U004",
@@ -1232,7 +1461,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,290.",
-   "why": "the schedule gives me a final debit of ₹938.42"
+   "why": "the schedule gives me a final debit of ₹938.42",
+   "followUp": {
+    "input": [
+     37000,
+     11.5,
+     45,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 1016.090841,
+     "total": 45724.0878453,
+     "interest": 8724.0878453,
+     "last": 1016.090841,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 37000.0,
+     "cost": 8724.0878453,
+     "months": 45,
+     "reference": {
+      "emi": 1016.090841,
+      "total": 45724.0878453,
+      "interest": 8724.0878453,
+      "last": 1016.090841,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 37000.0,
+      "cost": 8724.0878453,
+      "months": 45
+     },
+     "maxAbsError": 1.4551915228366852e-11,
+     "passed": true
+    },
+    "costChange": -609.99
+   }
   },
   {
    "id": "U005",
@@ -1334,7 +1601,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,564.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     94000,
+     11.75,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 4413.9400299,
+     "total": 105934.5607178,
+     "interest": 11934.5607178,
+     "last": 4413.9400299,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 94000.0,
+     "cost": 11934.5607178,
+     "months": 24,
+     "reference": {
+      "emi": 4413.9400299,
+      "total": 105934.5607178,
+      "interest": 11934.5607178,
+      "last": 4413.9400299,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 94000.0,
+      "cost": 11934.5607178,
+      "months": 24
+     },
+     "maxAbsError": 1.6370904631912708e-11,
+     "passed": true
+    },
+    "costChange": 787.28
+   }
   },
   {
    "id": "U006",
@@ -1436,7 +1741,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹109.",
-   "why": "I can type ₹8,500 directly"
+   "why": "I can type ₹8,500 directly",
+   "followUp": {
+    "input": [
+     8500,
+     17.5,
+     15,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 635.0093849,
+     "total": 9525.140774,
+     "interest": 1025.140774,
+     "last": 635.0093849,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 8500.0,
+     "cost": 1025.140774,
+     "months": 15,
+     "reference": {
+      "emi": 635.0093849,
+      "total": 9525.140774,
+      "interest": 1025.140774,
+      "last": 635.0093849,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 8500.0,
+      "cost": 1025.140774,
+      "months": 15
+     },
+     "maxAbsError": 3.637978807091713e-12,
+     "passed": true
+    },
+    "costChange": -200.72
+   }
   },
   {
    "id": "U007",
@@ -1538,7 +1881,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹2,480.",
-   "why": "I can track the 60 payments even without dates"
+   "why": "I can track the 60 payments even without dates",
+   "followUp": {
+    "input": [
+     157000,
+     15.5,
+     66,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 3549.5374525,
+     "total": 234269.4718677,
+     "interest": 77269.4718677,
+     "last": 3549.5374525,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 157000.0,
+     "cost": 77269.4718677,
+     "months": 66,
+     "reference": {
+      "emi": 3549.5374525,
+      "total": 234269.4718677,
+      "interest": 77269.4718677,
+      "last": 3549.5374525,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 157000.0,
+      "cost": 77269.4718677,
+      "months": 66
+     },
+     "maxAbsError": 1.4551915228366852e-10,
+     "passed": true
+    },
+    "costChange": 7688.41
+   }
   },
   {
    "id": "U008",
@@ -1550,7 +1931,7 @@
    "experience": "new",
    "device": "Android",
    "goal": "college scooter",
-   "issue": "T",
+   "issue": "G",
    "task": "For college scooter, read the example and check flat early settlement assumptions. Explain the ₹14,441 gap to a second borrower",
    "inputs": [
     [
@@ -1574,19 +1955,19 @@
      0
     ]
    ],
-   "comment": "The dealer's lower percentage looked better until I checked both totals.",
+   "comment": "My scooter dealer said flat. Picking reducing tells a very different story.",
    "ratings": [
+    7,
     8,
-    9,
     6,
-    10,
+    9,
     7,
     8
    ],
-   "useful": "Rate example",
-   "confusing": "Flat settlement depends on lender terms",
-   "missing": "Flat settlement reminder beside shared savings",
-   "priority": "Carry the no-rebate assumption into the payoff headline",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
    "recommend": true,
    "results": [
@@ -1640,7 +2021,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹14,441.",
-   "why": "seeing a ₹14,441 gap helps me question the quote"
+   "why": "I can check the college scooter outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      205000,
+      41000,
+      7482,
+      24,
+      0,
+      0,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 164000.0,
+      "paid": 179568.0,
+      "total": 220568.0,
+      "cost": 15568.0,
+      "interest": 15568.0,
+      "flatRate": 4.746341463414634,
+      "reducing": 8.863090303382654,
+      "implied": 163989.04,
+      "gap": -10.96,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      205000,
+      41000,
+      6252,
+      30,
+      500,
+      0,
+      4.75,
+      false
+     ],
+     "result": {
+      "principal": 164500.0,
+      "paid": 187560.0,
+      "total": 228560.0,
+      "cost": 23560.0,
+      "interest": 23060.0,
+      "flatRate": 5.6072948328267485,
+      "reducing": 10.41804549656034,
+      "implied": 176522.84,
+      "gap": 12022.84,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      205000,
+      41000,
+      5478,
+      36,
+      0,
+      1000,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 164000.0,
+      "paid": 197208.0,
+      "total": 239208.0,
+      "cost": 34208.0,
+      "interest": 33208.0,
+      "flatRate": 6.74959349593496,
+      "reducing": 12.393233882741624,
+      "implied": 172610.94,
+      "gap": 8610.94,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹2,20,568."
   },
   {
    "id": "U009",
@@ -1742,7 +2198,45 @@
     }
    ],
    "decision": "B closes 9 months earlier and saves ₹4,679 before charges.",
-   "why": "I can model the first ₹6,840 windfall"
+   "why": "the monthly-only plan closes in 24 months",
+   "followUp": {
+    "input": [
+     57000,
+     16,
+     30,
+     false,
+     570,
+     0,
+     5,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 2317.7386582,
+     "total": 66587.7383409,
+     "interest": 9587.7383409,
+     "last": 169.7492012,
+     "balance": 0.0,
+     "saving": 2944.4214065,
+     "net": 57000.0,
+     "cost": 9587.7383409,
+     "months": 24,
+     "reference": {
+      "emi": 2317.7386582,
+      "total": 66587.7383409,
+      "interest": 9587.7383409,
+      "last": 169.7492012,
+      "balance": 0.0,
+      "saving": 2944.4214065,
+      "net": 57000.0,
+      "cost": 9587.7383409,
+      "months": 24
+     },
+     "maxAbsError": 1.5916157281026244e-11,
+     "passed": true
+    },
+    "costChange": 1734.71
+   }
   },
   {
    "id": "U010",
@@ -1844,7 +2338,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹2,033.",
-   "why": "I can type ₹1,65,000 directly"
+   "why": "I can type ₹1,65,000 directly",
+   "followUp": {
+    "input": [
+     165000,
+     16.5,
+     45,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 4941.6533074,
+     "total": 222374.3988309,
+     "interest": 57374.3988309,
+     "last": 4941.6533074,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 165000.0,
+     "cost": 57374.3988309,
+     "months": 45,
+     "reference": {
+      "emi": 4941.6533074,
+      "total": 222374.3988309,
+      "interest": 57374.3988309,
+      "last": 4941.6533074,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 165000.0,
+      "cost": 57374.3988309,
+      "months": 45
+     },
+     "maxAbsError": 8.731149137020111e-11,
+     "passed": true
+    },
+    "costChange": -4113.92
+   }
   },
   {
    "id": "U011",
@@ -1856,7 +2388,7 @@
    "experience": "new",
    "device": "Desktop then Android",
    "goal": "tablet",
-   "issue": "F",
+   "issue": "J",
    "task": "For tablet, put a 2% fee on A only and compare the net payout with B. Check whether ₹1,36,220 covers the invoice",
    "inputs": [
     [
@@ -1880,19 +2412,19 @@
      0
     ]
    ],
-   "comment": "The checkout fee fits. I'd compare the amount credited before choosing.",
+   "comment": "I'd like to take the tablet prices home without copying every line.",
    "ratings": [
     7,
-    9,
+    8,
     7,
+    8,
     7,
-    5,
     7
    ],
-   "useful": "Compare",
-   "confusing": "Costs differ when net proceeds differ",
-   "missing": "Equal-net comparison warning",
-   "priority": "Flag unequal payouts next to lowest cost",
+   "useful": "Dealer quotes",
+   "confusing": "Dealer drafts disappear on reload",
+   "missing": "Opt-in quote retention",
+   "priority": "Offer a named local copy with explicit consent outside private mode",
    "reuse": true,
    "recommend": true,
    "results": [
@@ -1946,7 +2478,82 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹584. A releases ₹1,36,220 after the deduction.",
-   "why": "I can check the ₹2,780 deduction before signing"
+   "why": "I can check the tablet outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      174000,
+      35000,
+      3185,
+      60,
+      0,
+      0,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 139000.0,
+      "paid": 191100.0,
+      "total": 226100.0,
+      "cost": 52100.0,
+      "interest": 52100.0,
+      "flatRate": 7.496402877697842,
+      "reducing": 13.313092438415774,
+      "implied": 138981.82,
+      "gap": -18.18,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      174000,
+      35000,
+      3091,
+      66,
+      500,
+      0,
+      7.5,
+      false
+     ],
+     "result": {
+      "principal": 139500.0,
+      "paid": 204006.0,
+      "total": 239006.0,
+      "cost": 65006.0,
+      "interest": 64506.0,
+      "flatRate": 8.407429130009774,
+      "reducing": 14.656636437882208,
+      "implied": 166744.09,
+      "gap": 27244.09,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      174000,
+      35000,
+      3031,
+      72,
+      0,
+      1000,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 139000.0,
+      "paid": 218232.0,
+      "total": 254232.0,
+      "cost": 80232.0,
+      "interest": 79232.0,
+      "flatRate": 9.500239808153477,
+      "reducing": 16.206612685772004,
+      "implied": 150504.83,
+      "gap": 11504.83,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹2,26,100."
   },
   {
    "id": "U012",
@@ -2048,7 +2655,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,396. Neither models the delay.",
-   "why": "Deferred or staged disbursal model matters for my language school decision"
+   "why": "Deferred or staged disbursal model matters for my language school decision",
+   "followUp": {
+    "input": [
+     162000,
+     12.5,
+     33,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 5826.3612693,
+     "total": 192269.9218865,
+     "interest": 30269.9218865,
+     "last": 5826.3612693,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 162000.0,
+     "cost": 30269.9218865,
+     "months": 33,
+     "reference": {
+      "emi": 5826.3612693,
+      "total": 192269.9218865,
+      "interest": 30269.9218865,
+      "last": 5826.3612693,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 162000.0,
+      "cost": 30269.9218865,
+      "months": 33
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": -2831.62
+   }
   },
   {
    "id": "U013",
@@ -2150,7 +2795,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,298.",
-   "why": "I can keep the room deposit quotes side by side"
+   "why": "I can keep the room deposit quotes side by side",
+   "followUp": {
+    "input": [
+     50000,
+     12.75,
+     36,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 1678.6831283,
+     "total": 60432.5926194,
+     "interest": 10432.5926194,
+     "last": 1678.6831283,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 50000.0,
+     "cost": 10432.5926194,
+     "months": 36,
+     "reference": {
+      "emi": 1678.6831283,
+      "total": 60432.5926194,
+      "interest": 10432.5926194,
+      "last": 1678.6831283,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 50000.0,
+      "cost": 10432.5926194,
+      "months": 36
+     },
+     "maxAbsError": 1.4551915228366852e-11,
+     "passed": true
+    },
+    "costChange": 646.83
+   }
   },
   {
    "id": "U014",
@@ -2252,7 +2935,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,424.",
-   "why": "the schedule gives me a final debit of ₹3896.30"
+   "why": "the schedule gives me a final debit of ₹3896.30",
+   "followUp": {
+    "input": [
+     140000,
+     16,
+     45,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 4157.3116174,
+     "total": 187079.0227852,
+     "interest": 47079.0227852,
+     "last": 4157.3116174,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 140000.0,
+     "cost": 47079.0227852,
+     "months": 45,
+     "reference": {
+      "emi": 4157.3116174,
+      "total": 187079.0227852,
+      "interest": 47079.0227852,
+      "last": 4157.3116174,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 140000.0,
+      "cost": 47079.0227852,
+      "months": 45
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": -3367.66
+   }
   },
   {
    "id": "U015",
@@ -2354,7 +3075,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,580.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     94000,
+     13.5,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 4491.0393652,
+     "total": 107784.9447641,
+     "interest": 13784.9447641,
+     "last": 4491.0393652,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 94000.0,
+     "cost": 13784.9447641,
+     "months": 24,
+     "reference": {
+      "emi": 4491.0393652,
+      "total": 107784.9447641,
+      "interest": 13784.9447641,
+      "last": 4491.0393652,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 94000.0,
+      "cost": 13784.9447641,
+      "months": 24
+     },
+     "maxAbsError": 1.4551915228366852e-11,
+     "passed": true
+    },
+    "costChange": 795.32
+   }
   },
   {
    "id": "U016",
@@ -2456,7 +3215,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹35,508.",
-   "why": "I can keep the relocation quotes side by side"
+   "why": "I can keep the relocation quotes side by side",
+   "followUp": {
+    "input": [
+     493000,
+     13.5,
+     9,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 57904.9806215,
+     "total": 521144.8255936,
+     "interest": 28144.8255936,
+     "last": 57904.9806215,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 493000.0,
+     "cost": 28144.8255936,
+     "months": 9,
+     "reference": {
+      "emi": 57904.9806215,
+      "total": 521144.8255936,
+      "interest": 28144.8255936,
+      "last": 57904.9806215,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 493000.0,
+      "cost": 28144.8255936,
+      "months": 9
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": -44152.81
+   }
   },
   {
    "id": "U017",
@@ -2558,7 +3355,45 @@
     }
    ],
    "decision": "B closes 7 months earlier and saves ₹27,484 before charges.",
-   "why": "I can model the first ₹65,520 windfall"
+   "why": "the monthly-only plan closes in 20 months",
+   "followUp": {
+    "input": [
+     546000,
+     15,
+     24,
+     false,
+     5460,
+     0,
+     7,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 26473.7098336,
+     "total": 618146.9156125,
+     "interest": 72146.9156125,
+     "last": 11406.4287734,
+     "balance": 0.0,
+     "saving": 17222.1203948,
+     "net": 546000.0,
+     "cost": 72146.9156125,
+     "months": 20,
+     "reference": {
+      "emi": 26473.7098336,
+      "total": 618146.9156125,
+      "interest": 72146.9156125,
+      "last": 11406.4287734,
+      "balance": 0.0,
+      "saving": 17222.1203948,
+      "net": 546000.0,
+      "cost": 72146.9156125,
+      "months": 20
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": 10261.51
+   }
   },
   {
    "id": "U018",
@@ -2660,7 +3495,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹8,318.",
-   "why": "I can track the 30 payments even without dates"
+   "why": "I can track the 30 payments even without dates",
+   "followUp": {
+    "input": [
+     379000,
+     17.5,
+     36,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 13606.8829733,
+     "total": 489847.7870379,
+     "interest": 110847.7870379,
+     "last": 13606.8829733,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 379000.0,
+     "cost": 110847.7870379,
+     "months": 36,
+     "reference": {
+      "emi": 13606.8829733,
+      "total": 489847.7870379,
+      "interest": 110847.7870379,
+      "last": 13606.8829733,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 379000.0,
+      "cost": 110847.7870379,
+      "months": 36
+     },
+     "maxAbsError": 1.4551915228366852e-10,
+     "passed": true
+    },
+    "costChange": 19201.86
+   }
   },
   {
    "id": "U019",
@@ -2762,7 +3635,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹2,784.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     196000,
+     13.75,
+     30,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 7757.4532555,
+     "total": 232723.5976663,
+     "interest": 36723.5976663,
+     "last": 7757.4532555,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 196000.0,
+     "cost": 36723.5976663,
+     "months": 30,
+     "reference": {
+      "emi": 7757.4532555,
+      "total": 232723.5976663,
+      "interest": 36723.5976663,
+      "last": 7757.4532555,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 196000.0,
+      "cost": 36723.5976663,
+      "months": 30
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": 2100.89
+   }
   },
   {
    "id": "U020",
@@ -2774,7 +3685,7 @@
    "experience": "new",
    "device": "Desktop then Android",
    "goal": "furniture",
-   "issue": "T",
+   "issue": "G",
    "task": "For furniture, read the example and check flat early settlement assumptions. Explain the ₹16,075 gap to a second borrower",
    "inputs": [
     [
@@ -2798,21 +3709,21 @@
      0
     ]
    ],
-   "comment": "Getting the same rate on two different bills surprised me.",
+   "comment": "I can see both rates on the sofa. Which one belongs on the shop form?",
    "ratings": [
+    7,
     8,
-    9,
     6,
-    10,
-    9,
-    8
+    8,
+    7,
+    7
    ],
-   "useful": "Rate example",
-   "confusing": "Flat settlement depends on lender terms",
-   "missing": "Flat settlement reminder beside shared savings",
-   "priority": "Carry the no-rebate assumption into the payoff headline",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
-   "recommend": true,
+   "recommend": false,
    "results": [
     {
      "emi": 14657.6434447,
@@ -2864,7 +3775,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹16,075.",
-   "why": "seeing a ₹16,075 gap helps me question the quote"
+   "why": "I can check the furniture outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      306000,
+      61000,
+      14581,
+      18,
+      0,
+      0,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 245000.0,
+      "paid": 262458.0,
+      "total": 323458.0,
+      "cost": 17458.0,
+      "interest": 17458.0,
+      "flatRate": 4.75047619047619,
+      "reducing": 8.81803207448803,
+      "implied": 245001.63,
+      "gap": 1.63,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      306000,
+      61000,
+      11382,
+      24,
+      500,
+      0,
+      4.75,
+      false
+     ],
+     "result": {
+      "principal": 245500.0,
+      "paid": 273168.0,
+      "total": 334168.0,
+      "cost": 28168.0,
+      "interest": 27668.0,
+      "flatRate": 5.635030549898167,
+      "reducing": 10.470799330767393,
+      "implied": 260103.43,
+      "gap": 14603.43,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      306000,
+      61000,
+      9545,
+      30,
+      0,
+      1000,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 245000.0,
+      "paid": 286350.0,
+      "total": 348350.0,
+      "cost": 42350.0,
+      "interest": 41350.0,
+      "flatRate": 6.751020408163265,
+      "reducing": 12.44670963032701,
+      "implied": 255955.31,
+      "gap": 10955.31,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹3,23,458."
   },
   {
    "id": "U021",
@@ -2876,7 +3862,7 @@
    "experience": "new",
    "device": "Android",
    "goal": "appliances",
-   "issue": "F",
+   "issue": "G",
    "task": "For appliances, put a 2% fee on A only and compare the net payout with B. Check whether ₹4,93,920 covers the invoice",
    "inputs": [
     [
@@ -2900,21 +3886,21 @@
      0
     ]
    ],
-   "comment": "Is that delivery charge deducted or paid separately? It changes what I receive.",
+   "comment": "Delivery is already on the appliance bill. I'd hate to add it twice.",
    "ratings": [
+    7,
+    8,
+    6,
     8,
     7,
-    6,
-    7,
-    5,
-    7
+    8
    ],
-   "useful": "Compare",
-   "confusing": "Costs differ when net proceeds differ",
-   "missing": "Equal-net comparison warning",
-   "priority": "Flag unequal payouts next to lowest cost",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
-   "recommend": false,
+   "recommend": true,
    "results": [
     {
      "emi": 13272.2530577,
@@ -2966,7 +3952,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹7,882. A releases ₹4,93,920 after the deduction.",
-   "why": "I can check the ₹10,080 deduction before signing"
+   "why": "I can check the appliances outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      630000,
+      126000,
+      13020,
+      48,
+      0,
+      0,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 504000.0,
+      "paid": 624960.0,
+      "total": 750960.0,
+      "cost": 120960.0,
+      "interest": 120960.0,
+      "flatRate": 6,
+      "reducing": 10.974896595672252,
+      "implied": 504000.0,
+      "gap": 0.0,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      630000,
+      126000,
+      12273,
+      54,
+      500,
+      0,
+      6.0,
+      false
+     ],
+     "result": {
+      "principal": 504500.0,
+      "paid": 662742.0,
+      "total": 788742.0,
+      "cost": 158742.0,
+      "interest": 158242.0,
+      "flatRate": 6.9702455676687585,
+      "reducing": 12.541263707796627,
+      "implied": 579547.66,
+      "gap": 75047.66,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      630000,
+      126000,
+      11760,
+      60,
+      0,
+      1000,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 504000.0,
+      "paid": 705600.0,
+      "total": 832600.0,
+      "cost": 202600.0,
+      "interest": 201600.0,
+      "flatRate": 8,
+      "reducing": 14.125437266839917,
+      "implied": 542769.23,
+      "gap": 38769.23,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹7,50,960."
   },
   {
    "id": "U022",
@@ -3068,7 +4129,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,286.",
-   "why": "the schedule gives me a final debit of ₹9337.67"
+   "why": "the schedule gives me a final debit of ₹9337.67",
+   "followUp": {
+    "input": [
+     154000,
+     12.25,
+     15,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 11124.9734274,
+     "total": 166874.6014105,
+     "interest": 12874.6014105,
+     "last": 11124.9734274,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 154000.0,
+     "cost": 12874.6014105,
+     "months": 15,
+     "reference": {
+      "emi": 11124.9734274,
+      "total": 166874.6014105,
+      "interest": 12874.6014105,
+      "last": 11124.9734274,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 154000.0,
+      "cost": 12874.6014105,
+      "months": 15
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": -2489.73
+   }
   },
   {
    "id": "U023",
@@ -3170,7 +4269,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹7,148.",
-   "why": "I can type ₹3,41,000 directly"
+   "why": "I can type ₹3,41,000 directly",
+   "followUp": {
+    "input": [
+     341000,
+     11.75,
+     30,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 13172.9265093,
+     "total": 395187.7952792,
+     "interest": 54187.7952792,
+     "last": 13172.9265093,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 341000.0,
+     "cost": 54187.7952792,
+     "months": 30,
+     "reference": {
+      "emi": 13172.9265093,
+      "total": 395187.7952792,
+      "interest": 54187.7952792,
+      "last": 13172.9265093,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 341000.0,
+      "cost": 54187.7952792,
+      "months": 30
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": 3603.2
+   }
   },
   {
    "id": "U024",
@@ -3272,7 +4409,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹33,750.",
-   "why": "I can keep the family trip quotes side by side"
+   "why": "I can keep the family trip quotes side by side",
+   "followUp": {
+    "input": [
+     531000,
+     11.25,
+     33,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 18782.8234067,
+     "total": 619833.1724206,
+     "interest": 88833.1724206,
+     "last": 18782.8234067,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 531000.0,
+     "cost": 88833.1724206,
+     "months": 33,
+     "reference": {
+      "emi": 18782.8234067,
+      "total": 619833.1724206,
+      "interest": 88833.1724206,
+      "last": 18782.8234067,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 531000.0,
+      "cost": 88833.1724206,
+      "months": 33
+     },
+     "maxAbsError": 1.418811734765768e-10,
+     "passed": true
+    },
+    "costChange": -42016.22
+   }
   },
   {
    "id": "U025",
@@ -3374,7 +4549,45 @@
     }
    ],
    "decision": "B closes 13 months earlier and saves ₹36,317 before charges.",
-   "why": "I can model the first ₹42,840 windfall"
+   "why": "the monthly-only plan closes in 27 months",
+   "followUp": {
+    "input": [
+     357000,
+     15,
+     36,
+     false,
+     3570,
+     0,
+     5,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 12375.522276,
+     "total": 421440.3223386,
+     "interest": 64440.3223386,
+     "last": 6856.7431627,
+     "balance": 0.0,
+     "saving": 24078.4795973,
+     "net": 357000.0,
+     "cost": 64440.3223386,
+     "months": 27,
+     "reference": {
+      "emi": 12375.522276,
+      "total": 421440.3223386,
+      "interest": 64440.3223386,
+      "last": 6856.7431627,
+      "balance": 0.0,
+      "saving": 24078.4795973,
+      "net": 357000.0,
+      "cost": 64440.3223386,
+      "months": 27
+     },
+     "maxAbsError": 1.0186340659856796e-10,
+     "passed": true
+    },
+    "costChange": 12238.58
+   }
   },
   {
    "id": "U026",
@@ -3476,7 +4689,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹679.",
-   "why": "I can attach the home office schedule to my records"
+   "why": "I can attach the home office schedule to my records",
+   "followUp": {
+    "input": [
+     239000,
+     16.5,
+     9,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 28414.4845693,
+     "total": 255730.3611234,
+     "interest": 16730.3611234,
+     "last": 28414.4845693,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 239000.0,
+     "cost": 16730.3611234,
+     "months": 9,
+     "reference": {
+      "emi": 28414.4845693,
+      "total": 255730.3611234,
+      "interest": 16730.3611234,
+      "last": 28414.4845693,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 239000.0,
+      "cost": 16730.3611234,
+      "months": 9
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": -5164.82
+   }
   },
   {
    "id": "U027",
@@ -3578,7 +4829,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,719.",
-   "why": "I can track the 24 payments even without dates"
+   "why": "I can track the 24 payments even without dates",
+   "followUp": {
+    "input": [
+     426000,
+     10.5,
+     30,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 16206.8769159,
+     "total": 486206.3074767,
+     "interest": 60206.3074767,
+     "last": 16206.8769159,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 426000.0,
+     "cost": 60206.3074767,
+     "months": 30,
+     "reference": {
+      "emi": 16206.8769159,
+      "total": 486206.3074767,
+      "interest": 60206.3074767,
+      "last": 16206.8769159,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 426000.0,
+      "cost": 60206.3074767,
+      "months": 30
+     },
+     "maxAbsError": 1.2005330063402653e-10,
+     "passed": true
+    },
+    "costChange": 12057.66
+   }
   },
   {
    "id": "U028",
@@ -3680,7 +4969,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹6,891. A releases ₹2,44,020 after the deduction.",
-   "why": "I can check the ₹4,980 deduction before signing"
+   "why": "I can check the ₹4,980 deduction before signing",
+   "followUp": {
+    "input": [
+     249000,
+     16.5,
+     60,
+     false,
+     0,
+     0,
+     1,
+     4980
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 6121.545753,
+     "total": 367292.7451791,
+     "interest": 118292.7451791,
+     "last": 6121.545753,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 244020.0,
+     "cost": 123272.7451791,
+     "months": 60,
+     "reference": {
+      "emi": 6121.545753,
+      "total": 367292.7451791,
+      "interest": 118292.7451791,
+      "last": 6121.545753,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 244020.0,
+      "cost": 123272.7451791,
+      "months": 60
+     },
+     "maxAbsError": 2.9103830456733704e-10,
+     "passed": true
+    },
+    "costChange": 4980.0
+   }
   },
   {
    "id": "U029",
@@ -3782,7 +5109,45 @@
     }
    ],
    "decision": "B closes 9 months earlier and saves ₹43,015 before charges.",
-   "why": "I can model the first ₹62,880 windfall"
+   "why": "the monthly-only plan closes in 24 months",
+   "followUp": {
+    "input": [
+     524000,
+     16,
+     30,
+     false,
+     5240,
+     0,
+     5,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 21306.9308232,
+     "total": 612139.9103619,
+     "interest": 88139.9103619,
+     "last": 1560.5014288,
+     "balance": 0.0,
+     "saving": 27068.0143335,
+     "net": 524000.0,
+     "cost": 88139.9103619,
+     "months": 24,
+     "reference": {
+      "emi": 21306.9308232,
+      "total": 612139.9103619,
+      "interest": 88139.9103619,
+      "last": 1560.5014288,
+      "balance": 0.0,
+      "saving": 27068.0143335,
+      "net": 524000.0,
+      "cost": 88139.9103619,
+      "months": 24
+     },
+     "maxAbsError": 1.7826096154749393e-10,
+     "passed": true
+    },
+    "costChange": 15947.14
+   }
   },
   {
    "id": "U030",
@@ -3884,7 +5249,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹5,681.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     329000,
+     13,
+     33,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 11911.0753966,
+     "total": 393065.488088,
+     "interest": 64065.488088,
+     "last": 11911.0753966,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 329000.0,
+     "cost": 64065.488088,
+     "months": 33,
+     "reference": {
+      "emi": 11911.0753966,
+      "total": 393065.488088,
+      "interest": 64065.488088,
+      "last": 11911.0753966,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 329000.0,
+      "cost": 64065.488088,
+      "months": 33
+     },
+     "maxAbsError": 8.731149137020111e-11,
+     "passed": true
+    },
+    "costChange": -6005.68
+   }
   },
   {
    "id": "U031",
@@ -3986,7 +5389,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹904.",
-   "why": "I can type ₹29,900 directly"
+   "why": "I can type ₹29,900 directly",
+   "followUp": {
+    "input": [
+     29900,
+     13.0,
+     60,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 680.316884,
+     "total": 40819.0130413,
+     "interest": 10919.0130413,
+     "last": 680.316884,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 29900.0,
+     "cost": 10919.0130413,
+     "months": 60,
+     "reference": {
+      "emi": 680.316884,
+      "total": 40819.0130413,
+      "interest": 10919.0130413,
+      "last": 680.316884,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 29900.0,
+      "cost": 10919.0130413,
+      "months": 60
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": 685.46
+   }
   },
   {
    "id": "U032",
@@ -4088,7 +5529,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,593. Neither models the delay.",
-   "why": "Deferred or staged disbursal model matters for my extension decision"
+   "why": "Deferred or staged disbursal model matters for my extension decision",
+   "followUp": {
+    "input": [
+     417000,
+     12.5,
+     33,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 14997.4854895,
+     "total": 494917.0211522,
+     "interest": 77917.0211522,
+     "last": 14997.4854895,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 417000.0,
+     "cost": 77917.0211522,
+     "months": 33,
+     "reference": {
+      "emi": 14997.4854895,
+      "total": 494917.0211522,
+      "interest": 77917.0211522,
+      "last": 14997.4854895,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 417000.0,
+      "cost": 77917.0211522,
+      "months": 33
+     },
+     "maxAbsError": 1.7462298274040222e-10,
+     "passed": true
+    },
+    "costChange": -7288.81
+   }
   },
   {
    "id": "U033",
@@ -4190,7 +5669,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,328.",
-   "why": "I can track the 9 payments even without dates"
+   "why": "I can track the 9 payments even without dates",
+   "followUp": {
+    "input": [
+     205000,
+     17.5,
+     15,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 15314.9322248,
+     "total": 229723.983372,
+     "interest": 24723.983372,
+     "last": 15314.9322248,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 205000.0,
+     "cost": 24723.983372,
+     "months": 15,
+     "reference": {
+      "emi": 15314.9322248,
+      "total": 229723.983372,
+      "interest": 24723.983372,
+      "last": 15314.9322248,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 205000.0,
+      "cost": 24723.983372,
+      "months": 15
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": 9487.59
+   }
   },
   {
    "id": "U034",
@@ -4202,7 +5719,7 @@
    "experience": "frequent",
    "device": "Desktop then Android",
    "goal": "fridge",
-   "issue": "T",
+   "issue": "G",
    "task": "For fridge, read the example and check flat early settlement assumptions. Explain the ₹4,771 gap to a second borrower",
    "inputs": [
     [
@@ -4226,21 +5743,21 @@
      0
     ]
    ],
-   "comment": "Why does paying early leave the shop's interest intact?",
+   "comment": "The fridge quote is close to the implied amount. Is the last few rupees just rounding?",
    "ratings": [
-    8,
-    9,
-    5,
-    10,
     7,
-    8
+    7,
+    6,
+    8,
+    7,
+    6
    ],
-   "useful": "Rate example",
-   "confusing": "Flat settlement depends on lender terms",
-   "missing": "Flat settlement reminder beside shared savings",
-   "priority": "Carry the no-rebate assumption into the payoff headline",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
-   "recommend": true,
+   "recommend": false,
    "results": [
     {
      "emi": 1697.0326816,
@@ -4292,7 +5809,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,771.",
-   "why": "seeing a ₹4,771 gap helps me question the quote"
+   "why": "Gap explanation by component affects my decision",
+   "dealer": [
+    {
+     "input": [
+      44000,
+      9000,
+      1677,
+      24,
+      0,
+      0,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 35000.0,
+      "paid": 40248.0,
+      "total": 49248.0,
+      "cost": 5248.0,
+      "interest": 5248.0,
+      "flatRate": 7.497142857142857,
+      "reducing": 13.791165004941751,
+      "implied": 34998.26,
+      "gap": -1.74,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      44000,
+      9000,
+      1415,
+      30,
+      500,
+      0,
+      7.5,
+      false
+     ],
+     "result": {
+      "principal": 35500.0,
+      "paid": 42450.0,
+      "total": 51450.0,
+      "cost": 7450.0,
+      "interest": 6950.0,
+      "flatRate": 7.830985915492958,
+      "reducing": 14.335638790548048,
+      "implied": 38598.26,
+      "gap": 3098.26,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      44000,
+      9000,
+      1249,
+      36,
+      0,
+      1000,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 35000.0,
+      "paid": 44964.0,
+      "total": 54964.0,
+      "cost": 10964.0,
+      "interest": 9964.0,
+      "flatRate": 9.48952380952381,
+      "reducing": 17.066262997363612,
+      "implied": 36705.31,
+      "gap": 1705.31,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹49,248."
   },
   {
    "id": "U035",
@@ -4394,7 +5986,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹843.",
-   "why": "I can attach the course upgrade schedule to my records"
+   "why": "I can attach the course upgrade schedule to my records",
+   "followUp": {
+    "input": [
+     99000,
+     17.25,
+     12,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 9041.0201762,
+     "total": 108492.2421143,
+     "interest": 9492.2421143,
+     "last": 9041.0201762,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 99000.0,
+     "cost": 9492.2421143,
+     "months": 12,
+     "reference": {
+      "emi": 9041.0201762,
+      "total": 108492.2421143,
+      "interest": 9492.2421143,
+      "last": 9041.0201762,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 99000.0,
+      "cost": 9492.2421143,
+      "months": 12
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": 422.69
+   }
   },
   {
    "id": "U036",
@@ -4496,7 +6126,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,294.",
-   "why": "I can attach the workstation schedule to my records"
+   "why": "I can attach the workstation schedule to my records",
+   "followUp": {
+    "input": [
+     294000,
+     17,
+     27,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 13179.849596,
+     "total": 355855.9390928,
+     "interest": 61855.9390928,
+     "last": 13179.849596,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 294000.0,
+     "cost": 61855.9390928,
+     "months": 27,
+     "reference": {
+      "emi": 13179.849596,
+      "total": 355855.9390928,
+      "interest": 61855.9390928,
+      "last": 13179.849596,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 294000.0,
+      "cost": 61855.9390928,
+      "months": 27
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": -7077.95
+   }
   },
   {
    "id": "U037",
@@ -4598,7 +6266,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹5,925. Neither models the delay.",
-   "why": "I can still price the normal repayment phase"
+   "why": "I can still price the normal repayment phase",
+   "followUp": {
+    "input": [
+     343000,
+     18.25,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 17165.4281581,
+     "total": 411970.2757937,
+     "interest": 68970.2757937,
+     "last": 17165.4281581,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 343000.0,
+     "cost": 68970.2757937,
+     "months": 24,
+     "reference": {
+      "emi": 17165.4281581,
+      "total": 411970.2757937,
+      "interest": 68970.2757937,
+      "last": 17165.4281581,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 343000.0,
+      "cost": 68970.2757937,
+      "months": 24
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": 2981.07
+   }
   },
   {
    "id": "U038",
@@ -4700,7 +6406,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹16,277.",
-   "why": "I can keep the EV charger quotes side by side"
+   "why": "I can keep the EV charger quotes side by side",
+   "followUp": {
+    "input": [
+     226000,
+     13.5,
+     9,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 26544.6767149,
+     "total": 238902.0904344,
+     "interest": 12902.0904344,
+     "last": 26544.6767149,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 226000.0,
+     "cost": 12902.0904344,
+     "months": 9,
+     "reference": {
+      "emi": 26544.6767149,
+      "total": 238902.0904344,
+      "interest": 12902.0904344,
+      "last": 26544.6767149,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 226000.0,
+      "cost": 12902.0904344,
+      "months": 9
+     },
+     "maxAbsError": 3.637978807091713e-11,
+     "passed": true
+    },
+    "costChange": -20240.44
+   }
   },
   {
    "id": "U039",
@@ -4802,7 +6546,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,435.",
-   "why": "I can type ₹1,71,000 directly"
+   "why": "I can type ₹1,71,000 directly",
+   "followUp": {
+    "input": [
+     171000,
+     12.25,
+     12,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 15213.1489456,
+     "total": 182557.7873473,
+     "interest": 11557.7873473,
+     "last": 15213.1489456,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 171000.0,
+     "cost": 11557.7873473,
+     "months": 12,
+     "reference": {
+      "emi": 15213.1489456,
+      "total": 182557.7873473,
+      "interest": 11557.7873473,
+      "last": 15213.1489456,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 171000.0,
+      "cost": 11557.7873473,
+      "months": 12
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": 719.7
+   }
   },
   {
    "id": "U040",
@@ -4904,7 +6686,45 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹2,722. A releases ₹3,59,660 after the deduction.",
-   "why": "I can check the ₹7,340 deduction before signing"
+   "why": "I can check the ₹7,340 deduction before signing",
+   "followUp": {
+    "input": [
+     367000,
+     13.5,
+     18,
+     false,
+     0,
+     0,
+     1,
+     7340
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 22636.9744345,
+     "total": 407465.5398216,
+     "interest": 40465.5398216,
+     "last": 22636.9744345,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 359660.0,
+     "cost": 47805.5398216,
+     "months": 18,
+     "reference": {
+      "emi": 22636.9744345,
+      "total": 407465.5398216,
+      "interest": 40465.5398216,
+      "last": 22636.9744345,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 359660.0,
+      "cost": 47805.5398216,
+      "months": 18
+     },
+     "maxAbsError": 1.7462298274040222e-10,
+     "passed": true
+    },
+    "costChange": 7340.0
+   }
   },
   {
    "id": "U041",
@@ -5006,7 +6826,45 @@
     }
    ],
    "decision": "B closes 12 months earlier and saves ₹55,402 before charges.",
-   "why": "I can model the first ₹86,640 windfall"
+   "why": "the monthly-only plan closes in 27 months",
+   "followUp": {
+    "input": [
+     722000,
+     11.25,
+     36,
+     false,
+     7220,
+     0,
+     3,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 23722.9236075,
+     "total": 818628.2261032,
+     "interest": 96628.2261032,
+     "last": 14112.2123077,
+     "balance": 0.0,
+     "saving": 35397.0237676,
+     "net": 722000.0,
+     "cost": 96628.2261032,
+     "months": 27,
+     "reference": {
+      "emi": 23722.9236075,
+      "total": 818628.2261032,
+      "interest": 96628.2261032,
+      "last": 14112.2123077,
+      "balance": 0.0,
+      "saving": 35397.0237676,
+      "net": 722000.0,
+      "cost": 96628.2261032,
+      "months": 27
+     },
+     "maxAbsError": 2.801243681460619e-10,
+     "passed": true
+    },
+    "costChange": 20004.55
+   }
   },
   {
    "id": "U042",
@@ -5108,7 +6966,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹22,498.",
-   "why": "the schedule gives me a final debit of ₹16890.85"
+   "why": "the schedule gives me a final debit of ₹16890.85",
+   "followUp": {
+    "input": [
+     710000,
+     16,
+     57,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 17862.3426513,
+     "total": 1018153.5311265,
+     "interest": 308153.5311265,
+     "last": 17862.3426513,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 710000.0,
+     "cost": 308153.5311265,
+     "months": 57,
+     "reference": {
+      "emi": 17862.3426513,
+      "total": 1018153.5311265,
+      "interest": 308153.5311265,
+      "last": 17862.3426513,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 710000.0,
+      "cost": 308153.5311265,
+      "months": 57
+     },
+     "maxAbsError": 5.820766091346741e-10,
+     "passed": true
+    },
+    "costChange": -17795.7
+   }
   },
   {
    "id": "U043",
@@ -5210,7 +7106,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,453.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     797000,
+     12.5,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 37703.9246637,
+     "total": 904894.1919286,
+     "interest": 107894.1919286,
+     "last": 37703.9246637,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 797000.0,
+     "cost": 107894.1919286,
+     "months": 24,
+     "reference": {
+      "emi": 37703.9246637,
+      "total": 904894.1919286,
+      "interest": 107894.1919286,
+      "last": 37703.9246637,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 797000.0,
+      "cost": 107894.1919286,
+      "months": 24
+     },
+     "maxAbsError": 2.3283064365386963e-10,
+     "passed": true
+    },
+    "costChange": 6704.35
+   }
   },
   {
    "id": "U044",
@@ -5312,7 +7246,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹35,624.",
-   "why": "seeing a ₹35,624 gap helps me question the quote"
+   "why": "seeing a ₹35,624 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     121000,
+     13.5,
+     60,
+     true,
+     1210,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 3377.9166667,
+     "total": 202675.0,
+     "interest": 81675.0,
+     "last": 806.6666667,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 121000.0,
+     "cost": 81675.0,
+     "months": 45,
+     "reference": {
+      "emi": 3377.9166667,
+      "total": 202675.0,
+      "interest": 81675.0,
+      "last": 806.6666667,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 121000.0,
+      "cost": 81675.0,
+      "months": 45
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   },
   {
    "id": "U045",
@@ -5414,7 +7386,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,865.",
-   "why": "I can track the 12 payments even without dates"
+   "why": "I can track the 12 payments even without dates",
+   "followUp": {
+    "input": [
+     328000,
+     17,
+     18,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 20772.2711791,
+     "total": 373900.8812232,
+     "interest": 45900.8812232,
+     "last": 20772.2711791,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 328000.0,
+     "cost": 45900.8812232,
+     "months": 18,
+     "reference": {
+      "emi": 20772.2711791,
+      "total": 373900.8812232,
+      "interest": 45900.8812232,
+      "last": 20772.2711791,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 328000.0,
+      "cost": 45900.8812232,
+      "months": 18
+     },
+     "maxAbsError": 7.639755494892597e-11,
+     "passed": true
+    },
+    "costChange": 14918.98
+   }
   },
   {
    "id": "U046",
@@ -5426,7 +7436,7 @@
    "experience": "frequent",
    "device": "iPhone",
    "goal": "bakery oven",
-   "issue": "F",
+   "issue": "G",
    "task": "For bakery oven, put a 2% fee on A only and compare the net payout with B. Check whether ₹5,37,040 covers the invoice",
    "inputs": [
     [
@@ -5450,19 +7460,19 @@
      0
     ]
    ],
-   "comment": "I need the full oven price credited even after documentation costs.",
+   "comment": "The oven supplier calls it a file charge. The gap alone doesn't explain that.",
    "ratings": [
-    10,
-    9,
-    6,
+    8,
+    8,
     7,
+    9,
     8,
     8
    ],
-   "useful": "Compare",
-   "confusing": "Costs differ when net proceeds differ",
-   "missing": "Equal-net comparison warning",
-   "priority": "Flag unequal payouts next to lowest cost",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
    "recommend": true,
    "results": [
@@ -5516,7 +7526,82 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹8,606. A releases ₹5,37,040 after the deduction.",
-   "why": "I can check the ₹10,960 deduction before signing"
+   "why": "I can check the bakery oven outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      685000,
+      137000,
+      63971,
+      9,
+      0,
+      0,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 548000.0,
+      "paid": 575739.0,
+      "total": 712739.0,
+      "cost": 27739.0,
+      "interest": 27739.0,
+      "flatRate": 6.749148418491484,
+      "reducing": 11.98955954646911,
+      "implied": 547996.67,
+      "gap": -3.33,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      685000,
+      137000,
+      40072,
+      15,
+      500,
+      0,
+      6.75,
+      false
+     ],
+     "result": {
+      "principal": 548500.0,
+      "paid": 601080.0,
+      "total": 738080.0,
+      "cost": 53080.0,
+      "interest": 52580.0,
+      "flatRate": 7.668915223336372,
+      "reducing": 14.000477093372623,
+      "implied": 574872.21,
+      "gap": 26372.21,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      685000,
+      137000,
+      30091,
+      21,
+      0,
+      1000,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 548000.0,
+      "paid": 631911.0,
+      "total": 769911.0,
+      "cost": 84911.0,
+      "interest": 83911.0,
+      "flatRate": 8.749843587069865,
+      "reducing": 15.998847220151104,
+      "implied": 565152.38,
+      "gap": 17152.38,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹7,12,739."
   },
   {
    "id": "U047",
@@ -5618,7 +7703,45 @@
     }
    ],
    "decision": "B closes 4 months earlier and saves ₹11,027 before charges.",
-   "why": "Multiple one-time events matters for my textile stock decision"
+   "why": "Multiple one-time events matters for my textile stock decision",
+   "followUp": {
+    "input": [
+     480000,
+     9.5,
+     18,
+     false,
+     4800,
+     0,
+     3,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 28717.0157284,
+     "total": 511498.4978739,
+     "interest": 31498.4978739,
+     "last": 8743.2619483,
+     "balance": 0.0,
+     "saving": 5407.7852369,
+     "net": 480000.0,
+     "cost": 31498.4978739,
+     "months": 16,
+     "reference": {
+      "emi": 28717.0157284,
+      "total": 511498.4978739,
+      "interest": 31498.4978739,
+      "last": 8743.2619483,
+      "balance": -0.0,
+      "saving": 5407.7852369,
+      "net": 480000.0,
+      "cost": 31498.4978739,
+      "months": 16
+     },
+     "maxAbsError": 1.0459189070388675e-10,
+     "passed": true
+    },
+    "costChange": 5619.41
+   }
   },
   {
    "id": "U048",
@@ -5630,7 +7753,7 @@
    "experience": "frequent",
    "device": "Android",
    "goal": "printing press",
-   "issue": "E",
+   "issue": "J",
    "task": "For printing press, export both quotes and identify them without opening both files. Distinguish the 13.5% document from the 14.5% document",
    "inputs": [
     [
@@ -5654,21 +7777,21 @@
      0
     ]
    ],
-   "comment": "My accountant needs the press model beside the figures.",
+   "comment": "I need the press quote next to my supplier name when I reopen this.",
    "ratings": [
-    8,
-    8,
     7,
-    9,
     8,
-    8
+    6,
+    8,
+    6,
+    7
    ],
-   "useful": "Exports",
-   "confusing": "Documents lose deal identity",
-   "missing": "Optional reference inside files",
-   "priority": "Include a consented label in filenames and headers",
+   "useful": "Dealer quotes",
+   "confusing": "Dealer drafts disappear on reload",
+   "missing": "Opt-in quote retention",
+   "priority": "Offer a named local copy with explicit consent outside private mode",
    "reuse": true,
-   "recommend": true,
+   "recommend": false,
    "results": [
     {
      "emi": 80775.9287417,
@@ -5720,7 +7843,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹5,093.",
-   "why": "I can attach the printing press schedule to my records"
+   "why": "I can check the printing press outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      1128000,
+      226000,
+      80240,
+      12,
+      0,
+      0,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 902000.0,
+      "paid": 962880.0,
+      "total": 1188880.0,
+      "cost": 60880.0,
+      "interest": 60880.0,
+      "flatRate": 6.749445676274945,
+      "reducing": 12.233099141631351,
+      "implied": 901995.32,
+      "gap": -4.68,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      1128000,
+      226000,
+      55937,
+      18,
+      500,
+      0,
+      6.75,
+      false
+     ],
+     "result": {
+      "principal": 902500.0,
+      "paid": 1006866.0,
+      "total": 1232866.0,
+      "cost": 104866.0,
+      "interest": 104366.0,
+      "flatRate": 7.709399815327793,
+      "reducing": 14.13841702679836,
+      "implied": 955021.12,
+      "gap": 52521.12,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      1128000,
+      226000,
+      44160,
+      24,
+      0,
+      1000,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 902000.0,
+      "paid": 1059840.0,
+      "total": 1286840.0,
+      "cost": 158840.0,
+      "interest": 157840.0,
+      "flatRate": 8.749445676274945,
+      "reducing": 15.989034779523388,
+      "implied": 933779.74,
+      "gap": 31779.74,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹11,88,880."
   },
   {
    "id": "U049",
@@ -5822,7 +8020,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹82,039.",
-   "why": "seeing a ₹82,039 gap helps me question the quote"
+   "why": "seeing a ₹82,039 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     745000,
+     9.5,
+     30,
+     true,
+     7450,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 30731.25,
+     "total": 921937.5,
+     "interest": 176937.5,
+     "last": 5587.5,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 745000.0,
+     "cost": 176937.5,
+     "months": 25,
+     "reference": {
+      "emi": 30731.25,
+      "total": 921937.5,
+      "interest": 176937.5,
+      "last": 5587.5,
+      "balance": -0.0,
+      "saving": 0.0,
+      "net": 745000.0,
+      "cost": 176937.5,
+      "months": 25
+     },
+     "maxAbsError": 1.8189894035458565e-10,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   },
   {
    "id": "U050",
@@ -5924,7 +8160,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹5,476.",
-   "why": "I can type ₹13,20,000 directly"
+   "why": "I can type ₹13,20,000 directly",
+   "followUp": {
+    "input": [
+     1320000,
+     10.5,
+     15,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 94285.1838427,
+     "total": 1414277.7576412,
+     "interest": 94277.7576412,
+     "last": 94285.1838427,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 1320000.0,
+     "cost": 94277.7576412,
+     "months": 15,
+     "reference": {
+      "emi": 94285.1838427,
+      "total": 1414277.7576412,
+      "interest": 94277.7576412,
+      "last": 94285.1838427,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 1320000.0,
+      "cost": 94277.7576412,
+      "months": 15
+     },
+     "maxAbsError": 3.637978807091713e-10,
+     "passed": true
+    },
+    "costChange": -18154.56
+   }
   },
   {
    "id": "U051",
@@ -5936,7 +8210,7 @@
    "experience": "new",
    "device": "Android",
    "goal": "dairy chiller",
-   "issue": "M",
+   "issue": "G",
    "task": "For dairy chiller, check month one against a proposed six-month deferral. Mark where a six-month wait would change the first ₹5,444 debit",
    "inputs": [
     [
@@ -5960,19 +8234,19 @@
      0
     ]
    ],
-   "comment": "Collections only begin after installation.",
+   "comment": "My chiller payments start after installation. That could explain a mismatch.",
    "ratings": [
-    8,
+    6,
     7,
+    5,
     7,
     6,
-    9,
-    6
+    5
    ],
-   "useful": "Schedule",
-   "confusing": "Immediate repayment assumption",
-   "missing": "Deferred or staged disbursal model",
-   "priority": "State full disbursal and normal first period immediately, research exceptions",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": false,
    "recommend": false,
    "results": [
@@ -6026,7 +8300,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,133. Neither models the delay.",
-   "why": "Deferred or staged disbursal model matters for my dairy chiller decision"
+   "why": "Gap explanation by component affects my decision",
+   "dealer": [
+    {
+     "input": [
+      114000,
+      23000,
+      5416,
+      18,
+      0,
+      0,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 91000.0,
+      "paid": 97488.0,
+      "total": 120488.0,
+      "cost": 6488.0,
+      "interest": 6488.0,
+      "flatRate": 4.753113553113553,
+      "reducing": 8.822830527286968,
+      "implied": 91003.97,
+      "gap": 3.97,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      114000,
+      23000,
+      4228,
+      24,
+      500,
+      0,
+      4.75,
+      false
+     ],
+     "result": {
+      "principal": 91500.0,
+      "paid": 101472.0,
+      "total": 124472.0,
+      "cost": 10472.0,
+      "interest": 9972.0,
+      "flatRate": 5.449180327868852,
+      "reducing": 10.135844265876214,
+      "implied": 96618.99,
+      "gap": 5118.99,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      114000,
+      23000,
+      3545,
+      30,
+      0,
+      1000,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 91000.0,
+      "paid": 106350.0,
+      "total": 130350.0,
+      "cost": 16350.0,
+      "interest": 15350.0,
+      "flatRate": 6.747252747252747,
+      "reducing": 12.440075185713404,
+      "implied": 95061.45,
+      "gap": 4061.45,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹1,20,488."
   },
   {
    "id": "U052",
@@ -6128,7 +8477,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹97,749.",
-   "why": "I can keep the clinic fitout quotes side by side"
+   "why": "I can keep the clinic fitout quotes side by side",
+   "followUp": {
+    "input": [
+     1340000,
+     12,
+     57,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 30956.0896699,
+     "total": 1764497.1111832,
+     "interest": 424497.1111832,
+     "last": 30956.0896699,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 1340000.0,
+     "cost": 424497.1111832,
+     "months": 57,
+     "reference": {
+      "emi": 30956.0896699,
+      "total": 1764497.1111832,
+      "interest": 424497.1111832,
+      "last": 30956.0896699,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 1340000.0,
+      "cost": 424497.1111832,
+      "months": 57
+     },
+     "maxAbsError": 2.6193447411060333e-10,
+     "passed": true
+    },
+    "costChange": -121705.46
+   }
   },
   {
    "id": "U053",
@@ -6230,7 +8617,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹612.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     286000,
+     13.25,
+     9,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 33557.8587785,
+     "total": 302020.7290065,
+     "interest": 16020.7290065,
+     "last": 33557.8587785,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 286000.0,
+     "cost": 16020.7290065,
+     "months": 9,
+     "reference": {
+      "emi": 33557.8587785,
+      "total": 302020.7290065,
+      "interest": 16020.7290065,
+      "last": 33557.8587785,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 286000.0,
+      "cost": 16020.7290065,
+      "months": 9
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": 919.11
+   }
   },
   {
    "id": "U054",
@@ -6332,7 +8757,45 @@
     }
    ],
    "decision": "B closes 27 months earlier and saves ₹1,86,756 before charges.",
-   "why": "I can model the first ₹1,41,360 windfall"
+   "why": "the monthly-only plan closes in 38 months",
+   "followUp": {
+    "input": [
+     1178000,
+     11.25,
+     60,
+     false,
+     11780,
+     0,
+     7,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 25759.6886692,
+     "total": 1401672.6193313,
+     "interest": 223672.6193313,
+     "last": 12704.1385705,
+     "balance": 0.0,
+     "saving": 143908.7008213,
+     "net": 1178000.0,
+     "cost": 223672.6193313,
+     "months": 38,
+     "reference": {
+      "emi": 25759.6886692,
+      "total": 1401672.6193313,
+      "interest": 223672.6193313,
+      "last": 12704.1385705,
+      "balance": 0.0,
+      "saving": 143908.7008213,
+      "net": 1178000.0,
+      "cost": 223672.6193313,
+      "months": 38
+     },
+     "maxAbsError": 8.36735125631094e-10,
+     "passed": true
+    },
+    "costChange": 42847.77
+   }
   },
   {
    "id": "U055",
@@ -6434,7 +8897,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹6,807.",
-   "why": "I can track the 18 payments even without dates"
+   "why": "I can track the 18 payments even without dates",
+   "followUp": {
+    "input": [
+     815000,
+     12.25,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 38460.0988927,
+     "total": 923042.373425,
+     "interest": 108042.373425,
+     "last": 38460.0988927,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 815000.0,
+     "cost": 108042.373425,
+     "months": 24,
+     "reference": {
+      "emi": 38460.0988927,
+      "total": 923042.373425,
+      "interest": 108042.373425,
+      "last": 38460.0988927,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 815000.0,
+      "cost": 108042.373425,
+      "months": 24
+     },
+     "maxAbsError": 1.418811734765768e-10,
+     "passed": true
+    },
+    "costChange": 26731.15
+   }
   },
   {
    "id": "U056",
@@ -6536,7 +9037,45 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹463. A releases ₹1,47,000 after the deduction.",
-   "why": "I can check the ₹3,000 deduction before signing"
+   "why": "I can check the ₹3,000 deduction before signing",
+   "followUp": {
+    "input": [
+     150000,
+     15,
+     12,
+     false,
+     0,
+     0,
+     1,
+     3000
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 13538.7468518,
+     "total": 162464.9622213,
+     "interest": 12464.9622213,
+     "last": 13538.7468518,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 147000.0,
+     "cost": 15464.9622213,
+     "months": 12,
+     "reference": {
+      "emi": 13538.7468518,
+      "total": 162464.9622213,
+      "interest": 12464.9622213,
+      "last": 13538.7468518,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 147000.0,
+      "cost": 15464.9622213,
+      "months": 12
+     },
+     "maxAbsError": 1.6370904631912708e-11,
+     "passed": true
+    },
+    "costChange": 3000.0
+   }
   },
   {
    "id": "U057",
@@ -6638,7 +9177,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹19,816.",
-   "why": "I can keep the medical travel quotes side by side"
+   "why": "I can keep the medical travel quotes side by side",
+   "followUp": {
+    "input": [
+     259000,
+     14.25,
+     42,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 7867.5817077,
+     "total": 330438.4317225,
+     "interest": 71438.4317225,
+     "last": 7867.5817077,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 259000.0,
+     "cost": 71438.4317225,
+     "months": 42,
+     "reference": {
+      "emi": 7867.5817077,
+      "total": 330438.4317225,
+      "interest": 71438.4317225,
+      "last": 7867.5817077,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 259000.0,
+      "cost": 71438.4317225,
+      "months": 42
+     },
+     "maxAbsError": 5.820766091346741e-11,
+     "passed": true
+    },
+    "costChange": 4021.35
+   }
   },
   {
    "id": "U058",
@@ -6740,7 +9317,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,991.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     349000,
+     16,
+     21,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 19163.9848273,
+     "total": 402443.6813728,
+     "interest": 53443.6813728,
+     "last": 19163.9848273,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 349000.0,
+     "cost": 53443.6813728,
+     "months": 21,
+     "reference": {
+      "emi": 19163.9848273,
+      "total": 402443.6813728,
+      "interest": 53443.6813728,
+      "last": 19163.9848273,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 349000.0,
+      "cost": 53443.6813728,
+      "months": 21
+     },
+     "maxAbsError": 1.0186340659856796e-10,
+     "passed": true
+    },
+    "costChange": -7671.33
+   }
   },
   {
    "id": "U059",
@@ -6842,7 +9457,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹15,413.",
-   "why": "the schedule gives me a final debit of ₹11152.33"
+   "why": "the schedule gives me a final debit of ₹11152.33",
+   "followUp": {
+    "input": [
+     510000,
+     13.0,
+     60,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 11604.0672526,
+     "total": 696244.0351533,
+     "interest": 186244.0351533,
+     "last": 11604.0672526,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 510000.0,
+     "cost": 186244.0351533,
+     "months": 60,
+     "reference": {
+      "emi": 11604.0672526,
+      "total": 696244.0351533,
+      "interest": 186244.0351533,
+      "last": 11604.0672526,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 510000.0,
+      "cost": 186244.0351533,
+      "months": 60
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": 11691.83
+   }
   },
   {
    "id": "U060",
@@ -6944,7 +9597,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹15,081.",
-   "why": "seeing a ₹15,081 gap helps me question the quote"
+   "why": "seeing a ₹15,081 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     163000,
+     10,
+     24,
+     true,
+     1630,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 8150.0,
+     "total": 195600.0,
+     "interest": 32600.0,
+     "last": 9780.0,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 163000.0,
+     "cost": 32600.0,
+     "months": 20,
+     "reference": {
+      "emi": 8150.0,
+      "total": 195600.0,
+      "interest": 32600.0,
+      "last": 9780.0,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 163000.0,
+      "cost": 32600.0,
+      "months": 20
+     },
+     "maxAbsError": 1.8189894035458565e-11,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   },
   {
    "id": "U061",
@@ -7046,7 +9737,45 @@
     }
    ],
    "decision": "B closes 6 months earlier and saves ₹3,254 before charges.",
-   "why": "I can model the first ₹12,600 windfall"
+   "why": "the monthly-only plan closes in 20 months",
+   "followUp": {
+    "input": [
+     105000,
+     9.5,
+     24,
+     false,
+     1050,
+     0,
+     7,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 4821.0217638,
+     "total": 113671.8337893,
+     "interest": 8671.8337893,
+     "last": 2122.4202764,
+     "balance": 0.0,
+     "saving": 2032.6885427,
+     "net": 105000.0,
+     "cost": 8671.8337893,
+     "months": 20,
+     "reference": {
+      "emi": 4821.0217638,
+      "total": 113671.8337893,
+      "interest": 8671.8337893,
+      "last": 2122.4202764,
+      "balance": 0.0,
+      "saving": 2032.6885427,
+      "net": 105000.0,
+      "cost": 8671.8337893,
+      "months": 20
+     },
+     "maxAbsError": 2.637534635141492e-11,
+     "passed": true
+    },
+    "costChange": 1221.05
+   }
   },
   {
    "id": "U062",
@@ -7148,7 +9877,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹1,828.",
-   "why": "I can type ₹74,000 directly"
+   "why": "I can type ₹74,000 directly",
+   "followUp": {
+    "input": [
+     74000,
+     17,
+     45,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 2235.1679982,
+     "total": 100582.5599205,
+     "interest": 26582.5599205,
+     "last": 2235.1679982,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 74000.0,
+     "cost": 26582.5599205,
+     "months": 45,
+     "reference": {
+      "emi": 2235.1679982,
+      "total": 100582.5599205,
+      "interest": 26582.5599205,
+      "last": 2235.1679982,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 74000.0,
+      "cost": 26582.5599205,
+      "months": 45
+     },
+     "maxAbsError": 4.3655745685100555e-11,
+     "passed": true
+    },
+    "costChange": -1910.55
+   }
   },
   {
    "id": "U063",
@@ -7250,7 +10017,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,509.",
-   "why": "I can track the 30 payments even without dates"
+   "why": "I can track the 30 payments even without dates",
+   "followUp": {
+    "input": [
+     504000,
+     10,
+     36,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 16262.6623457,
+     "total": 585455.844445,
+     "interest": 81455.844445,
+     "last": 16262.6623457,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 504000.0,
+     "cost": 81455.844445,
+     "months": 36,
+     "reference": {
+      "emi": 16262.6623457,
+      "total": 585455.844445,
+      "interest": 81455.844445,
+      "last": 16262.6623457,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 504000.0,
+      "cost": 81455.844445,
+      "months": 36
+     },
+     "maxAbsError": 2.3283064365386963e-10,
+     "passed": true
+    },
+    "costChange": 13747.32
+   }
   },
   {
    "id": "U064",
@@ -7352,7 +10157,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹5,020.",
-   "why": "I can attach the legal costs schedule to my records"
+   "why": "I can attach the legal costs schedule to my records",
+   "followUp": {
+    "input": [
+     142000,
+     12.75,
+     45,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 3986.2378341,
+     "total": 179380.7025347,
+     "interest": 37380.7025347,
+     "last": 3986.2378341,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 142000.0,
+     "cost": 37380.7025347,
+     "months": 45,
+     "reference": {
+      "emi": 3986.2378341,
+      "total": 179380.7025347,
+      "interest": 37380.7025347,
+      "last": 3986.2378341,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 142000.0,
+      "cost": 37380.7025347,
+      "months": 45
+     },
+     "maxAbsError": 3.001332515850663e-11,
+     "passed": true
+    },
+    "costChange": -2630.9
+   }
   },
   {
    "id": "U065",
@@ -7454,7 +10297,45 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹3,525. A releases ₹2,40,100 after the deduction.",
-   "why": "I can check the ₹4,900 deduction before signing"
+   "why": "I can check the ₹4,900 deduction before signing",
+   "followUp": {
+    "input": [
+     245000,
+     12.5,
+     24,
+     false,
+     0,
+     0,
+     1,
+     4900
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 11590.2905177,
+     "total": 278166.9724247,
+     "interest": 33166.9724247,
+     "last": 11590.2905177,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 240100.0,
+     "cost": 38066.9724247,
+     "months": 24,
+     "reference": {
+      "emi": 11590.2905177,
+      "total": 278166.9724247,
+      "interest": 33166.9724247,
+      "last": 11590.2905177,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 240100.0,
+      "cost": 38066.9724247,
+      "months": 24
+     },
+     "maxAbsError": 4.001776687800884e-11,
+     "passed": true
+    },
+    "costChange": 4900.0
+   }
   },
   {
    "id": "U066",
@@ -7556,7 +10437,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹2,67,983.",
-   "why": "I can keep the first flat quotes side by side"
+   "why": "I can keep the first flat quotes side by side",
+   "followUp": {
+    "input": [
+     3500000,
+     9,
+     237,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 31633.5677866,
+     "total": 7497155.5654159,
+     "interest": 3997155.5654159,
+     "last": 31633.5677866,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 3500000.0,
+     "cost": 3997155.5654159,
+     "months": 237,
+     "reference": {
+      "emi": 31633.5677866,
+      "total": 7497155.5654159,
+      "interest": 3997155.5654159,
+      "last": 31633.5677866,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 3500000.0,
+      "cost": 3997155.5654159,
+      "months": 237
+     },
+     "maxAbsError": 7.450580596923828e-09,
+     "passed": true
+    },
+    "costChange": -60542.46
+   }
   },
   {
    "id": "U067",
@@ -7658,7 +10577,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹5,68,678.",
-   "why": "I can track the 180 payments even without dates"
+   "why": "I can track the 180 payments even without dates",
+   "followUp": {
+    "input": [
+     5390000,
+     9,
+     186,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 53837.2924819,
+     "total": 10013736.4016426,
+     "interest": 4623736.4016427,
+     "last": 53837.2924819,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 5390000.0,
+     "cost": 4623736.4016427,
+     "months": 186,
+     "reference": {
+      "emi": 53837.2924819,
+      "total": 10013736.4016427,
+      "interest": 4623736.4016427,
+      "last": 53837.2924819,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 5390000.0,
+      "cost": 4623736.4016427,
+      "months": 186
+     },
+     "maxAbsError": 9.313225746154785e-09,
+     "passed": true
+    },
+    "costChange": 173322.0
+   }
   },
   {
    "id": "U068",
@@ -7760,7 +10717,45 @@
     }
    ],
    "decision": "B closes 73 months earlier and saves ₹9,55,733 before charges.",
-   "why": "I can model the first ₹3,63,120 windfall"
+   "why": "the monthly-only plan closes in 54 months",
+   "followUp": {
+    "input": [
+     3026000,
+     8.25,
+     120,
+     false,
+     30260,
+     0,
+     5,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 37114.6843518,
+     "total": 3631498.8269583,
+     "interest": 605498.8269583,
+     "last": 60640.5563145,
+     "balance": 0.0,
+     "saving": 822263.295254,
+     "net": 3026000.0,
+     "cost": 605498.8269583,
+     "months": 54,
+     "reference": {
+      "emi": 37114.6843518,
+      "total": 3631498.8269583,
+      "interest": 605498.8269583,
+      "last": 60640.5563145,
+      "balance": 0.0,
+      "saving": 822263.295254,
+      "net": 3026000.0,
+      "cost": 605498.8269583,
+      "months": 54
+     },
+     "maxAbsError": 2.1245796233415604e-09,
+     "passed": true
+    },
+    "costChange": 133469.98
+   }
   },
   {
    "id": "U069",
@@ -7862,7 +10857,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹7,58,298. Neither models the delay.",
-   "why": "Deferred or staged disbursal model matters for my construction decision"
+   "why": "Deferred or staged disbursal model matters for my construction decision",
+   "followUp": {
+    "input": [
+     7134000,
+     10.0,
+     180,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 76662.3290973,
+     "total": 13799219.2375135,
+     "interest": 6665219.2375135,
+     "last": 76662.3290973,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 7134000.0,
+     "cost": 6665219.2375135,
+     "months": 180,
+     "reference": {
+      "emi": 76662.3290973,
+      "total": 13799219.2375135,
+      "interest": 6665219.2375135,
+      "last": 76662.3290973,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 7134000.0,
+      "cost": 6665219.2375135,
+      "months": 180
+     },
+     "maxAbsError": 1.862645149230957e-09,
+     "passed": true
+    },
+    "costChange": 583155.21
+   }
   },
   {
    "id": "U070",
@@ -7964,7 +10997,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,91,586.",
-   "why": "the schedule gives me a final debit of ₹50049.60"
+   "why": "the schedule gives me a final debit of ₹50049.60",
+   "followUp": {
+    "input": [
+     3951000,
+     10.5,
+     117,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 54089.2894803,
+     "total": 6328446.8691973,
+     "interest": 2377446.8691973,
+     "last": 54089.2894803,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 3951000.0,
+     "cost": 2377446.8691973,
+     "months": 117,
+     "reference": {
+      "emi": 54089.2894803,
+      "total": 6328446.8691973,
+      "interest": 2377446.8691973,
+      "last": 54089.2894803,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 3951000.0,
+      "cost": 2377446.8691973,
+      "months": 117
+     },
+     "maxAbsError": 1.862645149230957e-09,
+     "passed": true
+    },
+    "costChange": -69091.2
+   }
   },
   {
    "id": "U071",
@@ -8066,7 +11137,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,79,097.",
-   "why": "I can attach the apartment schedule to my records"
+   "why": "I can attach the apartment schedule to my records",
+   "followUp": {
+    "input": [
+     3720000,
+     9.75,
+     300,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 33150.3120561,
+     "total": 9945093.6168341,
+     "interest": 6225093.6168341,
+     "last": 33150.3120561,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 3720000.0,
+     "cost": 6225093.6168341,
+     "months": 300,
+     "reference": {
+      "emi": 33150.3120561,
+      "total": 9945093.6168341,
+      "interest": 6225093.6168341,
+      "last": 33150.3120561,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 3720000.0,
+      "cost": 6225093.6168341,
+      "months": 300
+     },
+     "maxAbsError": 2.421438694000244e-08,
+     "passed": true
+    },
+    "costChange": 579662.2
+   }
   },
   {
    "id": "U072",
@@ -8168,7 +11277,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,50,650. A releases ₹56,63,420 after the deduction.",
-   "why": "I can check the ₹1,15,580 deduction before signing"
+   "why": "I can check the ₹1,15,580 deduction before signing",
+   "followUp": {
+    "input": [
+     5779000,
+     10,
+     120,
+     false,
+     0,
+     0,
+     1,
+     115580
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 76369.910844,
+     "total": 9164389.3012764,
+     "interest": 3385389.3012764,
+     "last": 76369.910844,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 5663420.0,
+     "cost": 3500969.3012764,
+     "months": 120,
+     "reference": {
+      "emi": 76369.910844,
+      "total": 9164389.3012764,
+      "interest": 3385389.3012764,
+      "last": 76369.910844,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 5663420.0,
+      "cost": 3500969.3012764,
+      "months": 120
+     },
+     "maxAbsError": 1.469743438065052e-09,
+     "passed": true
+    },
+    "costChange": 115580.0
+   }
   },
   {
    "id": "U073",
@@ -8270,7 +11417,45 @@
     }
    ],
    "decision": "B closes 126 months earlier and saves ₹37,37,308 before charges.",
-   "why": "I can model the first ₹7,67,880 windfall"
+   "why": "the monthly-only plan closes in 63 months",
+   "followUp": {
+    "input": [
+     6399000,
+     8.5,
+     180,
+     false,
+     63990,
+     0,
+     7,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 63013.4843117,
+     "total": 7943072.9425999,
+     "interest": 1544072.9425999,
+     "last": 68856.9152771,
+     "balance": 0.0,
+     "saving": 3399354.2334986,
+     "net": 6399000.0,
+     "cost": 1544072.9425999,
+     "months": 63,
+     "reference": {
+      "emi": 63013.4843117,
+      "total": 7943072.9425999,
+      "interest": 1544072.9425999,
+      "last": 68856.9152771,
+      "balance": 0.0,
+      "saving": 3399354.2334986,
+      "net": 6399000.0,
+      "cost": 1544072.9425999,
+      "months": 63
+     },
+     "maxAbsError": 2.7939677238464355e-09,
+     "passed": true
+    },
+    "costChange": 337954.04
+   }
   },
   {
    "id": "U074",
@@ -8372,7 +11557,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹11,49,834.",
-   "why": "seeing a ₹11,49,834 gap helps me question the quote"
+   "why": "seeing a ₹11,49,834 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     2193000,
+     9,
+     180,
+     true,
+     21930,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 28630.8333333,
+     "total": 5153550.0,
+     "interest": 2960550.0,
+     "last": 46905.8333333,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 2193000.0,
+     "cost": 2960550.0,
+     "months": 102,
+     "reference": {
+      "emi": 28630.8333333,
+      "total": 5153550.0,
+      "interest": 2960550.0,
+      "last": 46905.8333333,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 2193000.0,
+      "cost": 2960550.0,
+      "months": 102
+     },
+     "maxAbsError": 3.725290298461914e-09,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   },
   {
    "id": "U075",
@@ -8474,7 +11697,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,84,465.",
-   "why": "I can track the 180 payments even without dates"
+   "why": "I can track the 180 payments even without dates",
+   "followUp": {
+    "input": [
+     2995000,
+     10,
+     186,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 31738.0813948,
+     "total": 5903283.1394375,
+     "interest": 2908283.1394375,
+     "last": 31738.0813948,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 2995000.0,
+     "cost": 2908283.1394375,
+     "months": 186,
+     "reference": {
+      "emi": 31738.0813948,
+      "total": 5903283.1394375,
+      "interest": 2908283.1394375,
+      "last": 31738.0813948,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 2995000.0,
+      "cost": 2908283.1394375,
+      "months": 186
+     },
+     "maxAbsError": 1.0244548320770264e-08,
+     "passed": true
+    },
+    "costChange": 110086.95
+   }
   },
   {
    "id": "U076",
@@ -8510,21 +11771,21 @@
      0
     ]
    ],
-   "comment": "A larger deposit makes the loan smaller. What about the cash I put in?",
+   "comment": "My hatchback deposit changes with the trim. One shared entry slows me down.",
    "ratings": [
-    6,
-    8,
-    6,
-    6,
     7,
-    6
+    8,
+    7,
+    9,
+    7,
+    8
    ],
-   "useful": "Compare",
-   "confusing": "Deposits outside the loan total",
-   "missing": "Deposit line",
-   "priority": "Separate initial cash from financed costs",
-   "reuse": false,
-   "recommend": false,
+   "useful": "Dealer quotes",
+   "confusing": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "priority": "Allow different deposits on the same cash price and compare full outlays",
+   "reuse": true,
+   "recommend": true,
    "results": [
     {
      "emi": 20098.5093367,
@@ -8576,7 +11837,82 @@
     }
    ],
    "decision": "B needs ₹80,000 more upfront. With that deposit the overall outlay falls by ₹16,473.",
-   "why": "Deposit line matters for my hatchback decision"
+   "why": "I can check the hatchback outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      1000000,
+      200000,
+      19833,
+      48,
+      0,
+      0,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 800000.0,
+      "paid": 951984.0,
+      "total": 1151984.0,
+      "cost": 151984.0,
+      "interest": 151984.0,
+      "flatRate": 4.7495,
+      "reducing": 8.802250147768437,
+      "implied": 799986.55,
+      "gap": -13.45,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      1000000,
+      200000,
+      18648,
+      54,
+      500,
+      0,
+      4.75,
+      false
+     ],
+     "result": {
+      "principal": 800500.0,
+      "paid": 1006992.0,
+      "total": 1206992.0,
+      "cost": 206992.0,
+      "interest": 206492.0,
+      "flatRate": 5.732306197515442,
+      "reducing": 10.457556237425914,
+      "implied": 905039.41,
+      "gap": 104539.41,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      1000000,
+      200000,
+      17833,
+      60,
+      0,
+      1000,
+      4.75,
+      true
+     ],
+     "result": {
+      "principal": 800000.0,
+      "paid": 1069980.0,
+      "total": 1270980.0,
+      "cost": 270980.0,
+      "interest": 269980.0,
+      "flatRate": 6.7495,
+      "reducing": 12.092560870359637,
+      "implied": 864630.3,
+      "gap": 64630.3,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹11,51,984."
   },
   {
    "id": "U077",
@@ -8612,21 +11948,21 @@
      0
     ]
    ],
-   "comment": "I had to subtract my trade-in myself.",
+   "comment": "One bike shop offers more for my trade-in. Changing the deposit changes both deals.",
    "ratings": [
     7,
-    8,
-    6,
     7,
-    6,
+    7,
+    8,
+    7,
     7
    ],
-   "useful": "Compare",
-   "confusing": "Deposits outside the loan total",
-   "missing": "Deposit line",
-   "priority": "Separate initial cash from financed costs",
+   "useful": "Dealer quotes",
+   "confusing": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "priority": "Allow different deposits on the same cash price and compare full outlays",
    "reuse": true,
-   "recommend": false,
+   "recommend": true,
    "results": [
     {
      "emi": 9503.066405,
@@ -8678,7 +12014,82 @@
     }
    ],
    "decision": "B needs ₹41,300 more upfront. With that deposit the overall outlay falls by ₹15,718.",
-   "why": "I can isolate ₹15,718 of interest savings"
+   "why": "I can check the motorcycle outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      516000,
+      103000,
+      9206,
+      60,
+      0,
+      0,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 413000.0,
+      "paid": 552360.0,
+      "total": 655360.0,
+      "cost": 139360.0,
+      "interest": 139360.0,
+      "flatRate": 6.74866828087167,
+      "reducing": 12.091190944012043,
+      "implied": 412979.44,
+      "gap": -20.56,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      516000,
+      103000,
+      8925,
+      66,
+      500,
+      0,
+      6.75,
+      false
+     ],
+     "result": {
+      "principal": 413500.0,
+      "paid": 589050.0,
+      "total": 692050.0,
+      "cost": 176050.0,
+      "interest": 175550.0,
+      "flatRate": 7.719028251071782,
+      "reducing": 13.56962088569,
+      "implied": 490931.39,
+      "gap": 77431.39,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      516000,
+      103000,
+      8748,
+      72,
+      0,
+      1000,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 413000.0,
+      "paid": 629856.0,
+      "total": 733856.0,
+      "cost": 217856.0,
+      "interest": 216856.0,
+      "flatRate": 8.751251008878127,
+      "reducing": 15.067335567635157,
+      "implied": 448296.09,
+      "gap": 35296.09,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹6,55,360."
   },
   {
    "id": "U078",
@@ -8690,7 +12101,7 @@
    "experience": "frequent",
    "device": "Desktop then Android",
    "goal": "moped",
-   "issue": "T",
+   "issue": "G",
    "task": "For moped, read the example and check flat early settlement assumptions. Explain the ₹22,107 gap to a second borrower",
    "inputs": [
     [
@@ -8714,19 +12125,19 @@
      0
     ]
    ],
-   "comment": "The worked example helps me question the showroom rate.",
+   "comment": "The moped rate looked tiny. Seeing total rupees beside it helped.",
    "ratings": [
-    9,
     7,
-    6,
-    9,
     8,
+    6,
+    8,
+    7,
     8
    ],
-   "useful": "Rate example",
-   "confusing": "Flat settlement depends on lender terms",
-   "missing": "Flat settlement reminder beside shared savings",
-   "priority": "Carry the no-rebate assumption into the payoff headline",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
    "recommend": true,
    "results": [
@@ -8780,7 +12191,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹22,107.",
-   "why": "seeing a ₹22,107 gap helps me question the quote"
+   "why": "I can check the moped outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      104700,
+      21000,
+      2267,
+      48,
+      0,
+      0,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 83700.0,
+      "paid": 108816.0,
+      "total": 129816.0,
+      "cost": 25116.0,
+      "interest": 25116.0,
+      "flatRate": 7.50179211469534,
+      "reducing": 13.517040778204107,
+      "implied": 83704.62,
+      "gap": 4.62,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      104700,
+      21000,
+      2143,
+      54,
+      500,
+      0,
+      7.5,
+      false
+     ],
+     "result": {
+      "principal": 84200.0,
+      "paid": 115722.0,
+      "total": 136722.0,
+      "cost": 32022.0,
+      "interest": 31522.0,
+      "flatRate": 8.319345473739773,
+      "reducing": 14.754835619364961,
+      "implied": 97960.19,
+      "gap": 13760.19,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      104700,
+      21000,
+      2058,
+      60,
+      0,
+      1000,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 83700.0,
+      "paid": 123480.0,
+      "total": 145480.0,
+      "cost": 40780.0,
+      "interest": 39780.0,
+      "flatRate": 9.505376344086022,
+      "reducing": 16.506159538117746,
+      "implied": 89803.64,
+      "gap": 6103.64,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹1,29,816."
   },
   {
    "id": "U079",
@@ -8816,19 +12302,19 @@
      0
     ]
    ],
-   "comment": "I want to hold the vehicle price steady while changing the deposit.",
+   "comment": "I'd keep the van price fixed and put the two advances side by side.",
    "ratings": [
-    8,
-    9,
-    5,
     7,
     8,
+    6,
+    8,
+    7,
     7
    ],
-   "useful": "Compare",
-   "confusing": "Deposits outside the loan total",
-   "missing": "Deposit line",
-   "priority": "Separate initial cash from financed costs",
+   "useful": "Dealer quotes",
+   "confusing": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "priority": "Allow different deposits on the same cash price and compare full outlays",
    "reuse": true,
    "recommend": false,
    "results": [
@@ -8882,7 +12368,82 @@
     }
    ],
    "decision": "B needs ₹27,000 more upfront. With that deposit the overall outlay falls by ₹4,386.",
-   "why": "I can isolate ₹4,386 of interest savings"
+   "why": "I can check the van outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      338000,
+      68000,
+      10350,
+      30,
+      0,
+      0,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 270000.0,
+      "paid": 310500.0,
+      "total": 378500.0,
+      "cost": 40500.0,
+      "interest": 40500.0,
+      "flatRate": 6,
+      "reducing": 11.117957722704492,
+      "implied": 270000.0,
+      "gap": 0.0,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      338000,
+      68000,
+      9075,
+      36,
+      500,
+      0,
+      6.0,
+      false
+     ],
+     "result": {
+      "principal": 270500.0,
+      "paid": 326700.0,
+      "total": 394700.0,
+      "cost": 56700.0,
+      "interest": 56200.0,
+      "flatRate": 6.925446703635243,
+      "reducing": 12.698643763652052,
+      "implied": 298304.47,
+      "gap": 27804.47,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      338000,
+      68000,
+      8229,
+      42,
+      0,
+      1000,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 270000.0,
+      "paid": 345618.0,
+      "total": 414618.0,
+      "cost": 76618.0,
+      "interest": 75618.0,
+      "flatRate": 8.001904761904761,
+      "reducing": 14.4540173080942,
+      "implied": 285634.71,
+      "gap": 15634.71,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹3,78,500."
   },
   {
    "id": "U080",
@@ -8894,7 +12455,7 @@
    "experience": "frequent",
    "device": "Desktop then Android",
    "goal": "electric cycle",
-   "issue": "I",
+   "issue": "J",
    "task": "For electric cycle, paste the principal and check the nearest slider value before editing the rate. Keep ₹67,000 intact when switching rates",
    "inputs": [
     [
@@ -8918,19 +12479,19 @@
      0
     ]
    ],
-   "comment": "My trade-in leaves an odd amount between stops.",
+   "comment": "I lost my shortlist after refreshing to check the cycle price.",
    "ratings": [
-    9,
-    9,
-    9,
     7,
     8,
-    9
+    7,
+    8,
+    7,
+    7
    ],
-   "useful": "Live EMI",
-   "confusing": "Exact entry versus coarse slider",
-   "missing": "Fine adjustment controls",
-   "priority": "Offer small increments beside typed amounts",
+   "useful": "Dealer quotes",
+   "confusing": "Dealer drafts disappear on reload",
+   "missing": "Opt-in quote retention",
+   "priority": "Offer a named local copy with explicit consent outside private mode",
    "reuse": true,
    "recommend": true,
    "results": [
@@ -8984,7 +12545,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹570.",
-   "why": "I can type ₹67,000 directly"
+   "why": "I can check the electric cycle outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      84000,
+      17000,
+      6002,
+      12,
+      0,
+      0,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 67000.0,
+      "paid": 72024.0,
+      "total": 89024.0,
+      "cost": 5024.0,
+      "interest": 5024.0,
+      "flatRate": 7.498507462686567,
+      "reducing": 13.563977577090727,
+      "implied": 66999.07,
+      "gap": -0.93,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      84000,
+      17000,
+      4197,
+      18,
+      500,
+      0,
+      7.5,
+      false
+     ],
+     "result": {
+      "principal": 67500.0,
+      "paid": 75546.0,
+      "total": 92546.0,
+      "cost": 8546.0,
+      "interest": 8046.0,
+      "flatRate": 7.946666666666666,
+      "reducing": 14.559724234925861,
+      "implied": 71241.39,
+      "gap": 3741.39,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      84000,
+      17000,
+      3322,
+      24,
+      0,
+      1000,
+      7.5,
+      true
+     ],
+     "result": {
+      "principal": 67000.0,
+      "paid": 79728.0,
+      "total": 97728.0,
+      "cost": 13728.0,
+      "interest": 12728.0,
+      "flatRate": 9.498507462686566,
+      "reducing": 17.290765726528377,
+      "implied": 69328.7,
+      "gap": 2328.7,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹89,024."
   },
   {
    "id": "U081",
@@ -8996,7 +12632,7 @@
    "experience": "frequent",
    "device": "Android",
    "goal": "used car",
-   "issue": "F",
+   "issue": "G",
    "task": "For used car, put a 2% fee on A only and compare the net payout with B. Check whether ₹1,33,280 covers the invoice",
    "inputs": [
     [
@@ -9020,21 +12656,21 @@
      0
     ]
    ],
-   "comment": "The fee changes the discount. Will I still get the amount due to the seller?",
+   "comment": "I'd ask the used-car dealer for a breakdown before calling this insurance.",
    "ratings": [
-    8,
     7,
+    8,
     6,
     8,
-    8,
-    8
+    7,
+    7
    ],
-   "useful": "Compare",
-   "confusing": "Costs differ when net proceeds differ",
-   "missing": "Equal-net comparison warning",
-   "priority": "Flag unequal payouts next to lowest cost",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
-   "recommend": true,
+   "recommend": false,
    "results": [
     {
      "emi": 4781.3564929,
@@ -9086,7 +12722,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹928. A releases ₹1,33,280 after the deduction.",
-   "why": "I can check the ₹2,720 deduction before signing"
+   "why": "I can check the used car outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      170000,
+      34000,
+      4684,
+      36,
+      0,
+      0,
+      8.0,
+      true
+     ],
+     "result": {
+      "principal": 136000.0,
+      "paid": 168624.0,
+      "total": 202624.0,
+      "cost": 32624.0,
+      "interest": 32624.0,
+      "flatRate": 7.996078431372549,
+      "reducing": 14.541409908725441,
+      "implied": 135987.1,
+      "gap": -12.9,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      170000,
+      34000,
+      4258,
+      42,
+      500,
+      0,
+      8.0,
+      false
+     ],
+     "result": {
+      "principal": 136500.0,
+      "paid": 178836.0,
+      "total": 212836.0,
+      "cost": 42836.0,
+      "interest": 42336.0,
+      "flatRate": 8.861538461538462,
+      "reducing": 15.889800390026261,
+      "implied": 155532.17,
+      "gap": 19032.17,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      170000,
+      34000,
+      3967,
+      48,
+      0,
+      1000,
+      8.0,
+      true
+     ],
+     "result": {
+      "principal": 136000.0,
+      "paid": 190416.0,
+      "total": 225416.0,
+      "cost": 55416.0,
+      "interest": 54416.0,
+      "flatRate": 10.002941176470587,
+      "reducing": 17.60523021924116,
+      "implied": 144254.55,
+      "gap": 8254.55,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹2,02,624."
   },
   {
    "id": "U082",
@@ -9122,19 +12833,19 @@
      0
     ]
    ],
-   "comment": "I care about cash plus instalments together.",
+   "comment": "The pickup's full cost is useful. I need a different deposit for the second bank.",
    "ratings": [
     8,
-    9,
-    4,
+    8,
     7,
     9,
+    8,
     8
    ],
-   "useful": "Compare",
-   "confusing": "Deposits outside the loan total",
-   "missing": "Deposit line",
-   "priority": "Separate initial cash from financed costs",
+   "useful": "Dealer quotes",
+   "confusing": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "priority": "Allow different deposits on the same cash price and compare full outlays",
    "reuse": true,
    "recommend": true,
    "results": [
@@ -9188,7 +12899,82 @@
     }
    ],
    "decision": "B needs ₹44,000 more upfront. With that deposit the overall outlay falls by ₹4,298.",
-   "why": "I can isolate ₹4,298 of interest savings"
+   "why": "I can check the pickup outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      550000,
+      110000,
+      26644,
+      18,
+      0,
+      0,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 440000.0,
+      "paid": 479592.0,
+      "total": 589592.0,
+      "cost": 39592.0,
+      "interest": 39592.0,
+      "flatRate": 5.998787878787879,
+      "reducing": 11.077833711497702,
+      "implied": 439992.66,
+      "gap": -7.34,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      550000,
+      110000,
+      20900,
+      24,
+      500,
+      0,
+      6.0,
+      false
+     ],
+     "result": {
+      "principal": 440500.0,
+      "paid": 501600.0,
+      "total": 611600.0,
+      "cost": 61600.0,
+      "interest": 61100.0,
+      "flatRate": 6.9353007945516465,
+      "reducing": 12.796053578388255,
+      "implied": 471563.9,
+      "gap": 31063.9,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      550000,
+      110000,
+      17600,
+      30,
+      0,
+      1000,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 440000.0,
+      "paid": 528000.0,
+      "total": 639000.0,
+      "cost": 89000.0,
+      "interest": 88000.0,
+      "flatRate": 8,
+      "reducing": 14.628991591409582,
+      "implied": 459130.43,
+      "gap": 19130.43,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹5,89,592."
   },
   {
    "id": "U083",
@@ -9200,7 +12986,7 @@
    "experience": "frequent",
    "device": "Android",
    "goal": "scooter",
-   "issue": "C",
+   "issue": "G",
    "task": "For scooter, name each card and try to revise one term without replacing the others. Retain the 11.25% offer while negotiating B",
    "inputs": [
     [
@@ -9224,21 +13010,21 @@
      0
     ]
    ],
-   "comment": "I'd name the dealers and adjust the second quote on the spot.",
+   "comment": "The ₹5,071.43 is a question for the showroom. It isn't an invoice.",
    "ratings": [
-    7,
-    7,
     8,
     8,
-    4,
-    6
+    7,
+    9,
+    8,
+    8
    ],
-   "useful": "Compare",
-   "confusing": "Re-entering the calculator to change a pinned offer",
-   "missing": "Edit a pinned plan",
-   "priority": "Add edit and cancel inside each card",
+   "useful": "Dealer quotes",
+   "confusing": "Quoted rate gap can be mistaken for a fee",
+   "missing": "Gap explanation by component",
+   "priority": "Show known fees, rounding allowance and unexplained remainder together",
    "reuse": true,
-   "recommend": false,
+   "recommend": true,
    "results": [
     {
      "emi": 1482.7212974,
@@ -9290,7 +13076,82 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹3,747.",
-   "why": "I can keep the scooter quotes side by side"
+   "why": "I can check the scooter outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      104000,
+      30000,
+      7380,
+      12,
+      0,
+      0,
+      12,
+      true
+     ],
+     "result": {
+      "principal": 74000.0,
+      "paid": 88560.0,
+      "total": 118560.0,
+      "cost": 14560.0,
+      "interest": 14560.0,
+      "flatRate": 19.675675675675674,
+      "reducing": 34.531742958659564,
+      "implied": 79071.43,
+      "gap": 5071.43,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      104000,
+      30000,
+      5230,
+      18,
+      0,
+      0,
+      12,
+      false
+     ],
+     "result": {
+      "principal": 74000.0,
+      "paid": 94140.0,
+      "total": 124140.0,
+      "cost": 20140.0,
+      "interest": 20140.0,
+      "flatRate": 18.144144144144143,
+      "reducing": 32.0010286001385,
+      "implied": 85762.94,
+      "gap": 11762.94,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      104000,
+      30000,
+      4110,
+      24,
+      0,
+      0,
+      12,
+      true
+     ],
+     "result": {
+      "principal": 74000.0,
+      "paid": 98640.0,
+      "total": 128640.0,
+      "cost": 24640.0,
+      "interest": 24640.0,
+      "flatRate": 16.64864864864865,
+      "reducing": 29.27545530362481,
+      "implied": 79548.39,
+      "gap": 5548.39,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹1,18,560."
   },
   {
    "id": "U084",
@@ -9302,7 +13163,7 @@
    "experience": "new",
    "device": "Android",
    "goal": "taxi",
-   "issue": "P",
+   "issue": "J",
    "task": "For taxi, apply B extras then try adding a second windfall three months later. Check the balance just after instalment 7",
    "inputs": [
     [
@@ -9326,21 +13187,21 @@
      0
     ]
    ],
-   "comment": "Can I count both seasonal incentives?",
+   "comment": "I'd save the taxi quote now and check it against my evening fares later.",
    "ratings": [
+    7,
+    8,
+    6,
     8,
     7,
-    7,
-    5,
-    9,
     7
    ],
-   "useful": "Prepay",
-   "confusing": "Only one dated lump sum",
-   "missing": "Multiple one-time events",
-   "priority": "Support a list and cap events at payoff",
+   "useful": "Dealer quotes",
+   "confusing": "Dealer drafts disappear on reload",
+   "missing": "Opt-in quote retention",
+   "priority": "Offer a named local copy with explicit consent outside private mode",
    "reuse": true,
-   "recommend": true,
+   "recommend": false,
    "results": [
     {
      "emi": 24910.7323596,
@@ -9392,7 +13253,82 @@
     }
    ],
    "decision": "B closes 12 months earlier and saves ₹57,445 before charges.",
-   "why": "I can model the first ₹90,000 windfall"
+   "why": "I can check the taxi outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      938000,
+      188000,
+      24583,
+      36,
+      0,
+      0,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 750000.0,
+      "paid": 884988.0,
+      "total": 1072988.0,
+      "cost": 134988.0,
+      "interest": 134988.0,
+      "flatRate": 5.999466666666667,
+      "reducing": 11.081515407908396,
+      "implied": 749989.83,
+      "gap": -10.17,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      938000,
+      188000,
+      22232,
+      42,
+      500,
+      0,
+      6.0,
+      false
+     ],
+     "result": {
+      "principal": 750500.0,
+      "paid": 933744.0,
+      "total": 1121744.0,
+      "cost": 183744.0,
+      "interest": 183244.0,
+      "flatRate": 6.976073094127724,
+      "reducing": 12.714887970343222,
+      "implied": 840331.8,
+      "gap": 89831.8,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      938000,
+      188000,
+      20625,
+      48,
+      0,
+      1000,
+      6.0,
+      true
+     ],
+     "result": {
+      "principal": 750000.0,
+      "paid": 990000.0,
+      "total": 1179000.0,
+      "cost": 241000.0,
+      "interest": 240000.0,
+      "flatRate": 8,
+      "reducing": 14.345290133829055,
+      "implied": 798387.1,
+      "gap": 48387.1,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹10,72,988."
   },
   {
    "id": "U085",
@@ -9428,21 +13364,21 @@
      0
     ]
    ],
-   "comment": "I need a place for the exchange allowance.",
+   "comment": "The SUV exchange bonus varies. I'd like each card to keep its own figure.",
    "ratings": [
     7,
-    8,
-    5,
     7,
-    6,
+    7,
+    8,
+    7,
     7
    ],
-   "useful": "Compare",
-   "confusing": "Deposits outside the loan total",
-   "missing": "Deposit line",
-   "priority": "Separate initial cash from financed costs",
+   "useful": "Dealer quotes",
+   "confusing": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "priority": "Allow different deposits on the same cash price and compare full outlays",
    "reuse": true,
-   "recommend": false,
+   "recommend": true,
    "results": [
     {
      "emi": 13944.3063211,
@@ -9494,7 +13430,82 @@
     }
    ],
    "decision": "B needs ₹51,500 more upfront. With that deposit the overall outlay falls by ₹15,433.",
-   "why": "I can isolate ₹15,433 of interest savings"
+   "why": "I can check the SUV outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      644000,
+      129000,
+      13626,
+      48,
+      0,
+      0,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 515000.0,
+      "paid": 654048.0,
+      "total": 783048.0,
+      "cost": 139048.0,
+      "interest": 139048.0,
+      "flatRate": 6.749902912621359,
+      "reducing": 12.253051116001334,
+      "implied": 514998.43,
+      "gap": -1.57,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      644000,
+      129000,
+      12863,
+      54,
+      500,
+      0,
+      6.75,
+      false
+     ],
+     "result": {
+      "principal": 515500.0,
+      "paid": 694602.0,
+      "total": 823602.0,
+      "cost": 179602.0,
+      "interest": 179102.0,
+      "flatRate": 7.720745770018321,
+      "reducing": 13.77970141094597,
+      "implied": 597589.19,
+      "gap": 82089.19,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      644000,
+      129000,
+      12339,
+      60,
+      0,
+      1000,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 515000.0,
+      "paid": 740340.0,
+      "total": 870340.0,
+      "cost": 226340.0,
+      "interest": 225340.0,
+      "flatRate": 8.751067961165047,
+      "reducing": 15.321881376921368,
+      "implied": 553525.23,
+      "gap": 38525.23,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹7,83,048."
   },
   {
    "id": "U086",
@@ -9596,7 +13607,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹7,933.",
-   "why": "the schedule gives me a final debit of ₹116721.94"
+   "why": "the schedule gives me a final debit of ₹116721.94",
+   "followUp": {
+    "input": [
+     1871000,
+     15.5,
+     15,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 138008.18125,
+     "total": 2070122.7187493,
+     "interest": 199122.7187493,
+     "last": 138008.18125,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 1871000.0,
+     "cost": 199122.7187493,
+     "months": 15,
+     "reference": {
+      "emi": 138008.18125,
+      "total": 2070122.7187493,
+      "interest": 199122.7187493,
+      "last": 138008.18125,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 1871000.0,
+      "cost": 199122.7187493,
+      "months": 15
+     },
+     "maxAbsError": 3.2014213502407074e-10,
+     "passed": true
+    },
+    "costChange": -38805.59
+   }
   },
   {
    "id": "U087",
@@ -9698,7 +13747,45 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹6,698. A releases ₹4,16,500 after the deduction.",
-   "why": "I can check the ₹8,500 deduction before signing"
+   "why": "I can check the ₹8,500 deduction before signing",
+   "followUp": {
+    "input": [
+     425000,
+     15.5,
+     18,
+     false,
+     0,
+     0,
+     1,
+     8500
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 26613.6507796,
+     "total": 479045.7140331,
+     "interest": 54045.7140331,
+     "last": 26613.6507796,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 416500.0,
+     "cost": 62545.7140331,
+     "months": 18,
+     "reference": {
+      "emi": 26613.6507796,
+      "total": 479045.7140331,
+      "interest": 54045.7140331,
+      "last": 26613.6507796,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 416500.0,
+      "cost": 62545.7140331,
+      "months": 18
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": 8500.0
+   }
   },
   {
    "id": "U088",
@@ -9800,7 +13887,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,341.",
-   "why": "I can attach the capital equipment schedule to my records"
+   "why": "I can attach the capital equipment schedule to my records",
+   "followUp": {
+    "input": [
+     1014000,
+     13,
+     6,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 175465.45069,
+     "total": 1052792.70414,
+     "interest": 38792.70414,
+     "last": 175465.45069,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 1014000.0,
+     "cost": 38792.70414,
+     "months": 6,
+     "reference": {
+      "emi": 175465.45069,
+      "total": 1052792.70414,
+      "interest": 38792.70414,
+      "last": 175465.45069,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 1014000.0,
+      "cost": 38792.70414,
+      "months": 6
+     },
+     "maxAbsError": 3.4924596548080444e-10,
+     "passed": true
+    },
+    "costChange": -16921.27
+   }
   },
   {
    "id": "U089",
@@ -9902,7 +14027,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹4,44,039.",
-   "why": "seeing a ₹4,44,039 gap helps me question the quote"
+   "why": "seeing a ₹4,44,039 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     2465000,
+     16,
+     30,
+     true,
+     24650,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 115033.3333333,
+     "total": 3451000.0,
+     "interest": 986000.0,
+     "last": 98600.0,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 2465000.0,
+     "cost": 986000.0,
+     "months": 25,
+     "reference": {
+      "emi": 115033.3333333,
+      "total": 3451000.0,
+      "interest": 986000.0,
+      "last": 98600.0,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 2465000.0,
+      "cost": 986000.0,
+      "months": 25
+     },
+     "maxAbsError": 9.022187441587448e-10,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   },
   {
    "id": "U090",
@@ -10004,7 +14167,45 @@
     }
    ],
    "decision": "B closes 7 months earlier and saves ₹86,935 before charges.",
-   "why": "I can model the first ₹3,15,600 windfall"
+   "why": "the monthly-only plan closes in 20 months",
+   "followUp": {
+    "input": [
+     2630000,
+     9.5,
+     24,
+     false,
+     26300,
+     0,
+     5,
+     0
+    ],
+    "task": "Remove the lump sum from B and keep the monthly extra",
+    "result": {
+     "emi": 120755.1165609,
+     "total": 2847208.7891997,
+     "interest": 217208.7891997,
+     "last": 53161.5745431,
+     "balance": 0.0,
+     "saving": 50914.0082612,
+     "net": 2630000.0,
+     "cost": 217208.7891997,
+     "months": 20,
+     "reference": {
+      "emi": 120755.1165609,
+      "total": 2847208.7891997,
+      "interest": 217208.7891997,
+      "last": 53161.5745431,
+      "balance": -0.0,
+      "saving": 50914.0082612,
+      "net": 2630000.0,
+      "cost": 217208.7891997,
+      "months": 20
+     },
+     "maxAbsError": 6.984919309616089e-10,
+     "passed": true
+    },
+    "costChange": 36021.45
+   }
   },
   {
    "id": "U091",
@@ -10106,7 +14307,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹526.",
-   "why": "I can type ₹93,000 directly"
+   "why": "I can type ₹93,000 directly",
+   "followUp": {
+    "input": [
+     93000,
+     14.75,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 4498.2196932,
+     "total": 107957.2726365,
+     "interest": 14957.2726365,
+     "last": 4498.2196932,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 93000.0,
+     "cost": 14957.2726365,
+     "months": 24,
+     "reference": {
+      "emi": 4498.2196932,
+      "total": 107957.2726365,
+      "interest": 14957.2726365,
+      "last": 4498.2196932,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 93000.0,
+      "cost": 14957.2726365,
+      "months": 24
+     },
+     "maxAbsError": 2.9103830456733704e-11,
+     "passed": true
+    },
+    "costChange": 792.52
+   }
   },
   {
    "id": "U092",
@@ -10208,7 +14447,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹7,124.",
-   "why": "seeing a ₹7,124 gap helps me question the quote"
+   "why": "seeing a ₹7,124 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     118000,
+     13.5,
+     12,
+     true,
+     1180,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 11160.8333333,
+     "total": 133930.0,
+     "interest": 15930.0,
+     "last": 10521.6666667,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 118000.0,
+     "cost": 15930.0,
+     "months": 11,
+     "reference": {
+      "emi": 11160.8333333,
+      "total": 133930.0,
+      "interest": 15930.0,
+      "last": 10521.6666667,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 118000.0,
+      "cost": 15930.0,
+      "months": 11
+     },
+     "maxAbsError": 1.6370904631912708e-11,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   },
   {
    "id": "U093",
@@ -10310,7 +14587,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹42.",
-   "why": "I can start privately on a borrowed screen"
+   "why": "I can start privately on a borrowed screen",
+   "followUp": {
+    "input": [
+     15000,
+     13.25,
+     12,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 1341.5191387,
+     "total": 16098.2296645,
+     "interest": 1098.2296645,
+     "last": 1341.5191387,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 15000.0,
+     "cost": 1098.2296645,
+     "months": 12,
+     "reference": {
+      "emi": 1341.5191387,
+      "total": 16098.2296645,
+      "interest": 1098.2296645,
+      "last": 1341.5191387,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 15000.0,
+      "cost": 1098.2296645,
+      "months": 12
+     },
+     "maxAbsError": 5.4569682106375694e-12,
+     "passed": true
+    },
+    "costChange": 63.31
+   }
   },
   {
    "id": "U094",
@@ -10412,7 +14727,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹54.",
-   "why": "the schedule gives me a final debit of ₹843.99"
+   "why": "the schedule gives me a final debit of ₹843.99",
+   "followUp": {
+    "input": [
+     9600,
+     11,
+     9,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 1116.1502967,
+     "total": 10045.3526702,
+     "interest": 445.3526702,
+     "last": 1116.1502967,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 9600.0,
+     "cost": 445.3526702,
+     "months": 9,
+     "reference": {
+      "emi": 1116.1502967,
+      "total": 10045.3526702,
+      "interest": 445.3526702,
+      "last": 1116.1502967,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 9600.0,
+      "cost": 445.3526702,
+      "months": 9
+     },
+     "maxAbsError": 1.8189894035458565e-12,
+     "passed": true
+    },
+    "costChange": -136.21
+   }
   },
   {
    "id": "U095",
@@ -10514,7 +14867,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹565.",
-   "why": "I can track the 9 payments even without dates"
+   "why": "I can track the 9 payments even without dates",
+   "followUp": {
+    "input": [
+     88000,
+     12.75,
+     15,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Extend B by six months and check the final debit",
+    "result": {
+     "emi": 6377.6257243,
+     "total": 95664.3858649,
+     "interest": 7664.3858649,
+     "last": 6377.6257243,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 88000.0,
+     "cost": 7664.3858649,
+     "months": 15,
+     "reference": {
+      "emi": 6377.6257243,
+      "total": 95664.3858649,
+      "interest": 7664.3858649,
+      "last": 6377.6257243,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 88000.0,
+      "cost": 7664.3858649,
+      "months": 15
+     },
+     "maxAbsError": 1.4551915228366852e-11,
+     "passed": true
+    },
+    "costChange": 2923.52
+   }
   },
   {
    "id": "U096",
@@ -10650,7 +15041,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹33,976.",
-   "why": "I can keep the balance transfer quotes side by side"
+   "why": "I can keep the balance transfer quotes side by side",
+   "followUp": {
+    "input": [
+     683000,
+     9.5,
+     9,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Shorten the original term by three months at B’s rate",
+    "result": {
+     "emi": 78924.404742,
+     "total": 710319.6426782,
+     "interest": 27319.6426782,
+     "last": 78924.404742,
+     "balance": 0.0,
+     "saving": -0.0,
+     "net": 683000.0,
+     "cost": 27319.6426782,
+     "months": 9,
+     "reference": {
+      "emi": 78924.404742,
+      "total": 710319.6426782,
+      "interest": 27319.6426782,
+      "last": 78924.404742,
+      "balance": 0.0,
+      "saving": -0.0,
+      "net": 683000.0,
+      "cost": 27319.6426782,
+      "months": 9
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": -42310.73
+   }
   },
   {
    "id": "U097",
@@ -10786,7 +15215,45 @@
     }
    ],
    "decision": "B has the lowest modelled interest plus fees. A and B differ by ₹4,896. A releases ₹4,19,440 after the deduction.",
-   "why": "I can check the ₹8,560 deduction before signing"
+   "why": "I can check the ₹8,560 deduction before signing",
+   "followUp": {
+    "input": [
+     428000,
+     11.75,
+     36,
+     false,
+     0,
+     0,
+     1,
+     8560
+    ],
+    "task": "Give B the same deduction as A and check its cost",
+    "result": {
+     "emi": 14164.6734687,
+     "total": 509928.2448725,
+     "interest": 81928.2448725,
+     "last": 14164.6734687,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 419440.0,
+     "cost": 90488.2448725,
+     "months": 36,
+     "reference": {
+      "emi": 14164.6734687,
+      "total": 509928.2448725,
+      "interest": 81928.2448725,
+      "last": 14164.6734687,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 419440.0,
+      "cost": 90488.2448725,
+      "months": 36
+     },
+     "maxAbsError": 8.185452315956354e-11,
+     "passed": true
+    },
+    "costChange": 8560.0
+   }
   },
   {
    "id": "U098",
@@ -10832,21 +15299,21 @@
      0
     ]
    ],
-   "comment": "The deposits differ across all three dealers.",
+   "comment": "Three fleet suppliers want three different advances. I had to run them separately.",
    "ratings": [
-    6,
+    8,
+    8,
     7,
-    5,
-    5,
+    8,
     7,
-    5
+    8
    ],
-   "useful": "Compare",
-   "confusing": "Deposits outside the loan total",
-   "missing": "Deposit line",
-   "priority": "Separate initial cash from financed costs",
-   "reuse": false,
-   "recommend": false,
+   "useful": "Dealer quotes",
+   "confusing": "One deposit shared across offers",
+   "missing": "Separate deposit per offer",
+   "priority": "Allow different deposits on the same cash price and compare full outlays",
+   "reuse": true,
+   "recommend": true,
    "results": [
     {
      "emi": 63313.2833929,
@@ -10922,7 +15389,82 @@
     }
    ],
    "decision": "B needs ₹70,700 more upfront. With that deposit the overall outlay falls by ₹5,276.",
-   "why": "Deposit line matters for my fleet van decision"
+   "why": "I can check the fleet van outlay before committing",
+   "dealer": [
+    {
+     "input": [
+      884000,
+      177000,
+      62894,
+      12,
+      0,
+      0,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 707000.0,
+      "paid": 754728.0,
+      "total": 931728.0,
+      "cost": 47728.0,
+      "interest": 47728.0,
+      "flatRate": 6.750777934936351,
+      "reducing": 12.23547075467135,
+      "implied": 707005.15,
+      "gap": 5.15,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      884000,
+      177000,
+      43844,
+      18,
+      500,
+      0,
+      6.75,
+      false
+     ],
+     "result": {
+      "principal": 707500.0,
+      "paid": 789192.0,
+      "total": 966192.0,
+      "cost": 82192.0,
+      "interest": 81692.0,
+      "flatRate": 7.6977149587750295,
+      "reducing": 14.117648730070325,
+      "implied": 748555.45,
+      "gap": 41055.45,
+      "passed": true
+     }
+    },
+    {
+     "input": [
+      884000,
+      177000,
+      34614,
+      24,
+      0,
+      1000,
+      6.75,
+      true
+     ],
+     "result": {
+      "principal": 707000.0,
+      "paid": 830736.0,
+      "total": 1008736.0,
+      "cost": 124736.0,
+      "interest": 123736.0,
+      "flatRate": 8.75077793493635,
+      "reducing": 15.991358462300234,
+      "implied": 731925.99,
+      "gap": 24925.99,
+      "passed": true
+     }
+    }
+   ],
+   "dealerDecision": "A has the lowest outlay at ₹9,31,728."
   },
   {
    "id": "U099",
@@ -11058,7 +15600,45 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹24,560.",
-   "why": "I can keep the shop upgrade quotes side by side"
+   "why": "I can keep the shop upgrade quotes side by side",
+   "followUp": {
+    "input": [
+     341000,
+     14.25,
+     24,
+     false,
+     0,
+     0,
+     1,
+     0
+    ],
+    "task": "Stress B with a 0.75 percentage point increase",
+    "result": {
+     "emi": 16412.6952795,
+     "total": 393904.6867073,
+     "interest": 52904.6867073,
+     "last": 16412.6952795,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 341000.0,
+     "cost": 52904.6867073,
+     "months": 24,
+     "reference": {
+      "emi": 16412.6952795,
+      "total": 393904.6867073,
+      "interest": 52904.6867073,
+      "last": 16412.6952795,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 341000.0,
+      "cost": 52904.6867073,
+      "months": 24
+     },
+     "maxAbsError": 1.1641532182693481e-10,
+     "passed": true
+    },
+    "costChange": 2897.6
+   }
   },
   {
    "id": "U100",
@@ -11194,9 +15774,133 @@
     }
    ],
    "decision": "A has the lowest modelled interest plus fees. A and B differ by ₹30,807.",
-   "why": "seeing a ₹30,807 gap helps me question the quote"
+   "why": "seeing a ₹30,807 gap helps me question the quote",
+   "followUp": {
+    "input": [
+     123000,
+     11.25,
+     60,
+     true,
+     1230,
+     0,
+     1,
+     0
+    ],
+    "task": "Pay an extra 1% of principal each month under B",
+    "result": {
+     "emi": 3203.125,
+     "total": 192187.5,
+     "interest": 69187.5,
+     "last": 1563.125,
+     "balance": 0.0,
+     "saving": 0.0,
+     "net": 123000.0,
+     "cost": 69187.5,
+     "months": 44,
+     "reference": {
+      "emi": 3203.125,
+      "total": 192187.5,
+      "interest": 69187.5,
+      "last": 1563.125,
+      "balance": 0.0,
+      "saving": 0.0,
+      "net": 123000.0,
+      "cost": 69187.5,
+      "months": 44
+     },
+     "maxAbsError": 1.8189894035458565e-11,
+     "passed": true
+    },
+    "costChange": 0.0
+   }
   }
  ],
- "revision": "1482a335178602c8ea9549bd751ba923e4ec347e",
- "method": "V4 cohort refreshed. Synthetic ratings and intent. Node schedule versus 80-digit Decimal. See QA_REPORT.md."
+ "revision": "cf4391c59eb7bcf1ac75e78a325e96fbcb22b9df",
+ "method": "Repeated simulated panel. 80 unchanged baseline questionnaires with new schedule tasks and 20 dealer reassessments. See PRODUCT_ANALYSIS.md.",
+ "date": "2026-12-25",
+ "dealerInputOrder": [
+  "cashPrice",
+  "down",
+  "emi",
+  "months",
+  "financedFees",
+  "upfrontFees",
+  "quotedAnnualPercent",
+  "flat"
+ ],
+ "dealerUnits": "INR in profiles. Additional controls use integer paise. Rates are annual percentages.",
+ "dealerControls": [
+  {
+   "input": [
+    10400000,
+    3000000,
+    738000,
+    12,
+    500000,
+    600000,
+    12,
+    true
+   ],
+   "result": {
+    "principal": 7900000,
+    "paid": 8856000,
+    "total": 12456000,
+    "cost": 2056000,
+    "interest": 956000,
+    "flatRate": 12.10126582278481,
+    "reducing": 21.6327493960002,
+    "implied": 7907143,
+    "gap": 7143,
+    "passed": true
+   }
+  },
+  {
+   "input": [
+    10400000,
+    3000000,
+    300000,
+    24,
+    0,
+    0,
+    null,
+    false
+   ],
+   "result": {
+    "principal": 7400000,
+    "paid": 7200000,
+    "total": 10200000,
+    "cost": -200000,
+    "interest": -200000,
+    "flatRate": null,
+    "reducing": null,
+    "implied": null,
+    "gap": null,
+    "passed": true
+   }
+  },
+  {
+   "input": [
+    120000,
+    0,
+    10000,
+    12,
+    0,
+    0,
+    0,
+    true
+   ],
+   "result": {
+    "principal": 120000,
+    "paid": 120000,
+    "total": 120000,
+    "cost": 0,
+    "interest": 0,
+    "flatRate": 0,
+    "reducing": 0,
+    "implied": 120000,
+    "gap": 0,
+    "passed": true
+   }
+  }
+ ]
 }

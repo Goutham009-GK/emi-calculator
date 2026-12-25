@@ -1,6 +1,6 @@
 # Individual questionnaires
 
-24 December 2026 · **Synthetic study, zero participants.** Scenarios, comments, intent and scores are authored. Only calculations were replayed for every profile. [QA](QA_REPORT.md) separates live interactions, code tests and untested hypotheses.
+25 December 2026 · **Synthetic study, zero participants.** Scenarios, comments, intent and scores are authored. Only calculations were replayed for every profile. [QA](QA_REPORT.md) separates live interactions, code tests and untested hypotheses.
 
 Scores out of 10 follow **ease / visual design / calculation clarity / usefulness / mobile / overall**. Mobile is imagined even for desktop-first journeys. Each entry then covers the most useful feature, confusion, missing capability, return decision, recommendation and first priority.
 
@@ -8,11 +8,11 @@ Scores out of 10 follow **ease / visual design / calculation clarity / usefulnes
 
 ### U001 · Asha · laptop
 
-8 / 7 / 7 / 7 / 7 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
+6 / 7 / 5 / 8 / 6 / 5 · **Dealer quotes** · Friction B — Small final shortfall pauses all ranking · Missing — Shortfall amount and final debit
 
-> Zero interest still leaves me short of the laptop price once the fee comes out.
+> A ₹16 shortfall on a laptop sounds like rounding. What would the last payment be?
 
-Return **yes** — I can check the ₹1,520 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
+Return **no** — Shortfall amount and final debit affects my decision. Recommend **no**. Priority — Show the shortfall and request a confirmed last payment before ranking.
 
 ### U002 · Dev · hostel
 
@@ -64,11 +64,11 @@ Return **yes** — I can track the 60 payments even without dates. Recommend **y
 
 ### U008 · Aman · college scooter
 
-8 / 9 / 6 / 10 / 7 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
+7 / 8 / 6 / 9 / 7 / 8 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> The dealer's lower percentage looked better until I checked both totals.
+> My scooter dealer said flat. Picking reducing tells a very different story.
 
-Return **yes** — seeing a ₹14,441 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
+Return **yes** — I can check the college scooter outlay before committing. Recommend **yes**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U009 · Zoya · dental kit
 
@@ -76,7 +76,7 @@ Return **yes** — seeing a ₹14,441 gap helps me question the quote. Recommend
 
 > I get my stipend twice a year. One extra box runs out fast.
 
-Return **yes** — I can model the first ₹6,840 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 24 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U010 · Jay · exam fees
 
@@ -88,11 +88,11 @@ Return **yes** — I can type ₹1,65,000 directly. Recommend **yes**. Priority 
 
 ### U011 · Bina · tablet
 
-7 / 9 / 7 / 7 / 5 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
+7 / 8 / 7 / 8 / 7 / 7 · **Dealer quotes** · Friction J — Dealer drafts disappear on reload · Missing — Opt-in quote retention
 
-> The checkout fee fits. I'd compare the amount credited before choosing.
+> I'd like to take the tablet prices home without copying every line.
 
-Return **yes** — I can check the ₹2,780 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
+Return **yes** — I can check the tablet outlay before committing. Recommend **yes**. Priority — Offer a named local copy with explicit consent outside private mode.
 
 ### U012 · Luis · language school
 
@@ -142,7 +142,7 @@ Return **yes** — I can keep the relocation quotes side by side. Recommend **ye
 
 > Both bonuses could clear this before the holidays.
 
-Return **yes** — I can model the first ₹65,520 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 20 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U018 · Kiran · roof repair
 
@@ -162,19 +162,19 @@ Return **yes** — I can start privately on a borrowed screen. Recommend **no**.
 
 ### U020 · Max · furniture
 
-8 / 9 / 6 / 10 / 9 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
+7 / 8 / 6 / 8 / 7 / 7 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> Getting the same rate on two different bills surprised me.
+> I can see both rates on the sofa. Which one belongs on the shop form?
 
-Return **yes** — seeing a ₹16,075 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
+Return **yes** — I can check the furniture outlay before committing. Recommend **no**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U021 · Uma · appliances
 
-8 / 7 / 6 / 7 / 5 / 7 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
+7 / 8 / 6 / 8 / 7 / 8 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> Is that delivery charge deducted or paid separately? It changes what I receive.
+> Delivery is already on the appliance bill. I'd hate to add it twice.
 
-Return **yes** — I can check the ₹10,080 deduction before signing. Recommend **no**. Priority — Flag unequal payouts next to lowest cost.
+Return **yes** — I can check the appliances outlay before committing. Recommend **yes**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U022 · Neel · solar panels
 
@@ -206,7 +206,7 @@ Return **yes** — I can keep the family trip quotes side by side. Recommend **y
 
 > Overtime comes in bursts, never every month.
 
-Return **yes** — I can model the first ₹42,840 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 27 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U026 · Diya · home office
 
@@ -238,7 +238,7 @@ Return **yes** — I can check the ₹4,980 deduction before signing. Recommend 
 
 > I'd try each annual raise separately.
 
-Return **yes** — I can model the first ₹62,880 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 24 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U030 · Sana · moving van
 
@@ -274,11 +274,11 @@ Return **yes** — I can track the 9 payments even without dates. Recommend **ye
 
 ### U034 · Avi · fridge
 
-8 / 9 / 5 / 10 / 7 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
+7 / 7 / 6 / 8 / 7 / 6 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> Why does paying early leave the shop's interest intact?
+> The fridge quote is close to the implied amount. Is the last few rupees just rounding?
 
-Return **yes** — seeing a ₹4,771 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
+Return **yes** — Gap explanation by component affects my decision. Recommend **no**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U035 · Maya · course upgrade
 
@@ -336,7 +336,7 @@ Return **yes** — I can check the ₹7,340 deduction before signing. Recommend 
 
 > My project payouts arrive at different milestones.
 
-Return **yes** — I can model the first ₹86,640 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 27 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U042 · Om · equipment
 
@@ -374,11 +374,11 @@ Return **yes** — I can track the 12 payments even without dates. Recommend **y
 
 ### U046 · Hari · bakery oven
 
-10 / 9 / 6 / 7 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
+8 / 8 / 7 / 9 / 8 / 8 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> I need the full oven price credited even after documentation costs.
+> The oven supplier calls it a file charge. The gap alone doesn't explain that.
 
-Return **yes** — I can check the ₹10,960 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
+Return **yes** — I can check the bakery oven outlay before committing. Recommend **yes**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U047 · Nita · textile stock
 
@@ -390,11 +390,11 @@ Return **no** — Multiple one-time events matters for my textile stock decision
 
 ### U048 · Kabir · printing press
 
-8 / 8 / 7 / 9 / 8 / 8 · **Exports** · Friction E — Documents lose deal identity · Missing — Optional reference inside files
+7 / 8 / 6 / 8 / 6 / 7 · **Dealer quotes** · Friction J — Dealer drafts disappear on reload · Missing — Opt-in quote retention
 
-> My accountant needs the press model beside the figures.
+> I need the press quote next to my supplier name when I reopen this.
 
-Return **yes** — I can attach the printing press schedule to my records. Recommend **yes**. Priority — Include a consented label in filenames and headers.
+Return **yes** — I can check the printing press outlay before committing. Recommend **no**. Priority — Offer a named local copy with explicit consent outside private mode.
 
 ### U049 · Veda · tailoring unit
 
@@ -414,11 +414,11 @@ Return **yes** — I can type ₹13,20,000 directly. Recommend **yes**. Priority
 
 ### U051 · Rani · dairy chiller
 
-8 / 7 / 7 / 6 / 9 / 6 · **Schedule** · Friction M — Immediate repayment assumption · Missing — Deferred or staged disbursal model
+6 / 7 / 5 / 7 / 6 / 5 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> Collections only begin after installation.
+> My chiller payments start after installation. That could explain a mismatch.
 
-Return **no** — Deferred or staged disbursal model matters for my dairy chiller decision. Recommend **no**. Priority — State full disbursal and normal first period immediately, research exceptions.
+Return **no** — Gap explanation by component affects my decision. Recommend **no**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U052 · Omar · clinic fitout
 
@@ -442,7 +442,7 @@ Return **yes** — I can start privately on a borrowed screen. Recommend **yes**
 
 > Could I add each festival's surplus?
 
-Return **yes** — I can model the first ₹1,41,360 windfall. Recommend **no**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 38 months. Recommend **no**. Priority — Support a list and cap events at payoff.
 
 ### U055 · Lara · pottery kiln
 
@@ -500,7 +500,7 @@ Return **yes** — seeing a ₹15,081 gap helps me question the quote. Recommend
 
 > A refund and a bonus arrive three months apart.
 
-Return **yes** — I can model the first ₹12,600 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 20 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U062 · Kim · rent arrears
 
@@ -558,7 +558,7 @@ Return **yes** — I can track the 180 payments even without dates. Recommend **
 
 > I'd put my tax refund in every year.
 
-Return **yes** — I can model the first ₹3,63,120 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 54 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U069 · Adi · construction
 
@@ -598,7 +598,7 @@ Return **yes** — I can check the ₹1,15,580 deduction before signing. Recomme
 
 > Can I pay extra after each harvest?
 
-Return **yes** — I can model the first ₹7,67,880 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 63 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ### U074 · Balu · resale flat
 
@@ -620,83 +620,83 @@ Return **yes** — I can track the 180 payments even without dates. Recommend **
 
 ### U076 · Mira · hatchback
 
-6 / 8 / 6 / 6 / 7 / 6 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
+7 / 8 / 7 / 9 / 7 / 8 · **Dealer quotes** · Friction V — One deposit shared across offers · Missing — Separate deposit per offer
 
-> A larger deposit makes the loan smaller. What about the cash I put in?
+> My hatchback deposit changes with the trim. One shared entry slows me down.
 
-Return **no** — Deposit line matters for my hatchback decision. Recommend **no**. Priority — Separate initial cash from financed costs.
+Return **yes** — I can check the hatchback outlay before committing. Recommend **yes**. Priority — Allow different deposits on the same cash price and compare full outlays.
 
 ### U077 · Rohan · motorcycle
 
-7 / 8 / 6 / 7 / 6 / 7 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
+7 / 7 / 7 / 8 / 7 / 7 · **Dealer quotes** · Friction V — One deposit shared across offers · Missing — Separate deposit per offer
 
-> I had to subtract my trade-in myself.
+> One bike shop offers more for my trade-in. Changing the deposit changes both deals.
 
-Return **yes** — I can isolate ₹15,718 of interest savings. Recommend **no**. Priority — Separate initial cash from financed costs.
+Return **yes** — I can check the motorcycle outlay before committing. Recommend **yes**. Priority — Allow different deposits on the same cash price and compare full outlays.
 
 ### U078 · Esha · moped
 
-9 / 7 / 6 / 9 / 8 / 8 · **Rate example** · Friction T — Flat settlement depends on lender terms · Missing — Flat settlement reminder beside shared savings
+7 / 8 / 6 / 8 / 7 / 8 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> The worked example helps me question the showroom rate.
+> The moped rate looked tiny. Seeing total rupees beside it helped.
 
-Return **yes** — seeing a ₹22,107 gap helps me question the quote. Recommend **yes**. Priority — Carry the no-rebate assumption into the payoff headline.
+Return **yes** — I can check the moped outlay before committing. Recommend **yes**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U079 · Alex · van
 
-8 / 9 / 5 / 7 / 8 / 7 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
+7 / 8 / 6 / 8 / 7 / 7 · **Dealer quotes** · Friction V — One deposit shared across offers · Missing — Separate deposit per offer
 
-> I want to hold the vehicle price steady while changing the deposit.
+> I'd keep the van price fixed and put the two advances side by side.
 
-Return **yes** — I can isolate ₹4,386 of interest savings. Recommend **no**. Priority — Separate initial cash from financed costs.
+Return **yes** — I can check the van outlay before committing. Recommend **no**. Priority — Allow different deposits on the same cash price and compare full outlays.
 
 ### U080 · Veer · electric cycle
 
-9 / 9 / 9 / 7 / 8 / 9 · **Live EMI** · Friction I — Exact entry versus coarse slider · Missing — Fine adjustment controls
+7 / 8 / 7 / 8 / 7 / 7 · **Dealer quotes** · Friction J — Dealer drafts disappear on reload · Missing — Opt-in quote retention
 
-> My trade-in leaves an odd amount between stops.
+> I lost my shortlist after refreshing to check the cycle price.
 
-Return **yes** — I can type ₹67,000 directly. Recommend **yes**. Priority — Offer small increments beside typed amounts.
+Return **yes** — I can check the electric cycle outlay before committing. Recommend **yes**. Priority — Offer a named local copy with explicit consent outside private mode.
 
 ### U081 · Rosa · used car
 
-8 / 7 / 6 / 8 / 8 / 8 · **Compare** · Friction F — Costs differ when net proceeds differ · Missing — Equal-net comparison warning
+7 / 8 / 6 / 8 / 7 / 7 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> The fee changes the discount. Will I still get the amount due to the seller?
+> I'd ask the used-car dealer for a breakdown before calling this insurance.
 
-Return **yes** — I can check the ₹2,720 deduction before signing. Recommend **yes**. Priority — Flag unequal payouts next to lowest cost.
+Return **yes** — I can check the used car outlay before committing. Recommend **no**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U082 · Varun · pickup
 
-8 / 9 / 4 / 7 / 9 / 8 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
+8 / 8 / 7 / 9 / 8 / 8 · **Dealer quotes** · Friction V — One deposit shared across offers · Missing — Separate deposit per offer
 
-> I care about cash plus instalments together.
+> The pickup's full cost is useful. I need a different deposit for the second bank.
 
-Return **yes** — I can isolate ₹4,298 of interest savings. Recommend **yes**. Priority — Separate initial cash from financed costs.
+Return **yes** — I can check the pickup outlay before committing. Recommend **yes**. Priority — Allow different deposits on the same cash price and compare full outlays.
 
 ### U083 · Leah · scooter
 
-7 / 7 / 8 / 8 / 4 / 6 · **Compare** · Friction C — Re-entering the calculator to change a pinned offer · Missing — Edit a pinned plan
+8 / 8 / 7 / 9 / 8 / 8 · **Dealer quotes** · Friction G — Quoted rate gap can be mistaken for a fee · Missing — Gap explanation by component
 
-> I'd name the dealers and adjust the second quote on the spot.
+> The ₹5,071.43 is a question for the showroom. It isn't an invoice.
 
-Return **yes** — I can keep the scooter quotes side by side. Recommend **no**. Priority — Add edit and cancel inside each card.
+Return **yes** — I can check the scooter outlay before committing. Recommend **yes**. Priority — Show known fees, rounding allowance and unexplained remainder together.
 
 ### U084 · Arif · taxi
 
-8 / 7 / 7 / 5 / 9 / 7 · **Prepay** · Friction P — Only one dated lump sum · Missing — Multiple one-time events
+7 / 8 / 6 / 8 / 7 / 7 · **Dealer quotes** · Friction J — Dealer drafts disappear on reload · Missing — Opt-in quote retention
 
-> Can I count both seasonal incentives?
+> I'd save the taxi quote now and check it against my evening fares later.
 
-Return **yes** — I can model the first ₹90,000 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — I can check the taxi outlay before committing. Recommend **no**. Priority — Offer a named local copy with explicit consent outside private mode.
 
 ### U085 · Mina · SUV
 
-7 / 8 / 5 / 7 / 6 / 7 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
+7 / 7 / 7 / 8 / 7 / 7 · **Dealer quotes** · Friction V — One deposit shared across offers · Missing — Separate deposit per offer
 
-> I need a place for the exchange allowance.
+> The SUV exchange bonus varies. I'd like each card to keep its own figure.
 
-Return **yes** — I can isolate ₹15,433 of interest savings. Recommend **no**. Priority — Separate initial cash from financed costs.
+Return **yes** — I can check the SUV outlay before committing. Recommend **yes**. Priority — Allow different deposits on the same cash price and compare full outlays.
 
 ## Financially experienced users
 
@@ -738,7 +738,7 @@ Return **yes** — seeing a ₹4,44,039 gap helps me question the quote. Recomme
 
 > A series of redemptions would be closer to my plan.
 
-Return **yes** — I can model the first ₹3,15,600 windfall. Recommend **yes**. Priority — Support a list and cap events at payoff.
+Return **yes** — the monthly-only plan closes in 20 months. Recommend **yes**. Priority — Support a list and cap events at payoff.
 
 ## Users with limited technical knowledge
 
@@ -802,11 +802,11 @@ Return **yes** — I can check the ₹8,560 deduction before signing. Recommend 
 
 ### U098 · Jayant · fleet van
 
-6 / 7 / 5 / 5 / 7 / 5 · **Compare** · Friction V — Deposits outside the loan total · Missing — Deposit line
+8 / 8 / 7 / 8 / 7 / 8 · **Dealer quotes** · Friction V — One deposit shared across offers · Missing — Separate deposit per offer
 
-> The deposits differ across all three dealers.
+> Three fleet suppliers want three different advances. I had to run them separately.
 
-Return **no** — Deposit line matters for my fleet van decision. Recommend **no**. Priority — Separate initial cash from financed costs.
+Return **yes** — I can check the fleet van outlay before committing. Recommend **yes**. Priority — Allow different deposits on the same cash price and compare full outlays.
 
 ### U099 · Nidhi · shop upgrade
 

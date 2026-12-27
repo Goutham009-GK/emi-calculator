@@ -1,6 +1,10 @@
 # LoanLens · Improvement roadmap
 
-27 December 2026 · **100 simulated profiles, zero human participants.** All opinions, ratings and intentions are synthetic. [Evidence and limitations](QA_REPORT.md) · [Study overview](EXECUTIVE_SUMMARY.md)
+27 December 2026 · **500 simulated profiles, zero human participants.** All opinions, ratings and intentions are synthetic. [Evidence and limitations](QA_REPORT.md) · [Study overview](EXECUTIVE_SUMMARY.md)
+
+## Priority after expansion
+
+Keep funding adequacy in the immediate work. Test optional required cash and monthly ceiling fields together. U108 must show the ₹4,380 gap beside A. U101 should distinguish the least expensive quote from offers within budget. Do not assume borrowers can fund the difference. Keep calculator card editing first in version 5 and prototype repeated extras next. The scenario counts justify testing these workflows, not adding them without validation.
 
 ## Release recommendation
 
@@ -28,7 +32,7 @@ Run a limited pilot after the checks below. Rank by risk of a mistaken borrowing
 ## Before broader release
 
 1. **Make assumptions testable (M, F, G, T).** State the first due period and full drawdown assumption near inputs. U028 should show ₹4,980 still needed even when A wins. U083 should prompt for lender documentation without identifying the gap as a fee. F07 should show six months saved and ₹0 interest saved under full flat interest.
-2. **Reduce entry and reconciliation errors (X, R).** Accept ₹74,000 in both workflows, reject malformed groups and explain the F02 one-paisa residual. Preserve full internal precision. Repeat all 225 loan and 60 dealer cases before changing any numeric handling.
+2. **Reduce entry and reconciliation errors (X, R).** Accept ₹74,000 in both workflows, reject malformed groups and explain the F02 one-paisa residual. Preserve full internal precision. Repeat all 1,094 loan and 198 dealer cases before changing any numeric handling.
 3. **Clarify retention (S).** Test a clean browser, history enabled, history disabled and private mode. Check what carries across tabs and reloads, what remains when exiting private mode and how storage failures are explained. Respect existing opt-in choices.
 4. **Finish device QA.** Test Android Chrome and iPhone Safari at narrow widths, landscape and increased text size. Check visibility of input, result, dock and last schedule column while typing. Verify both themes, keyboard navigation, share cancellation, opening files, installation where supported, an offline restart after a successful load and reconnection after a new build. Capture browser versions and screenshots of failures.
 5. **Observe real decisions.** Recruit first-time borrowers, vehicle buyers and people with nonstandard schedules for a small moderated pilot. Use the four questions in PRODUCT_ANALYSIS.md. Log answers before prompting. Investigate any false fee diagnosis or assumption that underfunded proceeds cover the invoice before expanding. Do not use simulated ratings as a release threshold.

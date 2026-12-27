@@ -1,23 +1,25 @@
-# LoanLens · Release decision after Dealer Quotes
+# LoanLens · Public release decision
 
-25 December 2026 · **Simulated panel, zero human participants.** All opinions, ratings and intentions are hypothetical. [QA](QA_REPORT.md) distinguishes live interactions, code tests and unverified device behaviour.
+27 December 2026 · **100 simulated profiles, zero human participants.** All opinions, ratings and intentions are synthetic. [Evidence and limitations](QA_REPORT.md) · [Study overview](EXECUTIVE_SUMMARY.md)
 
-**Continue the beta.** Dealer Quotes solves a practical problem. A shopper can compare total payments from a showroom without knowing the interest rate. Before wider promotion, make the financing difference easier to explain and test storage choices and offline launch on phones.
+**Recommendation · Run a limited pilot before wider promotion.** Borrowers can use LoanLens to turn a monthly quote into a total cash commitment and to explore early repayment. The remaining risk is that a correct estimate can answer the wrong question.
 
-## What keeps people coming back?
+## What the evidence supports
 
-The schedule, three-way quote comparison and early repayment examples help answer different decisions. In U083, ₹1,04,000 less ₹30,000 leaves ₹74,000. Assuming no additional upfront charges, the 12, 18 and 24-month offers cost ₹1,18,560, ₹1,24,140 and ₹1,28,640 including the deposit. The smallest monthly debit costs ₹10,080 more overall than the shortest plan.
+- **Live Chrome.** The bike example put a ₹1,04,000 cash price and ₹30,000 deposit into context. The ₹7,380 × 12 plan cost ₹1,18,560 overall. The ₹4,110 × 24 plan cost ₹1,28,640. Choosing the smaller monthly payment adds ₹10,080 if other charges remain equal. A custom deposit survived saving and reopening.
+- **Independent code checks.** 225 loan variants including 19 controls matched the reference within half a paisa. All 60 dealer offers passed the specified cash-flow checks. This supports the tested assumptions only. Calculator rejected a ₹ prefix that Dealer quotes accepted.
+- **Simulation.** **Simulated results** averaged 7.65/10 overall. 93 of 100 would reuse LoanLens and 77 would recommend it. These figures describe the written scenarios and cannot forecast adoption. The panel was reused from an earlier simulation with revised scenarios and targeted rescoring. The most valued tools were Schedule (23), Dealer quotes (20) and Compare (17). The most frequent concerns were one dated extra payment (11), editing a pinned plan (10) and mapping payments to dates (10).
 
-## What could prevent adoption?
+## What could stop adoption
 
-- **A misunderstood difference.** In live Chrome, assuming 12% flat on the first quote implied ₹79,071.43 financed. Entering a hypothetical ₹5,000 financed fee reduced the remaining difference to ₹71.43. The actual dealer rate and charges are unknown. A separate ₹6,000 upfront charge changed the cheapest plan to B.
-- **Incomparable offers.** The dialog uses one down payment. Different trade-in values need separate runs. A ₹16 shortfall in U001 also illustrates why a confirmed final payment matters.
-- **Uncertainty after returning.** Standard history can reopen amounts on a shared device, while dealer drafts vanish on reload. Make the distinction explicit before entry. Explain why rounded savings can differ by ₹1.
+A borrower may need the full invoice amount, a grace period or a final debit that differs from the EMI. In U028 the lowest-cost plan leaves ₹4,980 unfunded. A dealer rate gap can also look like a hidden fee even with a warning. These are risks to test with people. The simulation cannot estimate their prevalence.
 
-## How much confidence to place in this
+## What could sustain use
 
-**Simulated** · 100 profiles, 7.54/10 overall, 93 scripted returns and 74 recommendations. Twenty dealer questionnaires were reassessed. The other 80 retained prior opinions and received new calculation tasks. The most assigned concerns were multiple windfalls (11), editing offers (10), calendar dates (10) and interpreting dealer gaps (9). These figures cannot predict real adoption.
+Saved quotes make a second showroom visit easier. The live prepayment case showed eight months and ₹7,947.68 saved, with a final debit of ₹3,362.27. A schedule that reconciles with the estimate gives borrowers a reason to return when their available cash changes.
 
-**Verified** · 303 schedule cases covering 13,856 monthly rows and 63 dealer cases passed independent checks under the stated assumptions. Live Chrome covered selected interactions. Install, actual mobile responsiveness, native sharing and cold offline use remain open. No production code changes.
+## What to do next
 
-[QA](QA_REPORT.md) · [Product analysis](PRODUCT_ANALYSIS.md) · [Roadmap](IMPROVEMENT_ROADMAP.md) · [Journeys](USER_PERSONAS.md) · [Feedback](USER_FEEDBACK.md) · [Data](TEST_DATA.json)
+Show the funding shortfall alongside cost, explain repayment assumptions and unify currency paste. Verify mobile installation, offline restart, native sharing and privacy transitions. Then observe borrowers choosing between the bike plans and explaining the payout. Prioritise plan editing, multiple windfalls and calendar dates based on those sessions.
+
+[Personas](USER_PERSONAS.md) · [Feedback](USER_FEEDBACK.md) · [QA](QA_REPORT.md) · [Analysis and issue register](PRODUCT_ANALYSIS.md) · [Roadmap](IMPROVEMENT_ROADMAP.md) · [Structured results](TEST_DATA.json)

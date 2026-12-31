@@ -4,7 +4,12 @@ import android.app.Activity;
 import android.content.*;
 import android.os.Bundle;
 import android.util.Base64;
-import android.view.WindowInsets;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
 import android.webkit.*;
 import android.widget.Toast;
 import java.io.*;
@@ -13,12 +18,46 @@ public class MainActivity extends Activity {
     private static final String ROOT = "https://loanlens.invalid/";
     private WebView page;
     private byte[] pending;
+    private FrameLayout surface;
+    private final Paint dock = new Paint();
+
+    private void applyBars(boolean dark) {
+        int top = dark ? 0xff0d1422 : 0xfff1f5f7;
+        int bottom = dark ? 0xff162739 : 0xffffffff;
+        dock.setColor(bottom);
+        surface.setBackgroundColor(top);
+        surface.invalidate();
+        page.setBackgroundColor(top);
+        if (Build.VERSION.SDK_INT >= 30) {
+            int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                     | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            getWindow().getInsetsController().setSystemBarsAppearance(dark ? 0 : mask, mask);
+        } else {
+            View decor = getWindow().getDecorView();
+            int mask = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            decor.setSystemUiVisibility((decor.getSystemUiVisibility() & ~mask) | (dark ? 0 : mask));
+        }
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(top);
+            getWindow().setNavigationBarColor(bottom);
+        }
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         page = new WebView(this);
-        setContentView(page);
-        findViewById(android.R.id.content).setOnApplyWindowInsetsListener((v, i) -> {
+        surface = new FrameLayout(this) {
+            @Override protected void onDraw(Canvas canvas) {
+                super.onDraw(canvas);
+                canvas.drawRect(0, getHeight() - getPaddingBottom(), getWidth(), getHeight(), dock);
+            }
+        };
+        surface.setWillNotDraw(false);
+        surface.addView(page);
+        setContentView(surface);
+        if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
+        applyBars(getPreferences(MODE_PRIVATE).getBoolean("dark", false));
+        surface.setOnApplyWindowInsetsListener((v, i) -> {
             v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(),
                          i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
             return i.consumeSystemWindowInsets();
@@ -49,6 +88,8 @@ public class MainActivity extends Activity {
             }
             @Override public void onPageFinished(WebView v, String url) {
                 if (url.equals(ROOT + "index.html")) v.evaluateJavascript(
+                    "(()=>{const sync=()=>Device.theme(document.body.classList.contains('dark'));" +
+                    "new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync()})();" +
                     "download=(data,type,ext)=>{const reader=new FileReader();" +
                     "reader.onload=()=>Device.save(reader.result.split(',')[1],ext);" +
                     "reader.onerror=()=>alert('Export failed');reader.readAsDataURL(new Blob([data]))};" +
@@ -65,6 +106,14 @@ public class MainActivity extends Activity {
     }
 
     public class Device {
+        @JavascriptInterface public void theme(boolean dark) {
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                applyBars(dark);
+                getPreferences(MODE_PRIVATE).edit().putBoolean("dark", dark).apply();
+            });
+        }
+
         @JavascriptInterface public void share(String text) {
             runOnUiThread(() -> startActivity(Intent.createChooser(
                 new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text),

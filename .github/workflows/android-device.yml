@@ -44,10 +44,11 @@ jobs:
           adb install test2.apk
           adb shell dumpsys webviewupdate | head -10
           if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 26 ]; then
-            # The API 26 image sometimes kills svc. Use the emulator's network controls.
-            adb shell settings put global airplane_mode_on 1
-            adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+            # API 26 does not allow the airplane-mode broadcast from adb shell.
+            # Check the installed app has no network permission and turn off mobile data.
             adb emu gsm data off
+            adb shell dumpsys package "$pkg" > package.txt
+            if grep -q android.permission.INTERNET package.txt; then exit 1; fi
           else
             adb shell svc wifi disable
             adb shell svc data disable

@@ -6,7 +6,7 @@ android {
         applicationId 'io.github.goutham009_gk.loanlens'
         minSdk 26
         targetSdk 35
-        versionCode (project.findProperty('loanLensVersion') ?: '2').toInteger()
+        versionCode = (project.findProperty('loanLensVersion') ?: '2').toInteger()
         versionName '1.1'
     }
     signingConfigs {

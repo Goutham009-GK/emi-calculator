@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' version '8.9.2' }
+android {
+    namespace 'io.github.goutham009_gk.loanlens'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.github.goutham009_gk.loanlens'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main.assets.srcDir 'build/generated/site'
+    sourceSets.main.res.srcDir 'build/generated/icons'
+}
+tasks.register('bundleCalculator', Sync) {
+    from('..') { include 'index.html', 'lens-192.png', 'manifest.webmanifest' }
+    into 'build/generated/site'
+}
+tasks.register('bundleIcon', Copy) {
+    from('../lens-192.png')
+    rename { 'lens.png' }
+    into 'build/generated/icons/drawable-nodpi'
+}
+preBuild.dependsOn 'bundleCalculator', 'bundleIcon'

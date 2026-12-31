@@ -124,8 +124,17 @@ public class MainActivity extends Activity {
                     v.postVisualStateCallback(1, new WebView.VisualStateCallback() {
                         @Override public void onComplete(long id) {
                             if (isDestroyed()) return;
-                            v.postOnAnimation(() -> {
-                                if (!isDestroyed()) reportFullyDrawn();
+                            // A visual-state callback guarantees the NEXT draw contains
+                            // the committed DOM. Request that frame even on an idle page.
+                            v.post(() -> {
+                                if (isDestroyed()) return;
+                                surface.invalidate();
+                                v.invalidate();
+                                v.postOnAnimationDelayed(() -> {
+                                    if (isDestroyed()) return;
+                                    v.invalidate();
+                                    reportFullyDrawn();
+                                }, 120);
                             });
                             android.util.Log.i("LoanLens", "Ready ms " + (android.os.SystemClock.elapsedRealtime()-launch));
                         }

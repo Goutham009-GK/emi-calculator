@@ -2,6 +2,7 @@ name: LoanLens Android
 on:
   push:
     branches: [android-loanlens]
+    paths: ['android/src/**', 'android/*.gradle', 'index.html', 'lens-192.png', 'manifest.webmanifest', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,13 +18,37 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      - run: gradle -p android assembleDebug
-      - run: |
-          apk=$(find android/build/outputs/apk/debug -name '*.apk' -print -quit)
+      - name: Build signed app or isolated test preview
+        id: build
+        env:
+          KEY_B64: ${{ secrets.LOANLENS_KEYSTORE_BASE64 }}
+          LOANLENS_PASSWORD: ${{ secrets.LOANLENS_PASSWORD }}
+        run: |
+          set -eu
+          version=$((100 + GITHUB_RUN_NUMBER))
+          if [[ -n "$KEY_B64" || -n "$LOANLENS_PASSWORD" ]]; then
+            : "${KEY_B64:?Missing keystore}" "${LOANLENS_PASSWORD:?Missing password}"
+            export LOANLENS_STORE="$RUNNER_TEMP/loanlens.p12"
+            trap 'rm -f "$LOANLENS_STORE"' EXIT
+            umask 077
+            printf %s "$KEY_B64" | base64 --decode > "$LOANLENS_STORE"
+            unset KEY_B64
+            gradle --no-daemon -p android -PloanLensVersion="$version" assembleRelease
+            mode=release
+            name=LoanLens
+          else
+            echo "::notice::Signing secrets absent. Building a separate preview that cannot replace installed data."
+            gradle -p android -PloanLensVersion="$version" -PpreviewId="${GITHUB_RUN_NUMBER}a${GITHUB_RUN_ATTEMPT}" assembleDebug
+            mode=debug
+            name=LoanLens-Preview
+          fi
+          apk=$(find "android/build/outputs/apk/$mode" -name '*.apk' -print -quit)
           unzip -p "$apk" assets/index.html | cmp - index.html
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
-          cp "$apk" LoanLens-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" | grep '^package:'
+          cp "$apk" "$name.apk"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: LoanLens-Android
-          path: LoanLens-debug.apk
+          name: ${{ steps.build.outputs.name }}
+          path: ${{ steps.build.outputs.name }}.apk

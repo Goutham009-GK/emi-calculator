@@ -67,7 +67,27 @@ jobs:
           }
           adb shell am start -W -n $pkg/.MainActivity
           wait_ready
-          adb exec-out screencap -p > start.png
+          capture_calculator() {
+            # Keep the first observation and time any compositor delay separately.
+            python3 - "$1" <<'PY'
+          import io,sys,subprocess,time
+          from PIL import Image
+          name=sys.argv[1]
+          begin=time.monotonic()
+          for attempt in range(10):
+              data=subprocess.check_output(['adb','exec-out','screencap','-p'])
+              im=Image.open(io.BytesIO(data)).convert('RGB')
+              ink=sum(min(pixel)>213 for pixel in im.crop((24,191,146,245)).getdata())
+              if not attempt:
+                  open(name+'-first.png','wb').write(data)
+              if 70<ink<3500 or time.monotonic()-begin>5:
+                  break
+              time.sleep(.45)
+          print('Observed',name,'after',round(time.monotonic()-begin,2),'s, ink',ink)
+          open(name+'.png','wb').write(data)
+          PY
+          }
+          capture_calculator start
           adb shell input tap 284 62
           sleep 2
           adb exec-out screencap -p > dark.png
@@ -88,7 +108,7 @@ jobs:
           adb shell dumpsys package $pkg | grep versionCode
           adb shell am start -W -n $pkg/.MainActivity
           wait_ready
-          adb exec-out screencap -p > restart.png
+          capture_calculator restart
           adb logcat -d -s LoanLens:I chromium:E ActivityTaskManager:I | grep -E 'Ready ms|CONSOLE|Fully drawn' | tail -20 || true
           adb logcat -b crash -d | tail -40 || true
           python3 - <<'PY'
@@ -118,6 +138,8 @@ jobs:
           name: device-evidence-${{ matrix.api }}
           path: |
             start.png
+            start-first.png
+            restart-first.png
             dark.png
             rotated.png
             restart.png

@@ -35,6 +35,11 @@ jobs:
            def check(name,ok):print('CHECK',name,bool(ok));fails.extend([] if ok else [name])
            fails=[]
            check('default','13,327' in val('emi'))
+           for n in ['1000000000000','9007199254740991','1000000000.01']:
+            fill('amount',n);check('limit '+n,val('emi')=='—' and '100 crore' in val('error'))
+           fill('amount','1000000000');check('100 crore allowed',val('emi')!='—')
+           fill('amount','0.01');check('tiny loan',val('emi')!='₹0')
+           p.reload()
            click('ring');check('ring','Interest' in val('part'))
            click('lock');check('lock',p.locator('#amount').is_disabled());click('lock')
            p.locator('[data-lakh="5"]').evaluate('e=>e.click()');check('quick','5,00,000' in val('principal'))
@@ -59,6 +64,7 @@ jobs:
             p.add_script_tag(path='node_modules/axe-core/axe.min.js')
             a=p.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes.map(n=>[n.target,n.failureSummary.slice(0,145)])])")
             print('AXE',dark,a)
+            check('chart label '+str(dark),not any(v[0]=='label-content-name-mismatch' for v in a))
             click('themeToggle')
            p.set_viewport_size({'width':360,'height':800})
            for k,v in [('amount','0'),('amount','-1'),('amount','xyz'),('amount','1.999'),('rateNum','101'),('rateNum','-2'),('years','51'),('months','12'),('fee','150000')]:

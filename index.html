@@ -266,9 +266,10 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 </dialog>
 <script>
 
-const $=id=>document.getElementById(id);let mode='reducing';const number=id=>Number(String($(id).value).replace(/,/g,''))||0;const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const MAX_LOAN=1000000000;
+const $=id=>document.getElementById(id);let mode='reducing';const number=id=>Number(String($(id).value).replace(/,/g,''))||0;const money=n=>n>0&&n<1?(n<0.005?'<₹0.01':exact(n)):'₹'+Math.round(n).toLocaleString('en-IN');
 let privateMode=false;
-try{privateMode=sessionStorage.getItem('loanlens.private')==='1'}catch{}
+try{privateMode=sessionStorage.getItem('loanlens.private')==='1'}catch(err){}
 function validAmount(id){
  return /^(?:\d+|\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test($(id).value.trim());
 }
@@ -285,6 +286,7 @@ const tabs=[...document.querySelectorAll('[data-view]')];
 function navigate(view){
 
  document.body.dataset.screen=view;
+ if(view==='schedule')renderSchedule();
  tabs.forEach(t=>t.setAttribute('aria-current',t.dataset.view===view?'page':'false'));
  window.scrollTo(0,0);
 }
@@ -303,6 +305,7 @@ function chart(){
  $('ring').style.setProperty('--share',share+'%');
  $('percent').textContent=Number((showInterest?100-share:share).toFixed(1))+'%';
  $('part').textContent=showInterest?'Interest':'Principal';
+ $('ring').setAttribute('aria-label',$('percent').textContent+' '+$('part').textContent+'. Show '+(showInterest?'principal':'interest')+' percentage');
 }
 // Backward annuity values avoid accumulating rounding error on long terms.
 function schedule(P,rate,n,flat,emi,extra=0,once=0,when=0){
@@ -339,12 +342,12 @@ function updatePlans(original,modified){
  $('pin').disabled=!current||plans.size>=3;
  $('preview').textContent=current?(scenario?'With prepayments':'Original loan')+' · '+duration(current.term)+' · '+money(current.paid)+' total':'Check your inputs before adding a plan.';
  const choice=$('choice');
- choice.replaceChildren();
+ choice.textContent='';
  if(base)choice.add(new Option('Original loan','base'));
  if(scenario)choice.add(new Option('With prepayments','scenario'));
  for(const [id,x] of plans)choice.add(new Option(titleOf(x,id),id));
  choice.value=scenario?'scenario':base?'base':'';
- page=0;renderSchedule();
+ page=0;if(document.body.dataset.screen==='schedule')renderSchedule();
 }
 function metric(title,value){return '<div><small>'+title+'</small><b>'+value+'</b></div>'}
 function compare(){
@@ -361,7 +364,7 @@ function compare(){
   ${best?'<b style="color:var(--accent)">Lowest cost · '+exact((max-min)/100)+' less than highest</b>':''}
   ${differentCash?'<p>Fees change the payout. This plan gives you <b>'+exact(x.P-x.fee)+'</b> in cash. Check it covers your purchase.</p>':''}
   <div class="stats">${metric('EMI',money(x.emi))}${metric('Payoff',duration(x.term))}
-  ${metric('Interest',money(x.interest))}${metric('Instalments',exact(x.paid))}${metric('Fee',exact(x.fee))}${metric('Interest + fee',exact(x.interest+x.fee))}${metric('Cash received',exact(x.P-x.fee))}${metric('Last payment',exact(x.rows.at(-1).payment))}</div>
+  ${metric('Interest',money(x.interest))}${metric('Instalments',exact(x.paid))}${metric('Fee',exact(x.fee))}${metric('Interest + fee',exact(x.interest+x.fee))}${metric('Cash received',exact(x.P-x.fee))}${metric('Last payment',exact(x.rows[x.rows.length-1].payment))}</div>
   <p>${x.extra?money(x.extra)+' extra monthly':'No monthly extra'}${x.used?' · '+money(x.used)+' after EMI '+x.when:''}</p>
   <button data-open="${id}">View schedule →</button></article>`;
  }).join('');
@@ -398,8 +401,8 @@ function renderSchedule(){
  const sum=key=>money(chunk.reduce((a,row)=>a+row[key],0));
  return `<details><summary>Year ${i+1} · ${sum('payment')} paid</summary>
  <div class="stats">${metric('Principal',sum('principal'))}${metric('Interest',sum('charge'))}
- ${metric('Balance',money(chunk.at(-1).end))}${metric('Months',chunk.length)}</div>
- <button data-year="${i+1}">See months ${chunk[0].i}–${chunk.at(-1).i} ↓</button></details>`;
+ ${metric('Balance',money(chunk[chunk.length-1].end))}${metric('Months',chunk.length)}</div>
+ <button data-year="${i+1}">See months ${chunk[0].i}–${chunk[chunk.length-1].i} ↓</button></details>`;
  }).join('');
  const start=page*12,rows=x.rows.slice(start,start+12);
  $('prev').disabled=!page;$('next').disabled=start+12>=x.term;
@@ -407,7 +410,7 @@ function renderSchedule(){
  $('rows').innerHTML='<table><thead><tr><th>Mo.</th><th>Paid</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>'+
  rows.map(row=>'<tr><th>'+row.i+(row.i===x.when&&x.used?' *':'')+'</th>'+[row.payment,row.principal,row.charge,row.end].map(v=>'<td>'+money(v)+'</td>').join('')+'</tr>').join('')+
  '</tbody><tfoot><tr><td>All</td><td>'+money(x.paid)+'</td><td>'+money(x.P)+'</td><td>'+money(x.interest)+'</td><td>₹0</td></tr></tfoot></table>';
- $('settle').textContent='Regular EMI '+exact(x.emi)+' · Final payment '+exact(x.rows.at(-1).payment)+' · Interest + fee '+exact(x.interest+x.fee);
+ $('settle').textContent='Regular EMI '+exact(x.emi)+' · Final payment '+exact(x.rows[x.rows.length-1].payment)+' · Interest + fee '+exact(x.interest+x.fee);
  $('note').textContent='Each row rounds independently. Calculations keep full precision and the last payment clears the remaining balance. Upfront fees are outside the schedule. '+(x.used?'* Includes '+money(x.used)+' after EMI '+x.when+'. ':'')+(x.flat?'Full flat interest retained. Payments split proportionally. ':'')+'Balance shows principal. Totals cover all months. Individual rounded amounts may differ from their total.';
 }
 $('choice').onchange=()=>{page=0;renderSchedule()};
@@ -428,7 +431,7 @@ function calculate(){
  for(const b of document.querySelectorAll('[data-lakh]')) b.setAttribute('aria-pressed',P===b.dataset.lakh*100000);
  $('precision').textContent=validAmount('amount')&&P>0&&number('loan')!==P?'Between slider values or outside its range. The typed amount is used.':'';
  const valid=id=>$(id).value!=='' && $(id).checkValidity();
- const error=$('fee').value.trim()&&(!validAmount('fee')||number('fee')>=P)&&P>0?'Use a fee below the loan amount, e.g. 1,000.':!validAmount('amount')||P<=0||P>Number.MAX_SAFE_INTEGER?'Enter a positive amount like 150000 or 1,50,000 with up to two decimal places.':
+ const error=$('fee').value.trim()&&(!validAmount('fee')||number('fee')>=P)&&P>0?'Use a fee below the loan amount, e.g. 1,000.':P>MAX_LOAN?'Maximum supported loan is ₹100 crore.':!validAmount('amount')||P<=0?'Enter a positive amount like 150000 or 1,50,000 with up to two decimal places.':
  !valid('rateNum')?'Enter an annual rate from 0 to 100%.':
  !valid('years')||!valid('months')||n<1?'Use 0–50 years and 0–11 extra months, at least one month in total.':'';
  $('error').textContent=error;
@@ -454,9 +457,9 @@ function calculate(){
  const original=schedule(P,rate,n,flat,emi);
  if(!checked||(!$('extra').value.trim()&&!$('once').value.trim())){updatePlans(original);return}
  const extra=number('extra'),once=number('once'),when=number('when');
- const invalid=['extra','once'].some(id=>$(id).value.trim()&&(!validAmount(id)||number(id)>Number.MAX_SAFE_INTEGER));
+ const invalid=['extra','once'].some(id=>$(id).value.trim()&&(!validAmount(id)||number(id)>MAX_LOAN));
  if(invalid||!(extra||once)||once&&(!Number.isInteger(when)||when<1||when>n)){
-  result.textContent=invalid||!(extra||once)?'Enter a positive monthly or one-time amount like 5000 or 5,000.':'Choose an EMI from 1 to '+n+'.';
+  result.textContent=invalid||!(extra||once)?'Enter a positive monthly or one-time amount up to ₹100 crore.':'Choose an EMI from 1 to '+n+'.';
   updatePlans(null);$('pin').disabled=true;$('preview').textContent='Correct the prepayment to add this plan.';return;
  }
  const x=schedule(P,rate,n,flat,emi,extra,once,when);
@@ -467,7 +470,7 @@ function calculate(){
  <div class="row"><span><small>Original total</small><b>${exact(total)}</b></span><span><small>New total</small><b>${exact(x.paid)}</b></span></div>
  <div>Monthly incl. extra <b>${money(Math.min(emi+extra,x.rows[0].payment))}</b></div>
  ${once?'<div>One-time paid <b>'+money(x.used)+'</b></div>':''}
- <div>Final payment <b>${exact(x.rows.at(-1).payment)}</b></div>
+ <div>Final payment <b>${exact(x.rows[x.rows.length-1].payment)}</b></div>
  <p>Savings use unrounded payments. Rounded figures can differ slightly.</p>
  `+
  (once>x.used+.005?'<p>Only the amount still due is applied. The loan ends in month '+x.term+'.</p>':'');
@@ -491,8 +494,8 @@ for(const input of document.querySelectorAll('input:not(#offer):not(dialog input
 };
 for(const id of ['amount','extra','once','fee'])$(id).onblur=()=>{
  if(!validAmount(id))return;
- const raw=$(id).value.trim().replaceAll(',','');
- if(/^\d+(\.\d{0,2})?$/.test(raw)&&number(id)<=Number.MAX_SAFE_INTEGER)
+ const raw=$(id).value.trim().replace(/,/g,'');
+ if(/^\d+(\.\d{0,2})?$/.test(raw)&&number(id)<=MAX_LOAN)
  $(id).value=number(id).toLocaleString('en-IN',{maximumFractionDigits:2});
  calculate();
 };
@@ -568,7 +571,7 @@ for(const track of document.querySelectorAll('.track')){
  track.onlostpointercapture=()=>drag=null;
 }
 syncControls();
-const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}let savedTheme='light';try{savedTheme=localStorage.getItem('emi-theme')||'light'}catch{}applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';try{localStorage.setItem('emi-theme',next)}catch{}applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const themeToggle=$('themeToggle');function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');themeToggle.textContent=theme==='dark'?'☀':'☾';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0d1422':'#172b4d'}let savedTheme='light';try{savedTheme=localStorage.getItem('emi-theme')||'light'}catch(err){}applyTheme(savedTheme);themeToggle.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';try{localStorage.setItem('emi-theme',next)}catch(err){}applyTheme(next)});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 function lines(x){
  return ['LoanLens | Loan estimate',money(x.P)+' at '+x.rate+'% p.a. ('+(x.flat?'flat':'reducing')+') for '+duration(x.n),
  'EMI '+money(x.emi)+' | Monthly extra '+money(x.extra),
@@ -596,7 +599,7 @@ function pdf(x){
  for(let i=0;i<pages;i++){
   let stream='0.06 0.18 0.27 rg 0 786 595 56 re f\n';
   function label(a,b,size,t,color='0.07 0.18 0.26'){
-   t=String(t).replaceAll('₹','INR ').replace(/[^ -~]/g,' ').replace(/[()\\]/g,'\\$&');
+   t=String(t).replace(/₹/g,'INR ').replace(/[^ -~]/g,' ').replace(/[()\\]/g,'\\$&');
    stream+=color+' rg BT /F '+size+' Tf '+a+' '+b+' Td ('+t+') Tj ET\n';
   }
   label(30,807,18,'LoanLens   /   Repayment schedule','1 1 1');
@@ -654,7 +657,7 @@ function workbook(x){
  const rows=[columns,...x.rows.map(amounts),totals(x),...lines(x).map(t=>[t])];
  const xml=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>{
  const ref=String.fromCharCode(65+j)+(i+1);
- return '<c r="'+ref+'" '+(typeof v==='number'?'t="n"><v>'+v.toFixed(2)+'</v>':'t="inlineStr"><is><t>'+v.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</t></is>')+'</c>';
+ return '<c r="'+ref+'" '+(typeof v==='number'?'t="n"><v>'+v.toFixed(2)+'</v>':'t="inlineStr"><is><t>'+v.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</t></is>')+'</c>';
  }).join('')+'</row>').join('');
  return zip({
  '[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
@@ -669,7 +672,7 @@ let vault={named:[],recent:[],remember:false},timer;
 function persist(){
  if(privateMode)return false;
  try{localStorage.setItem(storageKey,JSON.stringify(vault));return true}
- catch{$('warning').textContent='Storage unavailable. Changes may only last for this session.';return false}
+ catch(err){$('warning').textContent='Storage unavailable. Changes may only last for this session.';return false}
 }
 function validEntry(t){
  return t&&(t.fee===undefined||Number.isFinite(t.fee)&&t.fee>=0&&t.fee<t.P)&&typeof t.flat==='boolean'&&Number.isInteger(t.n)&&t.n>=1&&t.n<=611&&t.P>0&&t.rate<=100&&
@@ -680,7 +683,7 @@ try{
  if(data&&Array.isArray(data.named)&&Array.isArray(data.recent)){
   vault={named:data.named.filter(validEntry),recent:data.recent.filter(validEntry).slice(0,20),remember:data.remember===true};
  }
-}catch{$('warning').textContent='Could not load local history.'}
+}catch(err){$('warning').textContent='Could not load local history.'}
 function entry(x){
  const {P,rate,n,flat,extra,once,when}=x;
  return {P,rate,n,flat,extra,once,fee:x.fee||0,when:once?when:1};
@@ -726,7 +729,7 @@ function drawLibrary(){
  $('saveLoan').disabled=!x;
  $('activePlan').textContent=x?'Saving · '+planLabel(x,document.body.dataset.screen==='schedule'?$('choice').value:scenario?'scenario':'base'):'Correct your loan or prepayment inputs to save.';
  for(const key of ['named','recent']){
-  const root=$(key);root.replaceChildren();
+  const root=$(key);root.textContent='';
   if(!vault[key].length)root.textContent=key==='named'?'No saved loans yet.':'No recent calculations.';
   for(const t of vault[key]){
    const card=document.createElement('article');
@@ -769,7 +772,7 @@ $('privateToggle').onclick=()=>{
  if(!confirm(privateMode?'Exit private mode and discard these inputs and comparisons?':'Start fresh without saving loan history? Inputs reset. Saved comparisons return on exit. Existing history stays on this device.'))return;
  clearTimeout(timer);changed=false;privateMode=!privateMode;
  $('quotes').dispatchEvent(new Event('quote-reset'));
- try{sessionStorage.setItem('loanlens.private',privateMode?'1':'0')}catch{}
+ try{sessionStorage.setItem('loanlens.private',privateMode?'1':'0')}catch(err){}
  plans.clear();serial=0;stack.length=0;locked=false;
  $('offer').value='';$('summaryText').value='';$('loanName').value='';
  $('reset').onclick();compare();syncControls();privacyUI();loadOffers();navigate('calc');
@@ -780,7 +783,7 @@ function storeOffers(){
  try{
  localStorage.setItem(offersKey,JSON.stringify([...plans.values()].map(x=>({...entry(x),title:x.title,time:Date.now()}))));
  $('retention').textContent='Offers saved on this device, separately from history.';
- }catch{$('retention').textContent='Could not save changes on this device.'}
+ }catch(err){$('retention').textContent='Could not save changes on this device.'}
 }
 function loadOffers(){
  $('retention').textContent=privateMode?'Private · Temporary offers only.':'Offers saved on this device, separately from history.';
@@ -788,12 +791,13 @@ function loadOffers(){
  try{
  const data=JSON.parse(localStorage.getItem(offersKey)||'[]');
  for(const t of data.filter(validEntry).slice(0,3)){
+  if(t.P>MAX_LOAN){$('retention').textContent='A saved comparison exceeds ₹100 crore.';continue;}
  const {P,rate,n,flat,extra,once,when}=t,r=rate/1200;
  const emi=flat?P/n+P*r:r?P*r/-Math.expm1(-n*Math.log1p(r)):P/n;
  const id=String(++serial);
  plans.set(id,{...schedule(P,rate,n,flat,emi,extra,once,when),fee:t.fee||0,title:String(t.title||'Plan '+id).slice(0,32)});
  }
- }catch{$('retention').textContent='Could not read saved offers.'}
+ }catch(err){$('retention').textContent='Could not read saved offers.'}
  compare();calculate();
 }
 privacyUI();loadOffers();
@@ -814,7 +818,7 @@ $('send').onclick=async()=>{
 };
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('summaryText').value);$('shareMsg').textContent='Copied.'}
- catch{$('summaryText').select();$('shareMsg').textContent='Select Copy on your device.'}
+ catch(err){$('summaryText').select();$('shareMsg').textContent='Select Copy on your device.'}
 };
 // Dealer quotes use integer paise for cash totals and monthly annuity math for rates.
 function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
@@ -839,7 +843,7 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
   const v=el.value.trim().replace(/^₹\s*/,'');
   if(!el.value.trim()&&optional)return 0;
   if(!/^(?:\d+|\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(v))return NaN;
-  const amount=Number(v.replaceAll(',',''));
+  const amount=Number(v.replace(/,/g,''));
   return amount<=1e10?Math.round(amount*100):NaN;
  };
  function render(){
@@ -942,7 +946,7 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
   if(privateMode||dirty&&!confirm('Replace unsaved edits with this comparison?'))return;
   clear();
   $('qPrice').value=record.price;$('qDown').value=record.down;title.value=record.title;
-  rows.replaceChildren();
+  rows.textContent='';
   for(const values of record.cards){
    add();
    fieldsOf(rows.lastElementChild).forEach((field,i)=>field.value=values[i]);
@@ -956,12 +960,12 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
    const current=sets.find(v=>v.id===record.id);
    if(JSON.stringify(current)!==JSON.stringify(record)){refresh();message.textContent='The saved copy changed. Reopen it first.';return}
    localStorage.setItem(key,JSON.stringify(sets.filter(v=>v.id!==record.id)));
-   if(editing?.id===record.id){editor(null);dirty=true}
+   if((editing && editing.id)===record.id){editor(null);dirty=true}
    refresh();message.textContent='Saved copy deleted. Current inputs stay until cleared.';
-  }catch{message.textContent='Could not delete the saved comparison.'}
+  }catch(err){message.textContent='Could not delete the saved comparison.'}
  }
  function refresh(){
-  saved.replaceChildren();
+  saved.textContent='';
   $('qShelf').hidden=$('qStorage').hidden=privateMode;
   if(privateMode)return;
   try{
@@ -977,7 +981,7 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
     }
     saved.append(block);
    }
-  }catch{saved.textContent='Cannot read comparisons on this browser.'}
+  }catch(err){saved.textContent='Cannot read comparisons on this browser.'}
  }
  function saveSet(copy){
   if(privateMode||$('qSave').disabled)return;
@@ -988,18 +992,18 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
    if(prior&&JSON.stringify(sets.find(v=>v.id===prior.id))!==JSON.stringify(prior)){
     refresh();message.textContent='Saved copy changed. Save as new to keep these edits.';return;
    }
-   if(sets.some(v=>v.id!==prior?.id&&v.title.toLowerCase()===name.toLowerCase())){
+   if(sets.some(v=>v.id!==(prior && prior.id)&&v.title.toLowerCase()===name.toLowerCase())){
     message.textContent='Choose a different name or open the saved comparison to update it.';return;
    }
-   const record={id:prior?.id||crypto.randomUUID(),title:name,price:$('qPrice').value,down:$('qDown').value,
+   const record={id:(prior && prior.id)||Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>('0'+v.toString(16)).slice(-2)).join(''),title:name,price:$('qPrice').value,down:$('qDown').value,
     cards:[...rows.children].map(card=>fieldsOf(card).map(field=>field.value))};
    localStorage.setItem(key,JSON.stringify([record,...sets.filter(v=>v.id!==record.id)]));
    editor(record);dirty=false;refresh();message.textContent='Saved on this device · '+name;
-  }catch{message.textContent='Could not save here. Keep this tab open or copy the figures.'}
+  }catch(err){message.textContent='Could not save here. Keep this tab open or copy the figures.'}
  }
  function mark(){dirty=true;message.textContent=privateMode?'':editing?'Unsaved edits · Update to keep changes.':''}
  function clear(){
-  form.reset();rows.replaceChildren();title.value='';editor(null);
+  form.reset();rows.textContent='';title.value='';editor(null);
   message.textContent='';$('qShelf').open=false;add();dirty=false;dialog.scrollTop=0;
  }
  $('qJump').onclick=()=>{results.focus();results.scrollIntoView({block:'start'})};

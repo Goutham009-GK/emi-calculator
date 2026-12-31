@@ -6,8 +6,29 @@ android {
         applicationId 'io.github.goutham009_gk.loanlens'
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode (project.findProperty('loanLensVersion') ?: '2').toInteger()
+        versionName '1.1'
+    }
+    signingConfigs {
+        if (System.getenv('LOANLENS_STORE')) {
+            stable {
+                storeFile file(System.getenv('LOANLENS_STORE'))
+                storePassword System.getenv('LOANLENS_PASSWORD')
+                keyAlias 'loanlens'
+                keyPassword System.getenv('LOANLENS_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (project.hasProperty('previewId')) {
+                applicationIdSuffix ".preview.r${project.property('previewId')}"
+                versionNameSuffix '-preview'
+            }
+        }
+        release {
+            if (System.getenv('LOANLENS_STORE')) signingConfig signingConfigs.stable
+        }
     }
     sourceSets.main.assets.srcDir 'build/generated/site'
     sourceSets.main.res.srcDir 'build/generated/icons'

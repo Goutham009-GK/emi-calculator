@@ -379,7 +379,7 @@ $('pin').onclick=()=>{
  if([...plans.values()].some(p=>p.title.toLowerCase()===title.toLowerCase())){
   $('retention').textContent='That name is already used. Enter another offer name.';return;
  }
- const x={...current,title};
+ const x=Object.assign({},current,{title});
  $('offer').value='';plans.set(id,x);$('choice').add(new Option(x.title,id));compare();storeOffers();
 };
 $('comparison').onclick=e=>{
@@ -482,7 +482,7 @@ for(const id of ['reducing','flat'])$(id).onclick=()=>{mode=id;calculate()};
 for(const b of document.querySelectorAll('[data-lakh]')) b.onclick=()=>{
  $('amount').value=(b.dataset.lakh*100000).toLocaleString('en-IN');calculate();
 };
-for(const input of document.querySelectorAll('input:not(#offer):not(dialog input)')) input.oninput=()=>{
+for(const input of Array.from(document.querySelectorAll('input:not(#offer)')).filter(el=>!el.closest('dialog'))) input.oninput=()=>{
  if(input.id==='loan')$('amount').value=number('loan').toLocaleString('en-IN');
  if(input.id==='rate')$('rateNum').value=input.value;
  if(input.id==='length'){
@@ -698,7 +698,7 @@ function remember(){
  if(privateMode||!x||!vault.remember)return;
  const item=entry(x);
  vault.recent=vault.recent.filter(t=>!Object.keys(item).every(k=>item[k]===t[k]));
- vault.recent.unshift({...item,time:Date.now()});
+ vault.recent.unshift(Object.assign({},item,{time:Date.now()}));
  vault.recent.length=Math.min(20,vault.recent.length);
  persist();
 }
@@ -753,7 +753,7 @@ $('openLibrary').onclick=()=>{if(privateMode)return;
 $('saveForm').onsubmit=e=>{
  e.preventDefault();if(privateMode)return;const x=saveTarget(),name=$('loanName').value.trim();
  if(!x||!name){$('savedMsg').textContent='Enter a loan name.';return}
- vault.named.unshift({...entry(x),name,time:Date.now()});
+ vault.named.unshift(Object.assign({},entry(x),{name,time:Date.now()}));
  $('savedMsg').textContent=persist()?'Saved '+name+'.':'Saved for this session.';
  $('loanName').value='';drawLibrary();
 };
@@ -781,7 +781,7 @@ const offersKey='loanlens.offers.v5';
 function storeOffers(){
  if(privateMode)return;
  try{
- localStorage.setItem(offersKey,JSON.stringify([...plans.values()].map(x=>({...entry(x),title:x.title,time:Date.now()}))));
+ localStorage.setItem(offersKey,JSON.stringify([...plans.values()].map(x=>Object.assign({},entry(x),{title:x.title,time:Date.now()}))));
  $('retention').textContent='Offers saved on this device, separately from history.';
  }catch(err){$('retention').textContent='Could not save changes on this device.'}
 }
@@ -795,7 +795,7 @@ function loadOffers(){
  const {P,rate,n,flat,extra,once,when}=t,r=rate/1200;
  const emi=flat?P/n+P*r:r?P*r/-Math.expm1(-n*Math.log1p(r)):P/n;
  const id=String(++serial);
- plans.set(id,{...schedule(P,rate,n,flat,emi,extra,once,when),fee:t.fee||0,title:String(t.title||'Plan '+id).slice(0,32)});
+ plans.set(id,Object.assign(schedule(P,rate,n,flat,emi,extra,once,when),{fee:t.fee||0,title:String(t.title||'Plan '+id).slice(0,32)}));
  }
  }catch(err){$('retention').textContent='Could not read saved offers.'}
  compare();calculate();
@@ -880,7 +880,7 @@ function quoteMath(price,down,emi,n,financed,upfront,rate,flat){
    const flat=card.querySelector('select').value==='flat';
    const x=quoteMath(price,actual,emi,n,f,u,rate,flat);
    note.textContent=x.interest<0?'Short by '+rupees(-x.interest):'Total outlay · '+rupees(x.total);
-   offers.push({...x,name,n,emi,rate,flat,actual,f,u});
+   offers.push(Object.assign({},x,{name,n,emi,rate,flat,actual,f,u}));
   });
   $('qAdd').disabled=rows.children.length>=3;
   $('qJump').hidden=offers.length===0;

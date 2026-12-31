@@ -75,7 +75,7 @@ public class MainActivity extends Activity {
     private void openCalculator(android.widget.TextView loading, long launch, boolean dark) {
         if (isDestroyed() || isFinishing()) return;
         page = new WebView(this);
-        surface.addView(page, 0);
+        surface.addView(page);
         loading.setBackgroundColor(dark ? 0xff0d1422 : 0xfff1f5f7);
         applyBars(dark);
         WebSettings settings = page.getSettings();
@@ -115,14 +115,18 @@ public class MainActivity extends Activity {
                 v.evaluateJavascript("document.getElementById('emi') && !!document.getElementById('emi').textContent", result -> {
                     if (isDestroyed()) return;
                     if (!"true".equals(result)) {
+                        loading.bringToFront();
                         loading.setText("Calculator unavailable. Update Android System WebView and reopen LoanLens.");
                         return;
                     }
+                    // Do not mutate the view hierarchy during a WebView draw callback.
+                    surface.removeView(loading);
                     v.postVisualStateCallback(1, new WebView.VisualStateCallback() {
                         @Override public void onComplete(long id) {
                             if (isDestroyed()) return;
-                            surface.removeView(loading);
-                            reportFullyDrawn();
+                            v.postOnAnimation(() -> {
+                                if (!isDestroyed()) reportFullyDrawn();
+                            });
                             android.util.Log.i("LoanLens", "Ready ms " + (android.os.SystemClock.elapsedRealtime()-launch));
                         }
                     });

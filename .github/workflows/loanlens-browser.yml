@@ -1,0 +1,91 @@
+name: Browser QA
+on:
+  push:
+    branches: [android-loanlens]
+    paths: [index.html, .github/workflows/loanlens-browser.yml]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install playwright openpyxl pypdf
+          npm install --no-save axe-core
+          python -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from openpyxl import load_workbook
+          from pypdf import PdfReader
+          import time,statistics,json
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+           p=b.new_page(viewport={'width':360,'height':800})
+           p.set_default_timeout(4000)
+           p.on('dialog',lambda d:d.accept())
+           errors=[]
+           p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto('http://localhost:8080/')
+           click=lambda id:p.locator('#'+id).evaluate('e=>e.click()')
+           val=lambda id:p.locator('#'+id).inner_text()
+           def fill(id,v):p.locator('#'+id).fill(str(v))
+           def tab(t):p.click('[data-view='+t+']')
+           def check(name,ok):print('CHECK',name,bool(ok));fails.extend([] if ok else [name])
+           fails=[]
+           check('default','13,327' in val('emi'))
+           for dark in range(2):
+            for w,h in [(320,640),(360,800),(412,915),(800,360),(1024,768)]:
+             p.set_viewport_size({'width':w,'height':h})
+             for t in ['calc','pay','compare','schedule']:
+              tab(t)
+              check('width %s %s %s'%(dark,w,t),p.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+            tab('calc')
+            p.add_script_tag(path='node_modules/axe-core/axe.min.js')
+            a=p.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target)])")
+            print('AXE',dark,a)
+            click('themeToggle')
+           p.set_viewport_size({'width':360,'height':800})
+           for k,v in [('amount','0'),('amount','-1'),('amount','xyz'),('amount','1.999'),('rateNum','101'),('rateNum','-2'),('years','51'),('months','12'),('fee','150000')]:
+            fill(k,v);check(k+v,val('emi')=='—');p.reload()
+           result=p.evaluate("""()=>{
+           let bad=[],times=[],groups=[0,0,0,0,0,0,0,0]
+           for(let i=0;i<1000;i++){
+           const g=[200,400,550,700,800,900,950,1000].findIndex(x=>i<x);groups[g]++
+           const P=[74000,500000,5000000,104000,2500000,100000,10000000,150000][g]+i*137
+           const n=[12,60,360,24,120,36,240,18][g],rate=i%17===0?0:5+i%170/10,r=rate/1200
+           const flat=i%3===0
+           for(const [k,v] of Object.entries({amount:P,rateNum:rate,years:Math.floor(n/12),months:n%12}))document.getElementById(k).value=v
+           const start=performance.now();document.getElementById(flat?'flat':'reducing').click();times.push(performance.now()-start)
+           const ref=flat?P/n+P*r:r?P*r/(1-(1+r)**(-n)):P/n
+           if(Math.abs(+document.querySelector('#emi').textContent.replace(/[^0-9]/g,'')-ref)>.50001)bad.push(i)
+           }
+           return [groups,bad.length,bad.slice(0,5),times.sort((a,b)=>a-b)[949]]
+           }""")
+           print('PROFILES groups/errors/examples/p95 JS ms',result);check('1000',result[1]==0)
+           p.reload()
+           click('openLibrary');fill('loanName','QA loan');click('saveLoan');p.reload();click('openLibrary')
+           check('restore library','QA loan' in val('named'))
+           p.keyboard.press('Escape');click('privateToggle');fill('amount','987654')
+           p.wait_for_timeout(1300)
+           check('private',p.evaluate("!JSON.stringify(localStorage).includes('987654') && document.querySelector('#openLibrary').hidden"))
+           click('privateToggle');click('qOpen');fill('qPrice',104000);fill('qDown',30000)
+           check('bike','74,000' in val('qNeed'))
+           for i,(e,n) in enumerate([(7380,12),(5230,18),(4110,24)]):
+            if i:click('qAdd')
+            for j,v in enumerate([e,n]):p.locator('#qRows input').nth(i*7+j).fill(str(v))
+           print('BIKE',val('qResults')[:500])
+           p.keyboard.press('Escape');tab('pay');fill('extra','5000');check('prepay','saved' in val('extraResult'))
+           tab('compare');click('pin');check('compare',len(val('comparison'))>10)
+           tab('schedule')
+           for k in ['pdf','excel']:
+            with p.expect_download() as d:click(k)
+            f='out.'+('pdf' if k=='pdf' else 'xlsx');d.value.save_as(f)
+            if k=='pdf':check(k,'LoanLens' in PdfReader(f).pages[0].extract_text())
+            else:check(k,load_workbook(f).active['A1'].value=='Month')
+           click('share');check('share',len(p.locator('#summaryText').input_value())>30)
+           p.keyboard.press('Escape');tab('calc');click('openLibrary')
+           print('STRESS',p.evaluate("""()=>{const start=performance.now();for(let i=0;i<200;i++){document.querySelector('#loanName').value='test'+i;document.querySelector('#saveLoan').click()}return [document.querySelector('#named').children.length,performance.now()-start]}"""))
+           p.reload();click('openLibrary');check('200 saves',p.locator('#named').inner_text().find('test199')>=0)
+           print('RESULT',fails,errors[:5]);assert not fails and not errors
+          PY

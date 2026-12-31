@@ -17,7 +17,7 @@ button:active{transform:scale(.97)}
 section{padding:18px;border-radius:22px;border:1px solid var(--edge);background:var(--paper);margin-bottom:12px}
 .hero{color:white;background:radial-gradient(ellipse at 100% 0,#195565,transparent 65%),#112d45;border-color:#244157}
 .hero small{color:#c9dce7;font-size:13px}
-#emi{display:block;font-size:clamp(26px,8vw,36px);letter-spacing:-1px;overflow-wrap:anywhere;margin:2px 0}
+#emi{display:block;font-size:26px;font-size:clamp(26px,8vw,36px);letter-spacing:-1px;overflow-wrap:anywhere;margin:2px 0}
 #ring{flex:none;width:94px;height:94px;border-radius:50%;background:conic-gradient(#5ee2bf var(--share),#ffba74 0);display:grid;place-items:center;padding:9px}
 #ring span{background:#15374c;border-radius:50%;width:100%;height:100%;display:grid;align-content:center;font-size:11px;color:#d9edf4}
 #ring b{color:white;font-size:18px}
@@ -75,15 +75,15 @@ tfoot td,.best{background:var(--soft);color:var(--accent);font-weight:700}
 @media(max-width:500px){#rows table{font-size:12px}#rows td,#rows th{padding:10px 4px}}
 body{padding:16px 14px calc(108px + env(safe-area-inset-bottom))}
 main{display:block;max-width:620px}
-section{margin-bottom:16px;padding:clamp(15px,4vw,24px);box-shadow:0 4px 16px #102d4506}
+section{margin-bottom:16px;padding:15px;padding:clamp(15px,4vw,24px);box-shadow:0 4px 16px #102d4506}
 h2{font-size:19px;letter-spacing:-.4px}.tools h2{font-size:17px}
 button,select,input:not([type=range]),#themeToggle{min-height:46px}
 .field{margin-top:20px}
-#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,650px);background:var(--paper);border:1px solid var(--edge);border-bottom:0;border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));margin:0;gap:2px;box-shadow:0 -5px 22px #0e283911;z-index:5}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:650px;background:var(--paper);border:1px solid var(--edge);border-bottom:0;border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));margin:0;gap:2px;box-shadow:0 -5px 22px #0e283911;z-index:5}
 #dock button{display:grid;justify-items:center;gap:4px;background:none;color:var(--muted);font-size:12px;padding:7px 0;min-width:0;border-radius:15px}
 #dock button[aria-current=page]{background:#087568;color:white}
 #dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body:not([data-screen=calc]) :is(.inputs,#reset),body:not([data-screen=pay]) #extraCard,body:not([data-screen=compare]) #plans,body:not([data-screen=schedule]) :is(#ledger,#empty),body[data-screen=calc] #fold,body:not([data-screen=calc]) .collapsed #breakdown{display:none}
+body:not([data-screen=calc]) .inputs,body:not([data-screen=calc]) #reset,body:not([data-screen=pay]) #extraCard,body:not([data-screen=compare]) #plans,body:not([data-screen=schedule]) #ledger,body:not([data-screen=schedule]) #empty,body[data-screen=calc] #fold,body:not([data-screen=calc]) .collapsed #breakdown{display:none}
 #fold{width:100%;background:none;color:white;text-align:left;padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #fold span{font-size:14px;overflow-wrap:anywhere}
 #fold:after{content:'−';font-size:22px}.collapsed #fold:after{content:'+'}
@@ -107,7 +107,7 @@ details{padding:0 10px;margin:12px 0}
 body:not([data-screen=calc]) #reset{display:none}
 @media(prefers-reduced-motion:no-preference){.inputs,.wide,#extraCard{animation:enter .2s ease-out}@keyframes enter{from{opacity:.45;transform:translateY(5px)}}}
 @media(max-width:370px){.tools button{padding:0 8px}.tools h2{font-size:15px}.pair label{font-size:12px!important}#ledger td,#ledger th{font-size:11px;padding:11px 3px}}
-dialog{width:min(94vw,480px);max-height:86dvh;padding:18px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:22px;overscroll-behavior:contain}
+dialog{width:94vw;max-width:480px;max-height:86vh;max-height:86dvh;padding:18px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:22px;overscroll-behavior:contain}
 dialog::backdrop{background:#071927aa}
 body:has(dialog[open]){overflow:hidden}
 dialog p{margin:9px 0}dialog b{overflow-wrap:anywhere}
@@ -127,7 +127,7 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 #costs,#settle{color:var(--accent);font-weight:600;margin:10px 0}
 #extraCard button{width:100%}
 #qOpen,#qCompare{display:block;width:100%;margin:12px 0;color:var(--accent);font-weight:650;padding:10px}
-#quotes{width:min(96vw,540px);overflow:auto}
+#quotes{width:96vw;max-width:540px;overflow:auto}
 #quotes .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
 #quotes input,#quotes select{font-size:16px;min-width:0;width:100%;padding:8px;min-height:44px}
 #quotes select{margin-top:6px;color:var(--ink);background:var(--soft);border:0;border-radius:10px}
@@ -155,7 +155,7 @@ dialog #remember{width:20px;min-height:20px;vertical-align:middle;accent-color:v
 #quotes summary{font-size:14px}
 #quotes details{margin:10px 0}
 @media(max-width:420px){
- #quotes{width:100%;max-width:100%;max-height:94dvh;margin:auto auto 0;border-radius:20px 20px 0 0;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
+ #quotes{width:100%;max-width:100%;max-height:94vh;max-height:94dvh;margin:auto auto 0;border-radius:20px 20px 0 0;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
  #quotes article{padding:10px}
  #quotes .stats b{font-size:15px}
  #quotes .pair{gap:8px}
@@ -781,7 +781,10 @@ const offersKey='loanlens.offers.v5';
 function storeOffers(){
  if(privateMode)return;
  try{
- localStorage.setItem(offersKey,JSON.stringify([...plans.values()].map(x=>Object.assign({},entry(x),{title:x.title,time:Date.now()}))));
+ const saved=JSON.parse(localStorage.getItem(offersKey)||'[]');
+ const legacy=Array.isArray(saved)?saved.filter(t=>validEntry(t)&&t.P>MAX_LOAN):[];
+ const current=[...plans.values()].map(x=>Object.assign({},entry(x),{title:x.title,time:Date.now()}));
+ localStorage.setItem(offersKey,JSON.stringify(current.concat(legacy)));
  $('retention').textContent='Offers saved on this device, separately from history.';
  }catch(err){$('retention').textContent='Could not save changes on this device.'}
 }
@@ -790,7 +793,7 @@ function loadOffers(){
  if(privateMode)return;
  try{
  const data=JSON.parse(localStorage.getItem(offersKey)||'[]');
- for(const t of data.filter(validEntry).slice(0,3)){
+ for(const t of data.filter(validEntry)){
   if(t.P>MAX_LOAN){$('retention').textContent='A saved comparison exceeds ₹100 crore.';continue;}
  const {P,rate,n,flat,extra,once,when}=t,r=rate/1200;
  const emi=flat?P/n+P*r:r?P*r/-Math.expm1(-n*Math.log1p(r)):P/n;
@@ -798,7 +801,7 @@ function loadOffers(){
  plans.set(id,Object.assign(schedule(P,rate,n,flat,emi,extra,once,when),{fee:t.fee||0,title:String(t.title||'Plan '+id).slice(0,32)}));
  }
  }catch(err){$('retention').textContent='Could not read saved offers.'}
- compare();calculate();
+ compare();if(plans.size)calculate();
 }
 privacyUI();loadOffers();
 if(!privateMode&&vault.remember&&vault.recent.length)restore(vault.recent[0],true);

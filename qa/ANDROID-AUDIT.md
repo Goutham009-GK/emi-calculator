@@ -1,5 +1,16 @@
 # LoanLens Android QA • 31 December 2026
 
+## Retest • 1.1 preview 121
+
+**Ready for testing. Hold public release.** The [verified preview](https://github.com/Goutham009-GK/emi-calculator/actions/runs/52924673023) installs separately and starts with empty storage. Keep the old app installed. Its old signing key was not available. No changes were deployed to the website.
+
+- A1 passed on Android 8, 11, 15 and 16. [Emulator logs and screenshots](https://github.com/Goutham009-GK/emi-calculator/actions/runs/52924773314) show ₹13,327 at launch and after upgrading, dark mode, matching system bars and resume. API 26 used mobile data off and an internet permission check. Other images disabled Wi-Fi and mobile data. Compatibility changes include simpler selectors, legacy JS operations and CSS fallbacks.
+- A2 partially resolved. Each test job installed release version 2 and updated to version 3 signed with the same temporary QA key. Theme persistence verified. Named-loan migration between real releases is still untested. The [one-time signing setup](../android/README.md) requires the owner's key and private backup. Preview builds intentionally use isolated IDs.
+- A3 and A4 passed [88 browser checks and both theme scans](https://github.com/Goutham009-GK/emi-calculator/actions/runs/52923731285). Chart names include the displayed text. The calculator caps principal and additional payments at ₹100 crore, warns above the cap and displays sub-rupee estimates. 12,004 schedules, 12,004 dealer cases and 1,000 scripted inputs passed. An extra 1,000 calculator cases at the cap passed locally.
+- A5 remains open. The native first screen appeared in 0.63–1.17 seconds on the final emulator matrix. The WebView ready signal took 2.07–7.14 seconds. Screenshots sometimes lagged this signal, notably on Android 11. The test retains first frames and checks for the EMI on subsequent captures. Passing this check does not certify a two-second interactive launch. Profile physical devices before release.
+
+## Original audit before fixes
+
 **Hold public release.** The app code tested is the system-bar build bb4bf2c on android-loanlens. Changes during the audit add tests and documentation only. The packaged calculator matched the checked source. No release build, customer records or real user ratings were involved.
 
 ## Evidence and open defects

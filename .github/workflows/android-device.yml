@@ -2,7 +2,7 @@ name: Android device checks
 on:
   push:
     branches: [android-loanlens]
-    paths: ['android/**', 'index.html', '.github/workflows/android-device.yml']
+    paths: ['android/src/**', 'android/*.gradle', 'index.html', '.github/workflows/android-device.yml']
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 30]
+        api: [35, 30, 26, 36]
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -24,8 +24,15 @@ jobs:
           gradle-version: '8.11.1'
       - run: |
           pip install pillow
-          gradle -p android assembleDebug
-          cp android/build/outputs/apk/debug/*.apk test.apk
+          export LOANLENS_STORE="$RUNNER_TEMP/qa.p12"
+          export LOANLENS_PASSWORD="$(openssl rand -hex 20)"
+          keytool -genkeypair -keystore "$LOANLENS_STORE" -storetype PKCS12 -alias loanlens -keyalg RSA -keysize 2048 -validity 3 -dname "CN=Discardable QA" -storepass:env LOANLENS_PASSWORD
+          for v in 2 3; do
+            gradle -p android -PloanLensVersion=$v assembleRelease
+            cp android/build/outputs/apk/release/*.apk test$v.apk
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify test$v.apk
+          done
+          rm "$LOANLENS_STORE"
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -34,7 +41,8 @@ jobs:
           pkg=io.github.goutham009_gk.loanlens
           adb shell wm size 320x640
           adb shell wm density 160
-          adb install test.apk
+          adb install test2.apk
+          adb shell dumpsys webviewupdate | head -10
           adb shell svc wifi disable
           adb shell svc data disable
           adb shell am start -W -n $pkg/.MainActivity
@@ -56,16 +64,22 @@ jobs:
           adb exec-out screencap -p > resume.png
           adb shell dumpsys meminfo $pkg | head -40
           adb shell am force-stop $pkg
-          adb install -r test.apk
+          adb install -r test3.apk
+          adb shell dumpsys package $pkg | grep versionCode
           adb shell am start -W -n $pkg/.MainActivity
           sleep 4
           adb exec-out screencap -p > restart.png
+          adb logcat -d -s LoanLens:I chromium:E ActivityTaskManager:I | grep -E 'Ready ms|CONSOLE|Fully drawn' | tail -20 || true
           adb logcat -b crash -d | tail -40
           python3 - <<'PY'
           from PIL import Image
           for name in ['start','dark','resume','restart']:
               im=Image.open(name+'.png').convert('RGB')
               print(name,im.size,im.getpixel((3,5)),im.getpixel((3,60)),im.getpixel((3,636)))
+              # Check for rendered white numerals in the default EMI card.
+              ink=sum(1 for r,g,b in im.crop((24,191,146,245)).getdata() if min(r,g,b)>213)
+              print('EMI ink',ink)
+              assert ink>70
               assert (max(im.getpixel((3,60)))<90)==(name!='start')
               if name!='start':
                   assert max(im.getpixel((3,5)))<100 and max(im.getpixel((3,636)))<100
@@ -75,7 +89,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           target: google_apis
-          arch: x86_64
+          arch: ${{ matrix.api == 26 && 'x86' || 'x86_64' }}
           disable-animations: true
           script: bash smoke.sh
       - uses: actions/upload-artifact@v4

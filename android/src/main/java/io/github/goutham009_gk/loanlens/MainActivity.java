@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
         dock.setColor(bottom);
         surface.setBackgroundColor(top);
         surface.invalidate();
-        page.setBackgroundColor(top);
+        if (page != null) page.setBackgroundColor(top);
         if (Build.VERSION.SDK_INT >= 30) {
             int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
                      | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
@@ -45,7 +45,8 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        page = new WebView(this);
+        long launch = android.os.SystemClock.elapsedRealtime();
+        boolean dark = getPreferences(MODE_PRIVATE).getBoolean("dark", false);
         surface = new FrameLayout(this) {
             @Override protected void onDraw(Canvas canvas) {
                 super.onDraw(canvas);
@@ -53,15 +54,30 @@ public class MainActivity extends Activity {
             }
         };
         surface.setWillNotDraw(false);
-        surface.addView(page);
+        android.widget.TextView loading = new android.widget.TextView(this);
+        loading.setGravity(android.view.Gravity.CENTER);
+        loading.setTextSize(22);
+        loading.setTextColor(dark ? 0xff63e1c9 : 0xff006e61);
+        loading.setText("LoanLens");
+        surface.addView(loading);
         setContentView(surface);
         if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
-        applyBars(getPreferences(MODE_PRIVATE).getBoolean("dark", false));
+        applyBars(dark);
         surface.setOnApplyWindowInsetsListener((v, i) -> {
             v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(),
                          i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
             return i.consumeSystemWindowInsets();
         });
+        // Let Android render the native launch view before initializing the WebView provider.
+        surface.post(() -> openCalculator(loading, launch, dark));
+    }
+
+    private void openCalculator(android.widget.TextView loading, long launch, boolean dark) {
+        if (isDestroyed() || isFinishing()) return;
+        page = new WebView(this);
+        surface.addView(page, 0);
+        loading.setBackgroundColor(dark ? 0xff0d1422 : 0xfff1f5f7);
+        applyBars(dark);
         WebSettings settings = page.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -96,6 +112,21 @@ public class MainActivity extends Activity {
                     "document.getElementById('send').onclick=()=>Device.share(document.getElementById('summaryText').value);" +
                     "Object.defineProperty(navigator,'share',{configurable:true,value:async o=>Device.share(o.text)});",
                     null);
+                v.evaluateJavascript("document.getElementById('emi') && !!document.getElementById('emi').textContent", result -> {
+                    if (isDestroyed()) return;
+                    if (!"true".equals(result)) {
+                        loading.setText("Calculator unavailable. Update Android System WebView and reopen LoanLens.");
+                        return;
+                    }
+                    v.postVisualStateCallback(1, new WebView.VisualStateCallback() {
+                        @Override public void onComplete(long id) {
+                            if (isDestroyed()) return;
+                            surface.removeView(loading);
+                            reportFullyDrawn();
+                            android.util.Log.i("LoanLens", "Ready ms " + (android.os.SystemClock.elapsedRealtime()-launch));
+                        }
+                    });
+                });
             }
         });
         page.loadUrl(ROOT + "index.html");
@@ -164,12 +195,13 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
+        if (page == null) { finish(); return; }
         page.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d)d.close();return !!d})()",
             closed -> { if (!"true".equals(closed)) finish(); });
     }
 
     @Override protected void onDestroy() {
-        page.destroy();
+        if (page != null) { surface.removeView(page); page.destroy(); }
         super.onDestroy();
     }
 }
